@@ -134,7 +134,8 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
 .legend li{display:flex;align-items:center;gap:6px;font-size:12px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.wcard{left:12px;bottom:12px;max-width:220px;padding:10px 12px}
+.wcard{left:54px;top:12px;max-width:220px;padding:10px 12px}
+.maptabs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.maptabs a{font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}.maptabs a:first-child{background:var(--ink);color:var(--panel);border-color:var(--ink)}.maptabs a:hover{border-color:var(--brand);color:var(--brand)}.maptabs a:first-child:hover{color:var(--panel)}
 .wcard b{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px;color:var(--ink)}
 .wcard span{color:var(--sub)}
 .wcard nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -169,8 +170,8 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 겨울 캐릭터: 눈 둔덕 위 눈사람·트리·선물·펭귄, 하늘을 지나가는 산타 썰매(트리·산타·선물은 11/20~12/25만) */
 .deco{position:absolute;line-height:1;filter:drop-shadow(0 2px 3px rgba(40,70,110,.22));user-select:none}
-.snowman{left:250px;bottom:14px;font-size:40px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
-.penguin{left:298px;bottom:12px;font-size:24px;animation:waddle 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.snowman{left:24px;bottom:14px;font-size:40px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.penguin{left:72px;bottom:12px;font-size:24px;animation:waddle 1.6s ease-in-out infinite;transform-origin:50% 100%}
 .tree{right:240px;bottom:12px;font-size:48px}
 .gift{right:292px;bottom:11px;font-size:22px;animation:bob 2.2s ease-in-out infinite}
 .tree::after{content:"✨";position:absolute;left:14px;top:-6px;font-size:15px;animation:twinkle 1.2s ease-in-out infinite alternate}
@@ -258,6 +259,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
  <aside class="side">
   <div class="top">
    <div class="brand"><div class="logo" aria-hidden="true">F</div><h1>Korea Festival Map</h1><select class="langsel" id="langsel" aria-label="Language"><option value="../">한국어</option><option value="../en/" selected>English</option><option value="../zh/">简体中文</option><option value="../ja/">日本語</option></select></div>
+   <nav class="maptabs" aria-label="사이트 메뉴"><!--TABS--></nav>
    <p class="lead">What&#x27;s on in Korea this winter? Dates come from Korea Tourism Organization listings and organizers&#x27; official announcements.</p>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search festival or region (e.g. Gangwon, sunrise)"></label>
   </div>
