@@ -346,13 +346,16 @@ function draw(){
 function pick(id,fly){sel=id;const f=ALL.find(x=>x.id===id);draw();
  if(fly){const z=Math.max(map.getZoom(),9);matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView([f.lat,f.lng],z):map.flyTo([f.lat,f.lng],z,{duration:.6})}
  const s=status(f);const sh=document.getElementById("sheet");
- const route=LANG==="ko"?`https://map.kakao.com/link/to/${encodeURIComponent(f.name)},${f.lat},${f.lng}`:`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}&travelmode=transit`;
+ const nk=f.name_ko||f.name;
+ const kakao=`https://map.kakao.com/link/to/${encodeURIComponent(nk)},${f.lat},${f.lng}`;
+ const naver=`https://map.naver.com/p/search/${encodeURIComponent(nk)}?c=${f.lng},${f.lat},15,0,0,0,dh`;
+ const gmap=`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}&travelmode=transit`;
  const stay=`https://map.naver.com/p/search/${encodeURIComponent("숙소")}?c=${f.lng},${f.lat},14,0,0,0,dh`;
  sh.innerHTML=`<button class="x" aria-label="${t("닫기")}">✕</button><span class="type" style="background:${css(f.type)}">${tType(f.type)}</span> <span class="badge b-${s[0]}">${s[1]}</span>
  <h2>${f.name}</h2>${f.name_ko?`<div class="fine" lang="ko" style="margin-top:0">${f.name_ko}</div>`:""}<div class="when">${span(f)}</div>
  <dl><dt>${t("장소")}</dt><dd>${tReg(f.region)} ${f.city} · ${f.place}</dd><dt>${t("요금")}</dt><dd>${f.fee||t("미확인")}</dd></dl>
  ${f.summary?`<p class="desc">${f.summary}</p>`:""}
- <div class="acts"><a class="a1 wide${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener">${f.official_url?t("공식 홈페이지"):t("공식 홈페이지 (확인 중)")}</a><a class="a2" href="${route}" target="_blank" rel="noopener">${t("길찾기<small>카카오맵</small>")}</a><a class="a2" href="${stay}" target="_blank" rel="noopener">${t("주변 숙소<small>네이버 지도</small>")}</a><a class="a1 wide" style="background:var(--ink)" href="festival/${f.id}/">축제 안내 자세히 보기</a></div>
+ <div class="acts"><a class="a1 wide${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener">${f.official_url?t("공식 홈페이지"):t("공식 홈페이지 (확인 중)")}</a><a class="a2" href="${kakao}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("카카오맵")}</small></a><a class="a2" href="${naver}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("네이버 지도")}</small></a><a class="a2" href="${gmap}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("구글 지도")}</small></a><a class="a2" href="${stay}" target="_blank" rel="noopener">${t("주변 숙소<small>네이버 지도</small>")}</a><a class="a1 wide" style="background:var(--ink)" href="festival/${f.id}/">축제 안내 자세히 보기</a></div>
  <div class="fine">${t("일정 출처")}: <a href="${f.source_url}" target="_blank" rel="noopener">${f.source_note||t("공식 자료")}</a> · ${t("날씨에 따라 바뀔 수 있어요")}${f.date_unconfirmed?t("<br><b>일정 미확정:</b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요."):""}</div>`;
  sh.classList.add("show");sh.querySelector(".x").onclick=()=>{sh.classList.remove("show");sel=null;draw()};
  if(!isMobile()){const it=document.querySelector(`.item[data-id="${id}"]`);it&&it.scrollIntoView({block:"nearest",behavior:"smooth"})}
