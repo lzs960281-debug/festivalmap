@@ -171,6 +171,8 @@ h1{font-size:21px;font-weight:900;margin:0;letter-spacing:-.4px}
 .leaflet-interactive{cursor:pointer}
 .rlabel{background:rgba(255,255,255,.86);border:1px solid rgba(120,110,95,.25);border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12);color:#2b2b2b;font-weight:800;font-size:13px;padding:2px 9px;line-height:1.5}
 .rlabel::before{display:none}
+.ftip-wrap{padding:0;border:0;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.22);background:var(--panel,#fff);color:var(--ink)}.ftip-wrap::before{border-top-color:var(--panel,#fff)}
+.ftip{width:220px;white-space:normal;display:grid;gap:3px;padding:0 0 9px;font-size:12px}.ftip img,.ftip .noimg{width:220px;height:124px;object-fit:cover;border-radius:12px 12px 0 0;display:block}.ftip .noimg{display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}.ftip b{font-size:14px;padding:4px 10px 0;line-height:1.35}.ftip span{padding:0 10px;color:var(--sub)}.ftip .badge{justify-self:start;margin-left:10px}.ftip small{padding:0 10px;color:var(--mute);font-size:10.5px}
 .rlabel b{display:inline-block;min-width:18px;text-align:center;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:0 5px;margin-left:5px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rlabel{background:rgba(30,34,40,.86);color:#f1f2f3;border-color:#3a3f46}}
 .rhead{display:flex;align-items:center;gap:8px;margin:10px 8px 2px;font-size:15px}
@@ -382,9 +384,11 @@ Promise.all([fetch(I18N.data||"data/festivals.json",{cache:"no-store"}).then(r=>
  const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
  ALL=(d.festivals||[]).filter(f=>okDate(f.start)&&okDate(f.end)&&isFinite(f.lat)&&isFinite(f.lng)&&TYPES.includes(f.type)).map(f=>({...f,
   id:String(f.id).replace(/[^\w-]/g,""),name:esc(f.name),name_ko:esc(f.name_ko),region:esc(f.region),city:esc(f.city),place:esc(f.place),fee:esc(f.fee),summary:esc(f.summary),source_note:esc(f.source_note),
-  official_url:url(f.official_url),source_url:url(f.source_url),lat:+f.lat,lng:+f.lng}));
+  official_url:url(f.official_url),source_url:url(f.source_url),img:url(f.img),lat:+f.lat,lng:+f.lng}));
  document.getElementById("checked").textContent=d.checked_at||"";
- ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(map).on("click",()=>pick(f.id,false))});
+ ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(map).on("click",()=>pick(f.id,false));
+  /* 마우스를 올리면 사진·이름·날짜 미리보기(마우스가 있는 기기만). 사진은 한국관광공사 공공누리 자료 */
+  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span>${span(f)} · ${tReg(f.region)} ${f.city}</span><span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1})});
  document.getElementById("loading").remove();placeMap();chips();draw();drawHome();
  seaDecor();
 }).catch(()=>{document.getElementById("loading").textContent=t("축제 정보를 불러오지 못했습니다.")});
