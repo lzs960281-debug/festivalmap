@@ -8,239 +8,266 @@
 <meta property="og:title" content="Korea Festival Map — where to go this winter">
 <meta property="og:description" content="Festivals across South Korea on one map, with dates checked against official listings.">
 <style>/* Leaflet 1.9.4 CSS (BSD-2) */.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:none;display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:none;width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:none;background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:none}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <style>
-:root{
- --bg:#f4f2ec;--panel:#ffffff;--ink:#17181a;--sub:#5d6269;--mute:#676c74;--line:#e6e2d9;--chip:#f0ede6;
- --brand:#c23d26;--brand-ink:#fff;--focus:#1f6feb;--shadow:0 6px 24px rgba(20,20,20,.10);
- --sea:#d7e6ef;--land:#fbfaf6;--land-line:#b9b3a6;
- --빛:#f2a516;--얼음:#2f80ed;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#8a5a2b;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#6b7280;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
- --bg:#101113;--panel:#1a1c1f;--ink:#f1f2f3;--sub:#b3b8bf;--mute:#8a9097;--line:#2a2d31;--chip:#24272b;--shadow:0 6px 24px rgba(0,0,0,.45);--sea:#0e1a22;--land:#22262b;--land-line:#4a5059;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101113;--panel:#1a1c1f;--ink:#f1f2f3;--sub:#b3b8bf;--mute:#8a9097;--line:#2a2d31;--chip:#24272b;--shadow:0 6px 24px rgba(0,0,0,.45);--sea:#0e1a22;--land:#22262b;--land-line:#4a5059;color-scheme:dark}
+/* 색·모서리·그림자·글꼴 값: build_site.py 의 TOKENS 가 원본이다. 빌드할 때 아래 구간을 그 값으로 덮어쓴다(본문 쪽 site.css 와 같은 값). */
+/*TOKENS*/:root{--bg:#ffffff;--bg-sub:#f6f8fa;--panel:#ffffff;--chip:#f6f8fa;--line:#d0d7de;--line-soft:#e7ebef;--line-control:#8c959f;--ink:#1f2328;--sub:#59636e;--mute:#656d76;--brand:#c23d26;--brand-hover:#a93420;--brand-soft:#fdf0ed;--brand-fg:#b93822;--brand-ink:#ffffff;--focus:#0969da;--live:#116329;--live-bg:#dafbe1;--soon:#9a3e00;--soon-bg:#fff1e5;--tbd:#7d4e00;--tbd-bg:#fff8c5;--r1:6px;--r2:8px;--r3:12px;--shadow-hover:0 3px 12px rgba(31,35,40,.08);--shadow:0 8px 24px rgba(31,35,40,.12);--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#9198a1;--mute:#8b949e;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#9198a1;--mute:#8b949e;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}/*/TOKENS*/
+/* 지도 전용 값: 바다·땅 색, 축제 종류 색(자료의 type 값과 이름이 같아야 한다) */
+:root{--sea:#d9e8f2;--land:#fdfdfc;--land-line:#aab4bf;
+ --빛:#f2a516;--얼음:#2f80ed;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#8a5a2b;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#6b7280}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#0e1a22;--land:#22262b;--land-line:#4a5059}}
+:root[data-theme=dark]{--sea:#0e1a22;--land:#22262b;--land-line:#4a5059}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:400px 1fr;height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--focus)}
+/* 3단: 왼쪽 목록 360px | 지도(남는 폭 전부) | 오른쪽 추천·상세 290px. 1280px 미만은 오른쪽 칸을 숨기고 그 내용을 왼쪽 패널의 '추천 축제' 탭으로 옮긴다 */
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);height:100vh;height:100dvh}
 .rside{display:none}
-@media (min-width:1100px){
- .app{grid-template-columns:380px 1fr 290px}
- #mapwrap-d{border-right:1px solid var(--line)}
- .rside{display:block;overflow-y:auto;background:var(--panel);padding:18px 14px}
- .rside .sheet{position:static;width:auto;max-width:none;box-shadow:none;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
- .rside .sheet .x{top:-6px;right:0}
- .rside .sheet.show~#rhome .rh-title{font-size:15px}
+@media (min-width:1280px){
+ .app{grid-template-columns:360px minmax(0,1fr) 290px}
+ .rside{display:block;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:16px}
+ .rside .sheet{position:relative;left:auto;bottom:auto;width:auto;max-width:none;box-shadow:none;border:0;border-radius:0;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+ .rside .sheet .x{top:-4px;right:-4px}
+ .ltabs{display:none!important}
+ .list{border-top:1px solid var(--line-soft);margin-top:12px}
 }
-.rh-title{font-size:15px;font-weight:900;margin:0 0 3px}
-.rh-sub{margin:0 0 12px;color:var(--sub);font-size:13.5px}
-.rcard{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:7px 9px;margin-bottom:6px;cursor:pointer}
-.rcard:hover{background:var(--chip)}
-.rcard .ico{width:28px;height:28px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:900}
-.rc-body{flex:1;min-width:0}
-.rc-body b{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-body span{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcard:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line);z-index:2}
-.top{padding:22px 22px 12px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
-h1{font-size:21px;font-weight:900;margin:0;letter-spacing:-.4px}
-.lead{margin:8px 0 0;color:var(--sub);font-size:14px}
-.search{margin-top:14px;position:relative}
-.search input{width:100%;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:11px 14px 11px 38px;font-size:15px;outline:none}
-.search input:focus{border-color:var(--focus);background:var(--panel)}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
-.chips{display:flex;flex-wrap:wrap;gap:5px;padding:8px 22px 2px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
-.summary{display:flex;gap:8px;padding:12px 22px 4px}
-.stat{flex:1;background:var(--chip);border-radius:12px;padding:9px 12px}
-.stat b{display:block;font-size:19px;font-weight:900}
-.stat span{font-size:12px;color:var(--sub)}
-.list{flex:1;overflow-y:auto;padding:6px 14px 20px}
-.sec{font-size:12.5px;font-weight:700;color:var(--mute);margin:14px 8px 6px;letter-spacing:.3px}
-.item{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-radius:14px;cursor:pointer;border:1px solid transparent}
-.item:hover{background:var(--chip)}
-.item.on{border-color:var(--focus);background:var(--chip)}
-.item:focus-visible,.chip:focus-visible,.acts a:focus-visible,.sheet .x:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.sheet.show{animation:none}}
-.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
-.item h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}
+/* 왼쪽 패널 */
+.side{display:flex;flex-direction:column;min-height:0;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);z-index:2}
+.top{padding:16px 16px 4px}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{flex:none;width:32px;height:32px;border-radius:var(--r2);background:var(--brand);display:grid;place-items:center;color:var(--brand-ink);font-weight:700;font-size:16px}
+h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.3}
+.langsel{flex:none;height:32px;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line-control);border-radius:var(--r1);padding:0 6px;cursor:pointer}
+.lead{margin:8px 0 0;color:var(--sub);font-size:13.5px;line-height:1.55;word-break:keep-all}
+.search{display:block;margin-top:12px;position:relative}
+.search input{width:100%;height:40px;border:1px solid var(--line-control);background:var(--panel);color:var(--ink);border-radius:var(--r1);padding:0 12px 0 36px;font-size:14.5px}
+.search input::placeholder{color:var(--mute)}
+.search input:focus{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:-1px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0;min-height:36px}
+.chip{flex:none;min-height:28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 10px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--bg-sub);border-color:var(--line-control)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 16px 0;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.stat{padding:8px 12px;border-left:1px solid var(--line-soft);min-width:0}.stat:first-child{border-left:0}
+.stat b{display:block;font-size:18px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12px;color:var(--sub);line-height:1.35}
+.ltabs{display:flex;gap:4px;padding:0 16px;margin-top:12px;border-bottom:1px solid var(--line)}
+.ltabs button{border:0;background:none;min-height:40px;padding:0 12px;font-size:13.5px;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.ltabs button:hover{color:var(--ink)}
+.ltabs button.on{color:var(--ink);border-bottom-color:var(--brand)}
+.list{flex:1 0 auto;padding:0 8px 16px}
+.lhome{padding:16px 16px 16px}.lhome .rh-sub{display:none}.lhome .rh-title{margin-bottom:12px}
+.sec{position:sticky;top:0;z-index:1;background:var(--panel);font-size:12px;font-weight:600;color:var(--sub);margin:0;padding:16px 8px 6px;letter-spacing:.02em;border-bottom:1px solid var(--line-soft)}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;cursor:pointer;border-bottom:1px solid var(--line-soft)}
+.item:hover,.item:focus-visible{background:var(--bg-sub)}
+.item.on{background:var(--brand-soft);box-shadow:inset 3px 0 0 var(--brand)}
+.ico{flex:none;width:36px;height:36px;border-radius:var(--r2);display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:700}
+.item h3{margin:0;font-size:15px;font-weight:600;line-height:1.4;word-break:keep-all}
 .item .meta{font-size:13px;color:var(--sub);margin-top:2px}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
-.b-live{background:#e8f7ee;color:#137a3e}.b-soon{background:#fff1e8;color:#c2410c}.b-end{background:var(--chip);color:var(--mute)}.b-tbd{background:#fef9c3;color:#854d0e}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b-live{background:#12351f;color:#6ee7a0}:root:not([data-theme=light]) .b-soon{background:#3a2112;color:#fdba74}}
-.empty{color:var(--sub);font-size:14px;padding:20px 10px;text-align:center}
+/* 상태 배지: 색과 글자를 함께(점 + 글자) */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:1.5;border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;vertical-align:1px;font-variant-numeric:tabular-nums}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.b-live{background:var(--live-bg);color:var(--live)}.b-soon{background:var(--soon-bg);color:var(--soon)}.b-tbd{background:var(--tbd-bg);color:var(--tbd)}.b-end{background:var(--bg-sub);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.empty{color:var(--sub);font-size:14px;padding:24px 8px;text-align:center}
+.rhead{display:flex;align-items:center;gap:8px;padding:12px 8px 0;font-size:15px}
+.rhead.hint{font-size:12.5px;color:var(--mute)}
+.rhead .clear{margin-left:auto;min-height:28px;border:1px solid var(--line-control);background:var(--panel);border-radius:var(--r1);padding:0 10px;font-size:12.5px;font-weight:500;cursor:pointer}
+.rhead .clear:hover{background:var(--bg-sub)}
+.foot{padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--bg-sub);font-size:12px;color:var(--mute);word-break:keep-all}
+.foot a{color:var(--sub)}
+/* 오른쪽 칸(추천 카드) */
+.rh-title{font-size:15px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.rh-sub{margin:0 0 12px;color:var(--sub);font-size:13px}
+.rcard{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:8px;margin-bottom:8px;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.rcard:hover{border-color:var(--line-control);box-shadow:var(--shadow-hover)}
+.rcard .ico{width:28px;height:28px;border-radius:var(--r1);font-size:11px}
+.rcard .badge{margin-left:0}
+.rc-body{flex:1;min-width:0}
+.rc-body b{display:block;font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-body span{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item:focus-visible,.chip:focus-visible,.acts a:focus-visible,.sheet .x:focus-visible,.rcard:focus-visible,.langsel:focus-visible,.ltabs button:focus-visible,.decobtn:focus-visible,.rhead .clear:focus-visible,.wkcard:focus-visible,.wcard a:focus-visible,.foot a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.item:focus-visible{outline-offset:-2px}
+/* 지도 */
 .mapwrap{position:relative;min-height:0}
 #map{position:absolute;inset:0;background:var(--sea)}
-/* 겨울 장식(11~2월만): 지도 위 옅은 눈, 빈 바다 쪽 시즌 카드. 표식·클릭을 가리지 않게 표식 층(600)보다 아래, 클릭 통과 */
-.snow{--flake:#9fbbe0;display:none;position:absolute;inset:0;z-index:450;pointer-events:none;opacity:.75;
- background-image:radial-gradient(4px 4px at 20px 30px,var(--flake) 50%,transparent 51%),radial-gradient(3px 3px at 90px 120px,var(--flake) 50%,transparent 51%),radial-gradient(5px 5px at 160px 60px,var(--flake) 50%,transparent 51%),radial-gradient(3px 3px at 230px 180px,var(--flake) 50%,transparent 51%),radial-gradient(4px 4px at 60px 210px,var(--flake) 50%,transparent 51%);
- background-size:260px 240px;animation:snowfall 18s linear infinite}
+.leaflet-container{background:var(--sea);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:120px 40px;font-family:inherit}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line-control);border-radius:var(--r1);box-shadow:var(--shadow-hover);overflow:hidden}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:32px;height:32px;line-height:32px;background:var(--panel);color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--bg-sub)}
+.leaflet-bar a.leaflet-disabled{background:var(--bg-sub);color:var(--mute)}
+.leaflet-interactive{cursor:pointer}
+.leaflet-div-icon{background:none;border:0}
+/* 지역 이름표: 흰 알약 + 축제 수 배지 */
+.rlabel{background:rgba(255,255,255,.92);border:1px solid rgba(31,35,40,.16);border-radius:999px;box-shadow:0 1px 3px rgba(31,35,40,.12);color:#1f2328;font-weight:700;font-size:12.5px;padding:1px 9px;line-height:1.55}
+.rlabel::before{display:none}
+.rlabel b{display:inline-block;min-width:18px;text-align:center;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:0 5px;margin-left:5px;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rlabel{background:rgba(22,27,34,.9);color:#e6edf3;border-color:#3d444d}}
+/* 핀 + 마우스 올림 미리보기(사진 16:9·이름·날짜) */
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(31,35,40,.35);display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
+.pin i{transform:rotate(45deg);color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.pin.on{width:40px;height:40px;border-width:3px}
+.pin.dim{opacity:.35}
+.pin.hl{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 3px var(--focus),0 4px 10px rgba(31,35,40,.4)}
+.ftip-wrap{padding:0;border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}.ftip-wrap::before{border-top-color:var(--panel)}
+.ftip{width:220px;white-space:normal;display:grid;gap:3px;padding:0 0 10px;font-size:12px}.ftip img,.ftip .noimg{width:220px;height:124px;object-fit:cover;border-radius:11px 11px 0 0;display:block;background:var(--bg-sub)}.ftip .noimg{display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}.ftip b{font-size:14px;font-weight:600;padding:6px 12px 0;line-height:1.35}.ftip span{padding:0 12px;color:var(--sub)}.ftip .badge{justify-self:start;margin-left:12px}.ftip small{padding:0 12px;color:var(--mute);font-size:10.5px}
+/* 지도 위 카드: 이번 주말(오른쪽 위), 범례(오른쪽 아래), 시즌 카드(왼쪽 아래), 바다 이름 */
+.sealabel{color:#5f86a6;font-size:14px;font-weight:600;letter-spacing:.6em;white-space:nowrap;opacity:.7;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
+.sealabel small{display:block;font-size:10.5px;letter-spacing:.15em;font-weight:500;opacity:.8}
+.sealabel.x{letter-spacing:.12em}
+.mcard,.wcard{position:absolute;z-index:650;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow-hover);font-size:12.5px;line-height:1.5}
+.wkcard{right:12px;top:48px;padding:8px 12px;text-decoration:none;color:inherit;display:block;max-width:170px}
+.wkcard b{font-size:22px;font-weight:700;color:var(--ink);display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.wkcard span{color:var(--sub)}
+.wkcard:hover{border-color:var(--focus)}
+.legend{right:12px;bottom:12px;padding:8px 12px;max-width:210px}
+.legend h4{margin:0 0 6px;font-size:12px;color:var(--sub);font-weight:600}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.legend li{display:flex;align-items:center;gap:6px;font-size:12px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.wcard{left:12px;bottom:12px;max-width:220px;padding:10px 12px}
+.wcard b{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px;color:var(--ink)}
+.wcard span{color:var(--sub)}
+.wcard nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wcard nav a{font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--bg-sub);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wcard nav a:hover{border-color:var(--focus);color:var(--focus)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sealabel{color:#7fa6c2;text-shadow:none}}
+@media (max-width:1099px){.mcard,.wcard{display:none}}
+/* 장식 끄기/켜기(지도 오른쪽 위). 보이는 크기는 28px, 누르는 영역은 44px */
+.decobtn{position:absolute;right:12px;top:12px;z-index:670;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--sub);font-size:12px;font-weight:500;cursor:pointer;box-shadow:var(--shadow-hover);white-space:nowrap}
+.decobtn::after{content:"";position:absolute;inset:-8px -4px}
+.decobtn:hover{color:var(--ink);border-color:var(--line-control)}
+.deco-off .snow,.deco-off .wdeco,.deco-off .sdeco,.deco-off .hday{display:none!important}
+/* 겨울 장식(11~2월만): 지도 위 옅은 눈·꼬마전구 줄·눈송이·눈 둔덕. 표식·클릭을 가리지 않게 표식 층(600)보다 아래, 클릭 통과 */
+.snow{--flake:#a9c2e2;display:none;position:absolute;inset:0;z-index:450;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(3px 3px at 20px 30px,var(--flake) 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,var(--flake) 50%,transparent 51%),radial-gradient(4px 4px at 160px 60px,var(--flake) 50%,transparent 51%),radial-gradient(2px 2px at 230px 180px,var(--flake) 50%,transparent 51%),radial-gradient(3px 3px at 60px 210px,var(--flake) 50%,transparent 51%);
+ background-size:260px 240px;animation:snowfall 22s linear infinite}
 .winter-on .snow{display:block}
 @keyframes snowfall{from{background-position:0 0}to{background-position:40px 240px}}
-/* 겨울 꾸미기 2단계(11~2월): 겨울 바다 색, 두 겹 눈, 꼬마전구 줄, 큰 눈송이, 아래 눈 둔덕, 서리 낀 카드 */
-.winter-on .leaflet-container{background-color:#cfe2f1;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:100% 100%,120px 40px;background-repeat:no-repeat,repeat}
-.snow2{opacity:.9;background-image:radial-gradient(6px 6px at 40px 50px,#fff 45%,transparent 55%),radial-gradient(5px 5px at 190px 140px,#fff 45%,transparent 55%),radial-gradient(7px 7px at 300px 30px,#fff 45%,transparent 55%),radial-gradient(5px 5px at 120px 260px,#fff 45%,transparent 55%);background-size:360px 320px;animation:snowfall2 26s linear infinite;filter:drop-shadow(0 0 2px rgba(120,160,200,.6))}
-@keyframes snowfall2{from{background-position:0 0}to{background-position:-60px 320px}}
+.winter-on .leaflet-container{background-color:#d3e4f1;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.5),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:100% 100%,120px 40px;background-repeat:no-repeat,repeat}
+.snow2{opacity:.65;background-image:radial-gradient(5px 5px at 40px 50px,#fff 45%,transparent 55%),radial-gradient(4px 4px at 190px 140px,#fff 45%,transparent 55%),radial-gradient(5px 5px at 300px 30px,#fff 45%,transparent 55%),radial-gradient(4px 4px at 120px 260px,#fff 45%,transparent 55%);background-size:400px 340px;animation:snowfall2 30s linear infinite;filter:drop-shadow(0 0 1px rgba(120,160,200,.5))}
+@keyframes snowfall2{from{background-position:0 0}to{background-position:-60px 340px}}
 .wdeco{display:none;position:absolute;inset:0;z-index:440;pointer-events:none;overflow:hidden}
 .winter-on .wdeco{display:block}
-.garland{position:absolute;left:0;right:0;top:-6px;height:34px;background:radial-gradient(circle at 50% 70%,var(--c,#ffd54a) 0 4px,transparent 5px) 0 0/48px 34px repeat-x;filter:drop-shadow(0 0 4px rgba(255,210,90,.9));animation:twinkle 2.4s ease-in-out infinite alternate}
-.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;border-bottom:1.5px solid rgba(70,90,110,.45);border-radius:0 0 50% 50%/0 0 100% 100%;background:none}
-.garland::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,#ff6b6b 0 4px,transparent 5px) 24px 0/48px 34px repeat-x;filter:drop-shadow(0 0 4px rgba(255,110,110,.9));animation:twinkle 2.4s ease-in-out infinite alternate-reverse}
+.garland{position:absolute;left:0;right:0;top:-8px;height:28px;background:radial-gradient(circle at 50% 70%,var(--c,#ffd54a) 0 3px,transparent 4px) 0 0/56px 28px repeat-x;filter:drop-shadow(0 0 3px rgba(255,210,90,.8));animation:twinkle 2.8s ease-in-out infinite alternate}
+.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-bottom:1px solid rgba(70,90,110,.35);border-radius:0 0 50% 50%/0 0 100% 100%;background:none}
+.garland::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,#ff7b7b 0 3px,transparent 4px) 28px 0/56px 28px repeat-x;filter:drop-shadow(0 0 3px rgba(255,110,110,.8));animation:twinkle 2.8s ease-in-out infinite alternate-reverse}
 @keyframes twinkle{from{opacity:.55}to{opacity:1}}
-/* 봄·여름·가을 테마(겨울은 winter-on). 떨어지는 조각(꽃잎·물방울·낙엽)은 JS 가 만든다. 클릭 통과·움직임 줄이기 존중 */
-.sdeco{display:none;position:absolute;inset:0;z-index:445;pointer-events:none;overflow:hidden}
-.season-spring .sdeco,.season-summer .sdeco,.season-autumn .sdeco{display:block}
-.sdeco .pc{position:absolute;top:-40px;animation:pfall linear infinite;opacity:.85;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
-@keyframes pfall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
-.sdeco .ch{position:absolute;line-height:1;filter:drop-shadow(0 3px 4px rgba(40,70,110,.25))}
-.sdeco .ch.b{animation:bob 2.4s ease-in-out infinite}.sdeco .ch.s{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
-.sdeco .ground{position:absolute;left:0;right:0;bottom:0;height:40px}
-.season-spring .leaflet-container{background-color:#e3f1ec;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,228,238,.7),transparent 60%)}
-.season-spring .ground{background:linear-gradient(transparent,rgba(170,215,150,.55))}
-.season-summer .leaflet-container{background-color:#bfe3f5;background-image:radial-gradient(circle at 92% 6%,rgba(255,236,150,.9) 0 46px,rgba(255,236,150,.25) 47px 90px,transparent 91px)}
-.season-summer .ground{background:linear-gradient(transparent,rgba(250,225,170,.7))}
-.season-autumn .leaflet-container{background-color:#e9e2d3;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,214,160,.55),transparent 60%)}
-.season-autumn .ground{background:linear-gradient(transparent,rgba(214,150,80,.45))}
-.season-spring .scard{border-top:3px solid #f4a7c0}.season-summer .scard{border-top:3px solid #4db3e6}.season-autumn .scard{border-top:3px solid #e08a3c}
-.season-spring .wcard,.season-summer .wcard,.season-autumn .wcard,.season-spring .mcard,.season-summer .mcard,.season-autumn .mcard{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.scard b{color:#333}
-@media (max-width:1099px){.sdeco .ch.opt{display:none}}
-@media (prefers-reduced-motion:reduce){.sdeco .pc{display:none}.sdeco .ch{animation:none}}
-/* 기념일·공휴일 장식: 날짜가 맞을 때만 지도 위 가운데 리본(클릭 통과) */
-.hday{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:660;pointer-events:none;padding:6px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(200,60,60,.35);color:#b4232a;box-shadow:0 4px 14px rgba(120,30,30,.15)}
-.hday.newyear{border-color:rgba(200,150,40,.45);color:#9a6700}.hday.calm{border-color:rgba(60,80,110,.35);color:#2c3e57}.hday.fest{border-color:rgba(220,90,120,.35);color:#b4235a}.hday.xmas{border-color:rgba(200,60,60,.35);color:#b4232a}
-@media (max-width:1099px){.hday{top:10px;font-size:12.5px}}
-.flake{position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5'/%3E%3Cpath d='M-2.5-7.5 0-5 2.5-7.5M-2.5 7.5 0 5 2.5 7.5M-7.7-1.2-4.3-2.5-5.2-5.8M7.7 1.2 4.3 2.5 5.2 5.8M-7.7 1.2-4.3 2.5-5.2 5.8M7.7-1.2 4.3-2.5 5.2-5.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.75;filter:drop-shadow(0 0 3px rgba(140,180,220,.8));animation:spin 40s linear infinite}
-.f1{width:70px;height:70px;left:5%;top:16%}
-.f2{width:44px;height:44px;right:6%;top:42%;animation-duration:30s}
-.f3{width:56px;height:56px;left:9%;bottom:26%;animation-duration:50s;animation-direction:reverse}
+.flake{position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5'/%3E%3Cpath d='M-2.5-7.5 0-5 2.5-7.5M-2.5 7.5 0 5 2.5 7.5M-7.7-1.2-4.3-2.5-5.2-5.8M7.7 1.2 4.3 2.5 5.2 5.8M-7.7 1.2-4.3 2.5-5.2 5.8M7.7-1.2 4.3-2.5 5.2-5.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;filter:drop-shadow(0 0 2px rgba(140,180,220,.7));animation:spin 50s linear infinite}
+.f1{width:48px;height:48px;left:5%;top:16%}
+.f2{width:32px;height:32px;right:6%;top:44%;animation-duration:38s}
+.f3{width:40px;height:40px;left:9%;bottom:28%;animation-duration:60s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 겨울 캐릭터: 눈 둔덕 위 눈사람·트리·선물·펭귄, 하늘을 지나가는 산타 썰매(트리·산타·선물은 11/20~12/25만) */
-.deco{position:absolute;line-height:1;filter:drop-shadow(0 3px 4px rgba(40,70,110,.25));user-select:none}
-.snowman{left:282px;bottom:18px;font-size:54px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
-.penguin{left:340px;bottom:16px;font-size:30px;animation:waddle 1.6s ease-in-out infinite;transform-origin:50% 100%}
-.tree{right:240px;bottom:16px;font-size:64px}
-.gift{right:306px;bottom:14px;font-size:30px;animation:bob 2.2s ease-in-out infinite}
-.tree::after{content:"✨";position:absolute;left:18px;top:-8px;font-size:20px;animation:twinkle 1.2s ease-in-out infinite alternate}
-.sleigh{top:52px;left:-260px;font-size:34px;display:flex;gap:2px;animation:fly 32s linear infinite;animation-delay:3s}
+.deco{position:absolute;line-height:1;filter:drop-shadow(0 2px 3px rgba(40,70,110,.22));user-select:none}
+.snowman{left:250px;bottom:14px;font-size:40px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.penguin{left:298px;bottom:12px;font-size:24px;animation:waddle 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.tree{right:240px;bottom:12px;font-size:48px}
+.gift{right:292px;bottom:11px;font-size:22px;animation:bob 2.2s ease-in-out infinite}
+.tree::after{content:"✨";position:absolute;left:14px;top:-6px;font-size:15px;animation:twinkle 1.2s ease-in-out infinite alternate}
+.sleigh{top:52px;left:-220px;font-size:26px;display:flex;gap:2px;animation:fly 36s linear infinite;animation-delay:3s}
 .sleigh span:first-child{transform:scaleX(-1);display:inline-block}
-@keyframes fly{0%{left:-260px;transform:translateY(0)}25%{transform:translateY(-14px)}50%{transform:translateY(6px)}75%{transform:translateY(-10px)}60%,100%{left:110%}}
+@keyframes fly{0%{left:-220px;transform:translateY(0)}25%{transform:translateY(-12px)}50%{transform:translateY(5px)}75%{transform:translateY(-8px)}60%,100%{left:110%}}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes waddle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .xmas-off .tree,.xmas-off .gift,.xmas-off .sleigh{display:none}
-@media (max-width:1099px){.snowman{font-size:38px;left:6%}.tree{right:4%}.tree{font-size:44px}.penguin,.gift{display:none}.sleigh{font-size:24px;top:40px}}
-@media (prefers-reduced-motion:reduce){.deco,.tree::after{animation:none}.sleigh{display:none}}
-.bank{position:absolute;left:0;right:0;bottom:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C40 8 70 30 110 18 S180 6 220 20 S300 30 340 14 S390 12 400 20 V40 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;filter:drop-shadow(0 -2px 4px rgba(120,160,200,.35))}
-.winter-on .wcard,.winter-on .mcard{background:rgba(255,255,255,.72);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);border-color:rgba(160,190,225,.7);box-shadow:0 6px 20px rgba(40,80,130,.16),inset 0 1px 0 rgba(255,255,255,.9)}
-.winter-on .wcard{border-top:3px solid #9cc3ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .winter-on .leaflet-container{background-color:#0f2233}:root:not([data-theme=light]) .winter-on .wcard,:root:not([data-theme=light]) .winter-on .mcard{background:rgba(20,34,50,.72);border-color:#2d4a6b}:root:not([data-theme=light]) .bank{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.snow2,.garland,.garland::after,.flake{animation:none}}
-.wcard{position:absolute;left:14px;bottom:14px;z-index:650;max-width:250px;background:color-mix(in srgb,var(--card,#fff) 88%,#dbeafe);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(30,64,120,.12);font-size:13px;line-height:1.5}
-.wcard b{display:block;font-size:14.5px;margin-bottom:3px;color:#1e4e8c}
-.wcard span{color:var(--mute)}
-.wcard nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.wcard nav a{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#e0ecff;color:#1e4e8c;text-decoration:none}
-.wcard nav a:hover{background:#cfe0ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wcard b{color:#9cc3ff}:root:not([data-theme=light]) .wcard nav a{background:#1d3352;color:#cfe0ff}:root:not([data-theme=light]) .snow{--flake:#fff;opacity:.4}}
-@media (prefers-reduced-motion:reduce){.snow{animation:none}}
-@media (max-width:1099px){.wcard{display:none}}
-.leaflet-container{background:var(--sea);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:120px 40px}
-/* 바다 빈 곳 채우기: 바다 이름(지도와 함께 움직임), 이번 주말 카드(왼쪽 위), 축제 종류 범례(오른쪽 아래) */
-.sealabel{color:#5f86a6;font-size:15px;font-weight:600;letter-spacing:.6em;white-space:nowrap;opacity:.7;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
-.sealabel small{display:block;font-size:10.5px;letter-spacing:.15em;font-weight:500;opacity:.8}
-.mcard{position:absolute;z-index:650;background:color-mix(in srgb,var(--panel,#fff) 92%,#dbeafe);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(30,64,120,.12);font-size:13px;line-height:1.45}
-.wkcard{right:14px;top:14px;padding:10px 13px;text-decoration:none;color:inherit;display:block;max-width:170px}
-.wkcard b{font-size:24px;color:#1e4e8c;display:block;line-height:1.1}
-.wkcard span{color:var(--mute)}
-.wkcard:hover{border-color:#9fbbe0}
-.legend{right:14px;bottom:14px;padding:10px 12px;max-width:210px}
-.legend h4{margin:0 0 6px;font-size:12.5px;color:var(--mute);font-weight:600}
-.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-.legend li{display:flex;align-items:center;gap:6px;font-size:12.5px}
-.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sealabel{color:#7fa6c2;text-shadow:none}:root:not([data-theme=light]) .wkcard b{color:#9cc3ff}}
-@media (max-width:1099px){.mcard{display:none}}
-.leaflet-interactive{cursor:pointer}
-.rlabel{background:rgba(255,255,255,.86);border:1px solid rgba(120,110,95,.25);border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12);color:#2b2b2b;font-weight:800;font-size:13px;padding:2px 9px;line-height:1.5}
-.rlabel::before{display:none}
-.ftip-wrap{padding:0;border:0;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.22);background:var(--panel,#fff);color:var(--ink)}.ftip-wrap::before{border-top-color:var(--panel,#fff)}
-.ftip{width:220px;white-space:normal;display:grid;gap:3px;padding:0 0 9px;font-size:12px}.ftip img,.ftip .noimg{width:220px;height:124px;object-fit:cover;border-radius:12px 12px 0 0;display:block}.ftip .noimg{display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}.ftip b{font-size:14px;padding:4px 10px 0;line-height:1.35}.ftip span{padding:0 10px;color:var(--sub)}.ftip .badge{justify-self:start;margin-left:10px}.ftip small{padding:0 10px;color:var(--mute);font-size:10.5px}
-.rlabel b{display:inline-block;min-width:18px;text-align:center;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:0 5px;margin-left:5px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rlabel{background:rgba(30,34,40,.86);color:#f1f2f3;border-color:#3a3f46}}
-.rhead{display:flex;align-items:center;gap:8px;margin:10px 8px 2px;font-size:15px}
-.rhead.hint{font-size:13px;color:var(--mute)}
-.rhead .clear{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
-.pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center}
-.pin i{transform:rotate(45deg);color:#fff;font-style:normal;font-size:11px;font-weight:900}
-.pin.on{width:40px;height:40px;border-width:4px}
-.pin.dim{opacity:.35}
-.leaflet-div-icon{background:none;border:0}
-.leaflet-container{font-family:inherit}
-.sheet{position:absolute;left:16px;bottom:16px;width:380px;max-width:calc(100% - 32px);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:18px 18px 16px;z-index:500;display:none}
+@media (max-width:1099px){.snowman{font-size:32px;left:6%}.tree{right:4%;font-size:36px}.penguin,.gift{display:none}.sleigh{font-size:20px;top:40px}}
+.bank{position:absolute;left:0;right:0;bottom:0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C40 8 70 30 110 18 S180 6 220 20 S300 30 340 14 S390 12 400 20 V40 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;filter:drop-shadow(0 -1px 3px rgba(120,160,200,.3))}
+.winter-on .wcard,.winter-on .mcard{background:rgba(255,255,255,.82);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2)}
+.winter-on #wcard{border-top:2px solid #9cc3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .winter-on .leaflet-container{background-color:#0f2233}:root:not([data-theme=light]) .winter-on .wcard,:root:not([data-theme=light]) .winter-on .mcard{background:rgba(22,27,34,.82)}:root:not([data-theme=light]) .bank{opacity:.2}:root:not([data-theme=light]) .snow{--flake:#fff;opacity:.3}}
+/* 봄·여름·가을 테마(겨울은 winter-on). 떨어지는 조각(꽃잎·물방울·낙엽)은 JS 가 만든다. 클릭 통과 */
+.sdeco{display:none;position:absolute;inset:0;z-index:445;pointer-events:none;overflow:hidden}
+.season-spring .sdeco,.season-summer .sdeco,.season-autumn .sdeco{display:block}
+.sdeco .pc{position:absolute;top:-40px;animation:pfall linear infinite;opacity:.7;filter:drop-shadow(0 1px 2px rgba(0,0,0,.1))}
+@keyframes pfall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
+.sdeco .ch{position:absolute;line-height:1;filter:drop-shadow(0 2px 3px rgba(40,70,110,.22))}
+.sdeco .ch.b{animation:bob 2.4s ease-in-out infinite}.sdeco .ch.s{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.sdeco .ground{position:absolute;left:0;right:0;bottom:0;height:34px}
+.season-spring .leaflet-container{background-color:#e3f1ec;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,228,238,.6),transparent 60%)}
+.season-spring .ground{background:linear-gradient(transparent,rgba(170,215,150,.45))}
+.season-summer .leaflet-container{background-color:#c4e5f5;background-image:radial-gradient(circle at 92% 6%,rgba(255,236,150,.8) 0 40px,rgba(255,236,150,.2) 41px 80px,transparent 81px)}
+.season-summer .ground{background:linear-gradient(transparent,rgba(250,225,170,.6))}
+.season-autumn .leaflet-container{background-color:#ebe5d8;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,214,160,.45),transparent 60%)}
+.season-autumn .ground{background:linear-gradient(transparent,rgba(214,150,80,.35))}
+.season-spring .scard{border-top:2px solid #f4a7c0}.season-summer .scard{border-top:2px solid #4db3e6}.season-autumn .scard{border-top:2px solid #e08a3c}
+@media (max-width:1099px){.sdeco .ch.opt{display:none}}
+/* 기념일·공휴일 리본: 날짜가 맞을 때만 지도 위 가운데(클릭 통과) */
+.hday{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:660;pointer-events:none;padding:4px 14px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(200,60,60,.3);color:#a4262c;box-shadow:0 2px 8px rgba(31,35,40,.1)}
+.hday.newyear{border-color:rgba(200,150,40,.4);color:#7d5600}.hday.calm{border-color:rgba(60,80,110,.3);color:#2c3e57}.hday.fest{border-color:rgba(220,90,120,.3);color:#a4235a}.hday.xmas{border-color:rgba(200,60,60,.3);color:#a4262c}
+@media (max-width:1099px){.hday{top:10px;font-size:12px}}
+/* 움직임 줄이기를 켠 기기: 장식은 멈춘 그림으로만 */
+@media (prefers-reduced-motion:reduce){.snow,.snow2,.garland,.garland::after,.flake,.deco,.tree::after,.sdeco .ch,.sheet.show{animation:none!important}.sleigh,.sdeco .pc{display:none!important}.pin,.rcard{transition:none}}
+/* 고른 축제 카드: 넓은 화면은 오른쪽 칸, 중간 화면은 지도 위, 휴대폰은 아래에서 올라오는 판 */
+.sheet{position:absolute;left:12px;bottom:12px;width:360px;max-width:calc(100% - 24px);background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow);padding:16px;z-index:900;display:none}
 .sheet.show{display:block;animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
-.sheet .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:16px}
-.sheet .type{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff}
-.sheet h2{margin:8px 34px 4px 0;font-size:20px;font-weight:900;line-height:1.3}
-.sheet .when{font-size:15px;font-weight:700}
-.sheet dl{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;margin:10px 0 0;font-size:14px}
-.sheet dt{color:var(--mute)}
+.sheet .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:var(--r1);border:0;background:transparent;color:var(--sub);cursor:pointer;font-size:15px}
+.sheet .x:hover{background:var(--bg-sub);color:var(--ink)}
+.sheet .type{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 9px;color:#fff;line-height:1.5}
+.sheet .badge{margin-left:2px}
+.sheet h2{margin:8px 32px 4px 0;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.sheet .when{font-size:14.5px;font-weight:600}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13.5px}
+.sheet dt{color:var(--sub)}
 .sheet dd{margin:0}
-.sheet .desc{margin:10px 0 0;font-size:14px;color:var(--sub)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.acts a{display:block;text-align:center;padding:11px 8px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none}
-.a1{background:var(--brand);color:#fff}.a2{background:var(--chip);color:var(--ink)}
-.acts .wide{grid-column:1/-1}
-.acts small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:1px}
-.a1.off{opacity:.45;pointer-events:none}
-.fine{margin-top:10px;font-size:12px;color:var(--mute)}
-.fine a{color:var(--mute)}
-.foot{padding:10px 22px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
-.langsel{position:absolute;top:10px;right:12px;z-index:1100;font:inherit;font-size:12.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 8px;cursor:pointer;box-shadow:0 2px 8px rgba(20,20,20,.08)}
-.langsel:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media (min-width:1100px){.rside{padding-top:50px}}
-@media (max-width:860px){.brand{padding-right:96px}}
-.sealabel.x{letter-spacing:.12em}
+.sheet .desc{margin:12px 0 0;font-size:13.5px;color:var(--sub)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.acts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;padding:4px 8px;border-radius:var(--r1);border:1px solid transparent;font-weight:600;font-size:13.5px;line-height:1.25;text-align:center;text-decoration:none}
+.a1{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.a1:hover{background:var(--brand-hover)}
+.acts .a2,.acts .a3{background:var(--panel);border-color:var(--line-control);color:var(--ink)}
+.acts .a2:hover,.acts .a3:hover{background:var(--bg-sub);border-color:var(--sub)}
+.acts .a3{color:var(--brand-fg)}
+.acts small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
+.a1.off{opacity:.5;pointer-events:none}
+/* 길찾기 3종: 같은 높이(40px) 외곽선 버튼을 붙여서 한 줄로 */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg .seg-l{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px}
+.seg a{border-radius:0;margin-left:-1px;font-size:12.5px;word-break:keep-all}
+.seg a:hover,.seg a:focus-visible{position:relative;z-index:1}
+.seg a:nth-child(2){margin-left:0;border-radius:var(--r1) 0 0 var(--r1)}.seg a:last-child{border-radius:0 var(--r1) var(--r1) 0}
+.fine{margin-top:12px;font-size:12px;color:var(--mute)}
+.fine a{color:var(--sub)}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);z-index:400;pointer-events:none}
+@media (pointer:coarse){.chip{min-height:36px;padding:0 12px}.acts a,.ltabs button{min-height:44px}.langsel,.search input{height:44px}.sheet .x{width:44px;height:44px;right:2px;top:2px}.rhead .clear{min-height:36px}}
 /* 휴대폰·태블릿 */
 @media (max-width:860px){
+ html,body{height:auto}
  .app{display:block;height:auto}
- .side{border-right:0}
- .top{padding:18px 16px 8px}
- .chips{padding:8px 16px 2px}
- .summary{padding:10px 16px 4px}
- .mapwrap{height:58vh;min-height:360px;margin:10px 16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
- .list{overflow:visible;padding:4px 8px 24px}
- .sheet{position:fixed;left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));z-index:1000;max-height:80vh;overflow-y:auto}
- .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 10px}
- .foot{border-top:0}
- .m-order{display:flex;flex-direction:column}
+ .side{border-right:0;overflow:visible}
+ .mapwrap{height:58vh;min-height:360px;margin:12px 16px 0;border-radius:var(--r3);overflow:hidden;border:1px solid var(--line)}
+ .sec{position:static}
+ .sheet{position:fixed;left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));z-index:1100;max-height:80vh;overflow-y:auto}
+ .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 12px}
+ .foot{margin-top:8px}
 }
 </style>
 </head>
 <body>
-<select class="langsel" id="langsel" aria-label="Language"><option value="../">한국어</option><option value="../en/" selected>English</option><option value="../zh/">简体中文</option><option value="../ja/">日本語</option></select>
 <div class="app">
  <aside class="side">
   <div class="top">
-   <div class="brand"><div class="logo">F</div><h1>Korea Festival Map</h1></div>
+   <div class="brand"><div class="logo" aria-hidden="true">F</div><h1>Korea Festival Map</h1><select class="langsel" id="langsel" aria-label="Language"><option value="../">한국어</option><option value="../en/" selected>English</option><option value="../zh/">简体中文</option><option value="../ja/">日本語</option></select></div>
    <p class="lead">What&#x27;s on in Korea this winter? Dates come from Korea Tourism Organization listings and organizers&#x27; official announcements.</p>
-   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search festival or region (e.g. Gangwon, sunrise)"></label>
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search festival or region (e.g. Gangwon, sunrise)"></label>
   </div>
   <div class="chips" id="months"></div>
   <div class="chips" id="types"></div>
-  <div class="summary"><div class="stat"><b id="sLive">0</b><span>On now</span></div><div class="stat"><b id="sSoon">0</b><span>Starting within 2 weeks</span></div><div class="stat"><b id="sAll">0</b><span>Shown</span></div></div>
+  <div class="summary" aria-live="polite"><div class="stat"><b id="sLive">0</b><span>On now</span></div><div class="stat"><b id="sSoon">0</b><span>Starting within 2 weeks</span></div><div class="stat"><b id="sAll">0</b><span>Shown</span></div></div>
   <div class="mapwrap" id="mapwrap-m"></div>
-  <div class="list" id="list"></div>
-  <div class="foot">Dates were checked on <span id="checked"></span> against Korea Tourism Organization listings and official announcements. They can change with weather or local circumstances, so please check the official website before you go. Festival names and place names here are our own translations unless marked official. Map boundaries: Statistics Korea (2013).<nav class="sitelinks" aria-label="Main menu" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px"><a href="weekend/">This weekend</a><a href="../" lang="ko" hreflang="ko">한국어 사이트</a><a href="../about/" hreflang="ko">About (Korean)</a><a href="../privacy/" hreflang="ko">Privacy policy (Korean)</a><a href="../contact/" hreflang="ko">Contact</a></nav><noscript><p>The map needs JavaScript. You can pick a festival from the list below.</p><ul><li><a href="festival/kto-2987791/">2026 DMZ OPEN Festival (Mon, Oct 12, 2026 – Sun, Nov 29, 2026, Gyeonggi)</a></li><li><a href="festival/kto-3468240/">The Birth of the Jeolla Governor (History Experience Program) (Sun, Oct 18, 2026 – Sun, Nov 29, 2026, Jeonbuk)</a></li><li><a href="festival/kto-2789700/">Unjeong Lake Park Fireworks Festival (Sat, Oct 31, 2026 – Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/sm2-36/">Sejong Beartree Park Christmas Fantasy (Mon, Nov 23, 2026 – Tue, Feb 2, 2027, Sejong)</a></li><li><a href="festival/kto-3437916/">Busan Christmas Village (크리스마스 빌리지 부산) (Thu, Nov 26, 2026 – Fri, Dec 25, 2026, Busan)</a></li><li><a href="festival/kto-2853386/">2026 Dan Dan Dan Festival (Thu, Nov 26, 2026 – Sat, Nov 28, 2026, Gangwon)</a></li><li><a href="festival/kto-4179229/">Geoje K-Food Road 92 Day (Fri, Nov 27, 2026 – Sun, Nov 29, 2026, Gyeongnam)</a></li><li><a href="festival/kto-3578130/">Ulsan Christmas Market (울산 크리스마스 마켓) (Fri, Nov 27, 2026 – Sat, Dec 26, 2026, Ulsan)</a></li><li><a href="festival/kto-4111479/">3rd Chudo Island Film Festival (Fri, Nov 27, 2026 – Sun, Nov 29, 2026, Gyeongnam)</a></li><li><a href="festival/haeundae-light/">Haeundae Light Festival (Sat, Nov 28, 2026 – Sun, Jan 10, 2027, Busan)</a></li><li><a href="festival/sm-26/">Jeju Hueree Camellia Festival (Sat, Nov 28, 2026 – Sun, Jan 31, 2027, Jeju)</a></li><li><a href="festival/sm2-33/">Yangcheon Bichenara Light Festival (Sat, Nov 28, 2026 – Mon, Feb 1, 2027, Seoul)</a></li><li><a href="festival/kto-3569496/">Damgeurangkke Nanurangkke (Kimchi-Making Day) (Sun, Nov 29, 2026, Jeonbuk)</a></li><li><a href="festival/kto-3545306/">Pocheon Pet Festa (Sun, Nov 29, 2026, Gyeonggi)</a></li><li><a href="festival/kto-4153641/">2026 Lucky Chilgok Christmas Market (Tue, Dec 1, 2026 – Sun, Jan 10, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-30/">Seoul Gwanak Starlight Walk (Tue, Dec 1, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/sm2-34/">Gyeonggi Northern Office Winter Light Festival (Tue, Dec 1, 2026 – Thu, Feb 18, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-38/">Vicheollin Winter Flower &amp; Butterfly Flower Festival (Tue, Dec 1, 2026 – Thu, Dec 31, 2026, Jeju)</a></li><li><a href="festival/sm2-39/">Camellia Hill Camellia Festival (Tue, Dec 1, 2026 – Sun, Jan 31, 2027, Jeju)</a></li><li><a href="festival/kto-3522322/">Oh Slow Vintage Christmas Market (오슬로우 빈티지 크리스마스 마켓) (Fri, Dec 4, 2026 – Sun, Dec 20, 2026, Incheon)</a></li><li><a href="festival/kto-4088149/">Balcony Music Show &amp; Street Festa (Sat, Dec 5, 2026, Busan)</a></li><li><a href="festival/kto-4144190/">2026 Incheon Airport On-Art Festival (Sat, Dec 5, 2026, Incheon)</a></li><li><a href="festival/sm-04/">Yangpyeong Sumi Village Smelt &amp; Trout Festival (Sat, Dec 5, 2026 – Sun, Mar 7, 2027, Gyeonggi)</a></li><li><a href="festival/kto-4178037/">Seoul Korean Dance Festival (Mon, Dec 7, 2026 – Tue, Dec 8, 2026, Seoul)</a></li><li><a href="festival/kto-3035607/">Gwanghwamun Market (광화문 마켓) (Fri, Dec 11, 2026 – Sun, Jan 10, 2027, Seoul)</a></li><li><a href="festival/kto-1139979/">Nonsan Yangchon Dried Persimmon Festival (Fri, Dec 11, 2026 – Sun, Dec 13, 2026, Chungnam)</a></li><li><a href="festival/kto-1095732/">Seoul Lantern Festival (서울빛초롱축제) (Fri, Dec 11, 2026 – Sun, Jan 31, 2027, Seoul)</a></li><li><a href="festival/kto-2785797/">Lights of Cheonggyecheon (Fri, Dec 11, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/kto-2515174/">2026 Nationwide AI Festival (Fri, Dec 11, 2026 – Sun, Dec 13, 2026, Seoul)</a></li><li><a href="festival/sm2-28/">Seoul Light Gwanghwamun (Sat, Dec 12, 2026 – Mon, Jan 4, 2027, Seoul)</a></li><li><a href="festival/kto-4178087/">3rd Iksan Christmas Market (Fri, Dec 18, 2026 – Fri, Dec 25, 2026, Jeonbuk)</a></li><li><a href="festival/kto-3432658/">Hampyeong Winter Light Festival (Fri, Dec 18, 2026 – Thu, Dec 31, 2026, Jeonnam)</a></li><li><a href="festival/sm2-29/">Seoul Light DDP Winter (Fri, Dec 18, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/sm-28/">Seoul Plaza Ice Skating Rink (Sat, Dec 19, 2026 – Mon, Feb 8, 2027, Seoul)</a></li><li><a href="festival/sm2-31/">Romantic Hangang Christmas Market (Sat, Dec 19, 2026 – Fri, Dec 25, 2026, Seoul)</a></li><li><a href="festival/sm2-32/">Gangnam Media Winter Festa (Sat, Dec 19, 2026 – Sun, Jan 3, 2027, Seoul)</a></li><li><a href="festival/sm2-35/">Busan Oncheoncheon Stream Light Festival (Sat, Dec 19, 2026 – Mon, Feb 1, 2027, Busan)</a></li><li><a href="festival/sm-20/">Bonghwa Buncheon Santa Village (Sun, Dec 20, 2026 – Mon, Feb 15, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-42/">Ganghwa Smelt Festival (Mon, Dec 21, 2026 – Tue, Feb 16, 2027, Incheon)</a></li><li><a href="festival/kto-2641128/">Suseong Light Art Festival (Thu, Dec 24, 2026 – Sun, Jan 3, 2027, Daegu)</a></li><li><a href="festival/kto-2933428/">Ulsan Seongnam-dong Snow Festival (Thu, Dec 24, 2026 – Sun, Dec 27, 2026, Ulsan)</a></li><li><a href="festival/kto-2802702/">Pocheon Baegun Valley Dongjanggun (Winter) Festival (Thu, Dec 24, 2026 – Tue, Feb 9, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-43/">Ganghwa Wangbang Village Ice Festival (Fri, Dec 25, 2026 – Wed, Mar 3, 2027, Incheon)</a></li><li><a href="festival/sm2-44/">Ganghwa Gilsang Smelt Festival (Fri, Dec 25, 2026 – Sun, Mar 28, 2027, Incheon)</a></li><li><a href="festival/sm2-40/">Yangju Snow Festival (Sun, Dec 27, 2026 – Tue, Feb 16, 2027, Gyeonggi)</a></li><li><a href="festival/kto-674023/">Jeongdongjin Sunrise Festival (정동진 해맞이 행사) (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/kto-3049823/">4th Winter in Yangpyeong (Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/sm-01/">Jeongdongjin Sunrise Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm-17/">Haenam Ttangkkeut (Land&#x27;s End) Sunset &amp; Sunrise Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Jeonnam)</a></li><li><a href="festival/sm-27/">Seoul Hangang Sledding Hills (Thu, Dec 31, 2026 – Thu, Feb 18, 2027, Seoul)</a></li><li><a href="festival/sm-33/">Incheon New Year&#x27;s Eve Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Incheon)</a></li><li><a href="festival/sm2-01/">Sokcho New Year Welcoming Event &amp; Sunrise Performance (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm2-02/">Samcheok Beach Countdown (Thu, Dec 31, 2026, Gangwon)</a></li><li><a href="festival/sm2-20/">Bosingak New Year&#x27;s Eve Bell-Ringing Ceremony (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/sm2-21/">Jeonju New Year&#x27;s Eve Festival (Thu, Dec 31, 2026, Jeonbuk)</a></li><li><a href="festival/kto-386053/">Pyeongchang Trout Festival (평창송어축제) (Fri, Jan 1, 2027 – Sun, Jan 31, 2027, Gangwon)</a></li><li><a href="festival/cheongyang-ice/">Chilgapsan Ice Fountain Festival (Cheongyang Alps Village) (Fri, Jan 1, 2027 – Sun, Feb 21, 2027, Chungnam)</a></li><li><a href="festival/sm-14/">Buan Byeonsan Peninsula Sunrise Cultural Festival (Fri, Jan 1, 2027, Jeonbuk)</a></li><li><a href="festival/sm-23/">Goseong Sunrise Event (Namsan Park &amp; Sunrise Park) (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm-24/">Geochang Gamaksan Mountain Sunrise Event (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm-29/">Busan Songdo Sunrise Festival (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm-30/">Gwangalli New Year Sunrise Drone Show (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-03/">Yangyang Naksan Beach Sunrise Festival (Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm2-04/">Ulleung Korea Sunrise Festival (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-05/">Uljin Mangyangjeong Beach Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-06/">Mungyeong Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-07/">Yeongju Cheoltansan Mountain New Year Sunrise (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-08/">Uiseong Bonguisan Mountain Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-09/">Daegu Dong-gu Dongchon Resort Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-10/">Suseong-gu Cheoneulsan Mountain Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-11/">Dalseong Samunjin Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-12/">Haeundae Beach Sunrise (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-13/">Oryukdo Skywalk Sunrise (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-14/">Tongyeong Yi Sun-sin Park Sunrise (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm2-15/">Uiryeong Sotbawi Rock Sunrise (Wishing for Wealth) (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm2-17/">Seoul Inwangsan Mountain Sunrise (Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/sm2-18/">Haneul Park Sunrise (Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/kto-507599/">Hwacheon Sancheoneo Ice Festival (얼음나라화천 산천어축제) (Sat, Jan 9, 2027 – Sun, Jan 31, 2027, Gangwon)</a></li><li><a href="festival/sm-19/">Yeongyang Kkongkkong Winter Festival (Sat, Jan 9, 2027 – Mon, Feb 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm-13/">Muju Chori Kkongkkong (Ice Play) Festival (Sun, Jan 10, 2027 – Mon, Jan 25, 2027, Jeonbuk)</a></li><li><a href="festival/sm2-41/">Gapyeong Cheongpyeong Trout &amp; Smelt Ice Festival (Mon, Jan 11, 2027 – Wed, Mar 3, 2027, Gyeonggi)</a></li><li><a href="festival/kto-1882134/">Cheorwon Hantangang River Ice Trekking Festival (철원 한탄강 얼음트레킹 축제) (Sat, Jan 16, 2027 – Sun, Feb 14, 2027, Gangwon)</a></li><li><a href="festival/sm2-45/">Uiwang Wangsong Lake Winter Festival (Sat, Jan 16, 2027 – Mon, Feb 1, 2027, Gyeonggi)</a></li><li><a href="festival/sm-03/">Anseong Dongmakgol Smelt (Ice Fishing) Festival (Sun, Jan 17, 2027 – Mon, Feb 15, 2027, Gyeonggi)</a></li><li><a href="festival/sm-09/">Hongseong Namdang Port Cockle Festival (Sun, Jan 17, 2027 – Mon, Feb 22, 2027, Chungnam)</a></li><li><a href="festival/sm-18/">Sangju Dried Persimmon Festival (Fri, Jan 22, 2027 – Sun, Jan 24, 2027, Gyeongbuk)</a></li><li><a href="festival/sm-06/">Danyang Winter Play Festival (Sat, Jan 23, 2027 – Tue, Jan 26, 2027, Chungbuk)</a></li><li><a href="festival/sm2-47/">Haman Dried Persimmon Festival (Sat, Jan 23, 2027 – Mon, Jan 25, 2027, Gyeongnam)</a></li><li><a href="festival/sm-16/">Muan Winter Mullet Festival (Sun, Jan 24, 2027 – Mon, Jan 25, 2027, Jeonnam)</a></li><li><a href="festival/sm2-59/">Namsangol Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-60/">Unhyeongung Palace Lunar New Year Event (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-61/">National Folk Museum Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-62/">Seoul Museum of History Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-63/">Gyeongbokgung Palace Sehwa (New Year Painting) Giveaway (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-51/">Dalbae Full Moon Festival (Sun, Feb 21, 2027, Daegu)</a></li><li><a href="festival/sm2-52/">Gijang Jangan First Full Moon Daljip (Bonfire) Festival (Sun, Feb 21, 2027, Busan)</a></li><li><a href="festival/sm2-53/">Cheongdo First Full Moon Folk Festival (Sun, Feb 21, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-54/">Yanggu Center-of-Korea Full Moon Festival (Sun, Feb 21, 2027, Gangwon)</a></li><li><a href="festival/sm2-55/">Nowon First Full Moon Festival (Sun, Feb 21, 2027, Seoul)</a></li><li><a href="festival/sm2-56/">Yeoju First Full Moon Daljip Burning (Sun, Feb 21, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-57/">Dongtan First Full Moon Daljip Burning (Sun, Feb 21, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-58/">Gossaum Nori (Traditional Straw-Rope Battle) Festival (Sun, Feb 21, 2027, Gwangju)</a></li><li><a href="festival/sm-10/">Nonsan World Strawberry Industry Expo (Fri, Feb 26, 2027 – Sun, Mar 21, 2027, Chungnam)</a></li><li><a href="festival/sm-21/">Uljin Snow Crab &amp; Red Snow Crab Festival (Sat, Feb 27, 2027 – Tue, Mar 2, 2027, Gyeongbuk)</a></li><li><a href="festival/sm-08/">Jecheon Red Odeng (Spicy Fish Cake) Festival (Sun, Feb 28, 2027 – Tue, Mar 2, 2027, Chungbuk)</a></li><li><a href="festival/sm2-49/">Jeongseon Buckwheat Crepe Festival (Sun, Feb 28, 2027 – Tue, Mar 2, 2027, Gangwon)</a></li><li><a href="festival/sm2-50/">Yangyang Naksan Beach Moonlight Bonfire Festival (Sun, Feb 28, 2027 – Mon, Mar 1, 2027, Gangwon)</a></li></ul></noscript></div>
+  <div class="ltabs" id="ltabs" role="tablist"><button type="button" role="tab" id="tabList" class="on" aria-selected="true" aria-controls="list"></button><button type="button" role="tab" id="tabHome" aria-selected="false" aria-controls="lhome"></button></div>
+  <div class="list" id="list" role="tabpanel" aria-labelledby="tabList"></div>
+  <div class="list lhome" id="lhome" role="tabpanel" aria-labelledby="tabHome" hidden></div>
+  <div class="foot">Dates were checked on <span id="checked"></span> against Korea Tourism Organization listings and official announcements. They can change with weather or local circumstances, so please check the official website before you go. Festival names and place names here are our own translations unless marked official. Map boundaries: Statistics Korea (2013).<nav class="sitelinks" aria-label="Main menu" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px"><a href="weekend/">This weekend</a><a href="../" lang="ko" hreflang="ko">한국어 사이트</a><a href="../about/" hreflang="ko">About (Korean)</a><a href="../privacy/" hreflang="ko">Privacy policy (Korean)</a><a href="../contact/" hreflang="ko">Contact</a></nav><noscript><p>The map needs JavaScript. You can pick a festival from the list below.</p><ul><li><a href="festival/sm3-08/">유성온날 (Fri, Aug 14, 2026 – Fri, Dec 11, 2026, Daejeon)</a></li><li><a href="festival/sm3-35/">서울랜드 메리 매일 크리스마스 (Thu, Oct 1, 2026 – Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/kto-2987791/">2026 DMZ OPEN Festival (Mon, Oct 12, 2026 – Sun, Nov 29, 2026, Gyeonggi)</a></li><li><a href="festival/kto-3468240/">The Birth of the Jeolla Governor (History Experience Program) (Sun, Oct 18, 2026 – Sun, Nov 29, 2026, Jeonbuk)</a></li><li><a href="festival/sm3-32/">석촌호수 루미나리에 (Fri, Oct 30, 2026 – Sun, Feb 28, 2027, Seoul)</a></li><li><a href="festival/kto-2789700/">Unjeong Lake Park Fireworks Festival (Sat, Oct 31, 2026 – Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/sm3-09/">울산 크리스마스 문화대축제 (Sun, Nov 1, 2026 – Sun, Jan 3, 2027, Ulsan)</a></li><li><a href="festival/nv-09/">2026 롯데타운 크리스마스 마켓 (Thu, Nov 19, 2026 – Sun, Jan 3, 2027, Seoul)</a></li><li><a href="festival/sm3-04/">제물포구 동인천역 북광장 크리스마스 트리 (Fri, Nov 20, 2026 – Fri, Feb 12, 2027, Incheon)</a></li><li><a href="festival/sm3-33/">롯데월드 어드벤처 크리스마스 축제 (Sat, Nov 21, 2026 – Sun, Dec 27, 2026, Seoul)</a></li><li><a href="festival/nv-07/">2026 안산 겨울 빛의 나라 (Sat, Nov 21, 2026 – Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/sm2-36/">Sejong Beartree Park Christmas Fantasy (Mon, Nov 23, 2026 – Tue, Feb 2, 2027, Sejong)</a></li><li><a href="festival/sm3-02/">연수구 크리스마스트리 문화 축제 (Wed, Nov 25, 2026 – Fri, Jan 15, 2027, Incheon)</a></li><li><a href="festival/kto-3437916/">Busan Christmas Village (크리스마스 빌리지 부산) (Thu, Nov 26, 2026 – Fri, Dec 25, 2026, Busan)</a></li><li><a href="festival/kto-2853386/">2026 Dan Dan Dan Festival (Thu, Nov 26, 2026 – Sat, Nov 28, 2026, Gangwon)</a></li><li><a href="festival/sm3-01/">계양구 크리스마스트리 문화행사 (Thu, Nov 26, 2026 – Sun, Jan 31, 2027, Incheon)</a></li><li><a href="festival/sm3-03/">영종소리 울려라~ 메리 크리스마스 (Thu, Nov 26, 2026 – Sun, Jan 31, 2027, Incheon)</a></li><li><a href="festival/kto-4179229/">Geoje K-Food Road 92 Day (Fri, Nov 27, 2026 – Sun, Nov 29, 2026, Gyeongnam)</a></li><li><a href="festival/kto-3578130/">Ulsan Christmas Market (울산 크리스마스 마켓) (Fri, Nov 27, 2026 – Sat, Dec 26, 2026, Ulsan)</a></li><li><a href="festival/kto-4111479/">3rd Chudo Island Film Festival (Fri, Nov 27, 2026 – Sun, Nov 29, 2026, Gyeongnam)</a></li><li><a href="festival/sm3-06/">대전시청 성탄트리 점등 (Fri, Nov 27, 2026 – Sat, Jan 30, 2027, Daejeon)</a></li><li><a href="festival/haeundae-light/">Haeundae Light Festival (Sat, Nov 28, 2026 – Sun, Jan 10, 2027, Busan)</a></li><li><a href="festival/sm-26/">Jeju Hueree Camellia Festival (Sat, Nov 28, 2026 – Sun, Jan 31, 2027, Jeju)</a></li><li><a href="festival/sm2-33/">Yangcheon Bichenara Light Festival (Sat, Nov 28, 2026 – Mon, Feb 1, 2027, Seoul)</a></li><li><a href="festival/sm3-34/">에버랜드 크리스마스 판타지 (Sat, Nov 28, 2026 – Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/nv-14/">동작구 이수미로 골목축제 (Sat, Nov 28, 2026, Seoul)</a></li><li><a href="festival/nv-15/">한국민속촌 &#x27;설레는 신비마을, 정령들의 초대&#x27; (Sat, Nov 28, 2026 – Sun, Jan 24, 2027, Gyeonggi)</a></li><li><a href="festival/kto-3569496/">Damgeurangkke Nanurangkke (Kimchi-Making Day) (Sun, Nov 29, 2026, Jeonbuk)</a></li><li><a href="festival/kto-3545306/">Pocheon Pet Festa (Sun, Nov 29, 2026, Gyeonggi)</a></li><li><a href="festival/kto-4153641/">2026 Lucky Chilgok Christmas Market (Tue, Dec 1, 2026 – Sun, Jan 10, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-30/">Seoul Gwanak Starlight Walk (Tue, Dec 1, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/sm2-34/">Gyeonggi Northern Office Winter Light Festival (Tue, Dec 1, 2026 – Thu, Feb 18, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-38/">Vicheollin Winter Flower &amp; Butterfly Flower Festival (Tue, Dec 1, 2026 – Thu, Dec 31, 2026, Jeju)</a></li><li><a href="festival/sm2-39/">Camellia Hill Camellia Festival (Tue, Dec 1, 2026 – Sun, Jan 31, 2027, Jeju)</a></li><li><a href="festival/sm3-05/">광주송정역 12월 가장 예쁜 역 (Tue, Dec 1, 2026 – Sun, Jan 3, 2027, Gwangju)</a></li><li><a href="festival/kto-3522322/">Oh Slow Vintage Christmas Market (오슬로우 빈티지 크리스마스 마켓) (Fri, Dec 4, 2026 – Sun, Dec 20, 2026, Incheon)</a></li><li><a href="festival/kto-4088149/">Balcony Music Show &amp; Street Festa (Sat, Dec 5, 2026, Busan)</a></li><li><a href="festival/kto-4144190/">2026 Incheon Airport On-Art Festival (Sat, Dec 5, 2026, Incheon)</a></li><li><a href="festival/sm-04/">Yangpyeong Sumi Village Smelt &amp; Trout Festival (Sat, Dec 5, 2026 – Sun, Mar 7, 2027, Gyeonggi)</a></li><li><a href="festival/sm3-07/">국립중앙과학관 2026 첨단기술 원정대 (Sat, Dec 5, 2026 – Sun, Dec 6, 2026, Daejeon)</a></li><li><a href="festival/sm3-10/">선암호수공원 겨울빛 축제 (Sat, Dec 5, 2026 – Sun, Jan 31, 2027, Ulsan)</a></li><li><a href="festival/nv-01/">부안 설(雪)숭어 축제 (Sat, Dec 5, 2026 – Sun, Dec 6, 2026, Jeonbuk)</a></li><li><a href="festival/nv-03/">동계 밤 올림픽 (Sat, Dec 5, 2026, Jeonbuk)</a></li><li><a href="festival/nv-08/">2026 의정부 크리스마스마켓 (Sat, Dec 5, 2026, Gyeonggi)</a></li><li><a href="festival/kto-4178037/">Seoul Korean Dance Festival (Mon, Dec 7, 2026 – Tue, Dec 8, 2026, Seoul)</a></li><li><a href="festival/sm3-38/">더현대 서울 크리스마스 빌리지 (Thu, Dec 10, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/kto-3035607/">Gwanghwamun Market (광화문 마켓) (Fri, Dec 11, 2026 – Sun, Jan 10, 2027, Seoul)</a></li><li><a href="festival/kto-1139979/">Nonsan Yangchon Dried Persimmon Festival (Fri, Dec 11, 2026 – Sun, Dec 13, 2026, Chungnam)</a></li><li><a href="festival/kto-1095732/">Seoul Lantern Festival (서울빛초롱축제) (Fri, Dec 11, 2026 – Sun, Jan 31, 2027, Seoul)</a></li><li><a href="festival/kto-2785797/">Lights of Cheonggyecheon (Fri, Dec 11, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/kto-2515174/">2026 Nationwide AI Festival (Fri, Dec 11, 2026 – Sun, Dec 13, 2026, Seoul)</a></li><li><a href="festival/sm2-28/">Seoul Light Gwanghwamun (Sat, Dec 12, 2026 – Mon, Jan 4, 2027, Seoul)</a></li><li><a href="festival/sm3-27/">따뜻한 하루 반짝이는 이천 (Sat, Dec 12, 2026 – Sun, Dec 20, 2026, Gyeonggi)</a></li><li><a href="festival/sm3-30/">2026 제주 북케이션 위크 (Sat, Dec 12, 2026 – Sun, Dec 13, 2026, Jeju)</a></li><li><a href="festival/nv-05/">2026 영암 고구마 달빛축제 (Sat, Dec 12, 2026, Jeonnam)</a></li><li><a href="festival/nv-06/">거창 크리스마스트리축제 (Sun, Dec 13, 2026 – Mon, Jan 25, 2027, Gyeongnam)</a></li><li><a href="festival/kto-4178087/">3rd Iksan Christmas Market (Fri, Dec 18, 2026 – Fri, Dec 25, 2026, Jeonbuk)</a></li><li><a href="festival/kto-3432658/">Hampyeong Winter Light Festival (Fri, Dec 18, 2026 – Thu, Dec 31, 2026, Jeonnam)</a></li><li><a href="festival/sm2-29/">Seoul Light DDP Winter (Fri, Dec 18, 2026 – Thu, Dec 31, 2026, Seoul)</a></li><li><a href="festival/sm3-39/">국립중앙박물관 마리 앙투아네트 스타일 특별전 (Fri, Dec 18, 2026 – Wed, Mar 31, 2027, Seoul)</a></li><li><a href="festival/sm-28/">Seoul Plaza Ice Skating Rink (Sat, Dec 19, 2026 – Mon, Feb 8, 2027, Seoul)</a></li><li><a href="festival/sm2-31/">Romantic Hangang Christmas Market (Sat, Dec 19, 2026 – Fri, Dec 25, 2026, Seoul)</a></li><li><a href="festival/sm2-32/">Gangnam Media Winter Festa (Sat, Dec 19, 2026 – Sun, Jan 3, 2027, Seoul)</a></li><li><a href="festival/sm2-35/">Busan Oncheoncheon Stream Light Festival (Sat, Dec 19, 2026 – Mon, Feb 1, 2027, Busan)</a></li><li><a href="festival/sm3-16/">신안 섬 겨울꽃 축제 (Sat, Dec 19, 2026 – Mon, Jan 18, 2027, Jeonnam)</a></li><li><a href="festival/sm-20/">Bonghwa Buncheon Santa Village (Sun, Dec 20, 2026 – Mon, Feb 15, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-42/">Ganghwa Smelt Festival (Mon, Dec 21, 2026 – Tue, Feb 16, 2027, Incheon)</a></li><li><a href="festival/nv-04/">제6회 강릉크리스마스겨울축제 (Wed, Dec 23, 2026, Gangwon)</a></li><li><a href="festival/kto-2641128/">Suseong Light Art Festival (Thu, Dec 24, 2026 – Sun, Jan 3, 2027, Daegu)</a></li><li><a href="festival/kto-2933428/">Ulsan Seongnam-dong Snow Festival (Thu, Dec 24, 2026 – Sun, Dec 27, 2026, Ulsan)</a></li><li><a href="festival/kto-2802702/">Pocheon Baegun Valley Dongjanggun (Winter) Festival (Thu, Dec 24, 2026 – Tue, Feb 9, 2027, Gyeonggi)</a></li><li><a href="festival/sm3-15/">담양 산타축제 (Thu, Dec 24, 2026 – Fri, Dec 25, 2026, Jeonnam)</a></li><li><a href="festival/sm2-43/">Ganghwa Wangbang Village Ice Festival (Fri, Dec 25, 2026 – Wed, Mar 3, 2027, Incheon)</a></li><li><a href="festival/sm2-44/">Ganghwa Gilsang Smelt Festival (Fri, Dec 25, 2026 – Sun, Mar 28, 2027, Incheon)</a></li><li><a href="festival/sm2-40/">Yangju Snow Festival (Sun, Dec 27, 2026 – Tue, Feb 16, 2027, Gyeonggi)</a></li><li><a href="festival/kto-674023/">Jeongdongjin Sunrise Festival (정동진 해맞이 행사) (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/kto-3049823/">4th Winter in Yangpyeong (Thu, Dec 31, 2026, Gyeonggi)</a></li><li><a href="festival/sm-01/">Jeongdongjin Sunrise Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm-17/">Haenam Ttangkkeut (Land&#x27;s End) Sunset &amp; Sunrise Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Jeonnam)</a></li><li><a href="festival/sm-27/">Seoul Hangang Sledding Hills (Thu, Dec 31, 2026 – Thu, Feb 18, 2027, Seoul)</a></li><li><a href="festival/sm-33/">Incheon New Year&#x27;s Eve Festival (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Incheon)</a></li><li><a href="festival/sm2-01/">Sokcho New Year Welcoming Event &amp; Sunrise Performance (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm2-02/">Samcheok Beach Countdown (Thu, Dec 31, 2026, Gangwon)</a></li><li><a href="festival/sm2-20/">Bosingak New Year&#x27;s Eve Bell-Ringing Ceremony (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/sm2-21/">Jeonju New Year&#x27;s Eve Festival (Thu, Dec 31, 2026, Jeonbuk)</a></li><li><a href="festival/sm3-17/">순천 와온해변 해넘이·해맞이 (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Jeonnam)</a></li><li><a href="festival/sm3-18/">진도 세방낙조 해넘이·해맞이 (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Jeonnam)</a></li><li><a href="festival/sm3-21/">변산해넘이축제 (Thu, Dec 31, 2026, Jeonbuk)</a></li><li><a href="festival/nv-02/">카운트다운 부산 (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/nv-19/">왜목마을 해넘이·해돋이 소원제 (Thu, Dec 31, 2026 – Fri, Jan 1, 2027, Chungnam)</a></li><li><a href="festival/kto-386053/">Pyeongchang Trout Festival (평창송어축제) (Fri, Jan 1, 2027 – Sun, Jan 31, 2027, Gangwon)</a></li><li><a href="festival/cheongyang-ice/">Chilgapsan Ice Fountain Festival (Cheongyang Alps Village) (Fri, Jan 1, 2027 – Sun, Feb 21, 2027, Chungnam)</a></li><li><a href="festival/sm-14/">Buan Byeonsan Peninsula Sunrise Cultural Festival (Fri, Jan 1, 2027, Jeonbuk)</a></li><li><a href="festival/sm-23/">Goseong Sunrise Event (Namsan Park &amp; Sunrise Park) (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm-24/">Geochang Gamaksan Mountain Sunrise Event (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm-29/">Busan Songdo Sunrise Festival (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm-30/">Gwangalli New Year Sunrise Drone Show (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-03/">Yangyang Naksan Beach Sunrise Festival (Fri, Jan 1, 2027, Gangwon)</a></li><li><a href="festival/sm2-04/">Ulleung Korea Sunrise Festival (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-05/">Uljin Mangyangjeong Beach Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-06/">Mungyeong Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-07/">Yeongju Cheoltansan Mountain New Year Sunrise (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-08/">Uiseong Bonguisan Mountain Sunrise Event (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-09/">Daegu Dong-gu Dongchon Resort Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-10/">Suseong-gu Cheoneulsan Mountain Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-11/">Dalseong Samunjin Sunrise (Fri, Jan 1, 2027, Daegu)</a></li><li><a href="festival/sm2-12/">Haeundae Beach Sunrise (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-13/">Oryukdo Skywalk Sunrise (Fri, Jan 1, 2027, Busan)</a></li><li><a href="festival/sm2-14/">Tongyeong Yi Sun-sin Park Sunrise (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm2-15/">Uiryeong Sotbawi Rock Sunrise (Wishing for Wealth) (Fri, Jan 1, 2027, Gyeongnam)</a></li><li><a href="festival/sm2-17/">Seoul Inwangsan Mountain Sunrise (Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/sm2-18/">Haneul Park Sunrise (Fri, Jan 1, 2027, Seoul)</a></li><li><a href="festival/sm3-19/">보성 율포해수욕장 해맞이 (Fri, Jan 1, 2027, Jeonnam)</a></li><li><a href="festival/sm3-20/">익산 백제왕궁 해맞이 행사 (Fri, Jan 1, 2027, Jeonbuk)</a></li><li><a href="festival/sm3-22/">군산 탁류길 해돋이 문화제 (Fri, Jan 1, 2027, Jeonbuk)</a></li><li><a href="festival/sm3-23/">김제 성산공원 해맞이 행사 (Fri, Jan 1, 2027, Jeonbuk)</a></li><li><a href="festival/nv-17/">2027 새해 해맞이 행사(안동) (Fri, Jan 1, 2027, Gyeongbuk)</a></li><li><a href="festival/kto-507599/">Hwacheon Sancheoneo Ice Festival (얼음나라화천 산천어축제) (Sat, Jan 9, 2027 – Sun, Jan 31, 2027, Gangwon)</a></li><li><a href="festival/sm-19/">Yeongyang Kkongkkong Winter Festival (Sat, Jan 9, 2027 – Mon, Feb 1, 2027, Gyeongbuk)</a></li><li><a href="festival/sm-13/">Muju Chori Kkongkkong (Ice Play) Festival (Sun, Jan 10, 2027 – Mon, Jan 25, 2027, Jeonbuk)</a></li><li><a href="festival/sm2-41/">Gapyeong Cheongpyeong Trout &amp; Smelt Ice Festival (Mon, Jan 11, 2027 – Wed, Mar 3, 2027, Gyeonggi)</a></li><li><a href="festival/kto-1882134/">Cheorwon Hantangang River Ice Trekking Festival (철원 한탄강 얼음트레킹 축제) (Sat, Jan 16, 2027 – Sun, Feb 14, 2027, Gangwon)</a></li><li><a href="festival/sm2-45/">Uiwang Wangsong Lake Winter Festival (Sat, Jan 16, 2027 – Mon, Feb 1, 2027, Gyeonggi)</a></li><li><a href="festival/sm-03/">Anseong Dongmakgol Smelt (Ice Fishing) Festival (Sun, Jan 17, 2027 – Mon, Feb 15, 2027, Gyeonggi)</a></li><li><a href="festival/sm-09/">Hongseong Namdang Port Cockle Festival (Sun, Jan 17, 2027 – Mon, Feb 22, 2027, Chungnam)</a></li><li><a href="festival/sm-18/">Sangju Dried Persimmon Festival (Fri, Jan 22, 2027 – Sun, Jan 24, 2027, Gyeongbuk)</a></li><li><a href="festival/nv-28/">영동곶감축제(2027) (Fri, Jan 22, 2027 – Sun, Jan 24, 2027, Chungbuk)</a></li><li><a href="festival/sm-06/">Danyang Winter Play Festival (Sat, Jan 23, 2027 – Tue, Jan 26, 2027, Chungbuk)</a></li><li><a href="festival/sm2-47/">Haman Dried Persimmon Festival (Sat, Jan 23, 2027 – Mon, Jan 25, 2027, Gyeongnam)</a></li><li><a href="festival/sm-16/">Muan Winter Mullet Festival (Sun, Jan 24, 2027 – Mon, Jan 25, 2027, Jeonnam)</a></li><li><a href="festival/sm2-59/">Namsangol Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-60/">Unhyeongung Palace Lunar New Year Event (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-61/">National Folk Museum Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-62/">Seoul Museum of History Lunar New Year Festival (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-63/">Gyeongbokgung Palace Sehwa (New Year Painting) Giveaway (Sat, Feb 6, 2027 – Tue, Feb 9, 2027, Seoul)</a></li><li><a href="festival/sm2-51/">Dalbae Full Moon Festival (Sun, Feb 21, 2027, Daegu)</a></li><li><a href="festival/sm2-52/">Gijang Jangan First Full Moon Daljip (Bonfire) Festival (Sun, Feb 21, 2027, Busan)</a></li><li><a href="festival/sm2-53/">Cheongdo First Full Moon Folk Festival (Sun, Feb 21, 2027, Gyeongbuk)</a></li><li><a href="festival/sm2-54/">Yanggu Center-of-Korea Full Moon Festival (Sun, Feb 21, 2027, Gangwon)</a></li><li><a href="festival/sm2-55/">Nowon First Full Moon Festival (Sun, Feb 21, 2027, Seoul)</a></li><li><a href="festival/sm2-56/">Yeoju First Full Moon Daljip Burning (Sun, Feb 21, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-57/">Dongtan First Full Moon Daljip Burning (Sun, Feb 21, 2027, Gyeonggi)</a></li><li><a href="festival/sm2-58/">Gossaum Nori (Traditional Straw-Rope Battle) Festival (Sun, Feb 21, 2027, Gwangju)</a></li><li><a href="festival/sm-10/">Nonsan World Strawberry Industry Expo (Fri, Feb 26, 2027 – Sun, Mar 21, 2027, Chungnam)</a></li><li><a href="festival/sm-21/">Uljin Snow Crab &amp; Red Snow Crab Festival (Sat, Feb 27, 2027 – Tue, Mar 2, 2027, Gyeongbuk)</a></li><li><a href="festival/sm-08/">Jecheon Red Odeng (Spicy Fish Cake) Festival (Sun, Feb 28, 2027 – Tue, Mar 2, 2027, Chungbuk)</a></li><li><a href="festival/sm2-49/">Jeongseon Buckwheat Crepe Festival (Sun, Feb 28, 2027 – Tue, Mar 2, 2027, Gangwon)</a></li><li><a href="festival/sm2-50/">Yangyang Naksan Beach Moonlight Bonfire Festival (Sun, Feb 28, 2027 – Mon, Mar 1, 2027, Gangwon)</a></li></ul></noscript></div>
  </aside>
  <main class="mapwrap" id="mapwrap-d">
   <div id="map"></div>
@@ -249,6 +276,7 @@ h1{font-size:21px;font-weight:900;margin:0;letter-spacing:-.4px}
   <div class="wdeco" aria-hidden="true"><div class="garland"></div><div class="flake f1"></div><div class="flake f2"></div><div class="flake f3"></div><div class="bank"></div><div class="deco snowman">⛄</div><div class="deco tree">🎄</div><div class="deco gift">🎁</div><div class="deco sleigh"><span>🦌🦌</span><span>🛷</span><span>🎅</span></div><div class="deco penguin">🐧</div></div>
   <div class="hday" id="hday" hidden></div>
   <div class="sdeco" id="sdeco" aria-hidden="true"></div>
+  <button type="button" class="decobtn" id="decobtn" hidden></button>
   <div class="wcard scard" id="scard" hidden></div>
   <div class="wcard" id="wcard" hidden><b>❄ Winter festival season</b><span>Light festivals, ice festivals and New Year sunrise events are on.</span><nav aria-label="Winter festival links"><a href="weekend/">This weekend</a></nav></div>
   <div class="loading" id="loading">Loading festivals…</div>
@@ -256,12 +284,14 @@ h1{font-size:21px;font-weight:900;margin:0;letter-spacing:-.4px}
  </main>
  <aside class="rside" id="rside"><div id="rhome"></div></aside>
 </div>
-<script>window.I18N={"lang": "en", "data": "festivals.json", "root": "../", "regions": {"서울": "Seoul", "부산": "Busan", "대구": "Daegu", "인천": "Incheon", "광주": "Gwangju", "대전": "Daejeon", "울산": "Ulsan", "세종": "Sejong", "경기": "Gyeonggi", "강원": "Gangwon", "충북": "Chungbuk", "충남": "Chungnam", "전북": "Jeonbuk", "전남": "Jeonnam", "경북": "Gyeongbuk", "경남": "Gyeongnam", "제주": "Jeju"}, "dow": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "ym": "{mon} {y}", "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "types": {"빛": "Lights", "얼음": "Ice", "눈": "Snow", "해맞이": "Sunrise", "먹거리": "Food", "크리스마스": "Christmas", "전통": "Traditional", "기타": "Other"}, "ico": {"빛": "Lgt", "얼음": "Ice", "눈": "Sno", "해맞이": "Sun", "먹거리": "Eat", "크리스마스": "Xms", "전통": "Trd", "기타": "Etc"}, "pin": {"빛": "Lt", "얼음": "Ice", "눈": "Sn", "해맞이": "Sun", "먹거리": "Fd", "크리스마스": "X", "전통": "Tr", "기타": "F"}, "s": {"끝남": "Ended", "일정 미확정": "Dates unconfirmed", "열리는 중": "On now", "오늘 시작": "Starts today", "서 해": "Yellow Sea", "동 해": "East Sea", "남 해": "South Sea", "이번 주말": "This weekend", "{n}개": "{n}", "열리는 축제 보기 →": "festivals open · view →", "축제 종류 색 안내": "Festival type colors", "축제 종류": "Festival types", "이번 겨울 놓치기 아까운 축제": "On now and coming up this winter", "지도나 목록에서 축제를 누르면 여기에 자세히 나와요.": "Select a festival on the map or in the list to see details here.", "지금 열리는 중": "On now", "곧 열려요": "Coming up", "이미 끝났어요": "Ended", "<b>{r}<\/b> 축제": "Festivals in <b>{r}<\/b>", "전체 지역 보기": "Show all regions", "지도에서 지역을 누르면 그 지역 축제만 보여요": "Click a region on the map to see only its festivals", "{r}에는 ": "{r}: ", "조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.": "No festivals match yet.<br>New ones are added when dates are officially announced.", "닫기": "Close", "장소": "Venue", "요금": "Fee", "미확인": "Not confirmed", "공식 홈페이지": "Official website", "공식 홈페이지 (확인 중)": "Official website (not confirmed)", "주변 숙소<small>네이버 지도<\/small>": "Nearby stays<small>Naver Map<\/small>", "일정 출처": "Source", "공식 자료": "Official source", "날씨에 따라 바뀔 수 있어요": "may change due to weather", "<br><b>일정 미확정:<\/b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.": "<br><b>Dates unconfirmed:<\/b> the organizer has not announced them yet. Please check the official notice before you go.", "전체": "All", "축제 정보를 불러오지 못했습니다.": "Could not load festival data.", "일정 미확정 · 공식 발표 전": "Dates TBC · not yet announced", "길찾기": "Directions", "카카오맵": "Kakao Map", "네이버 지도": "Naver Map", "구글 지도": "Google Maps", "사진: 한국관광공사": "Photo: Korea Tourism Organization"}, "hday": {"🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요": "🌅 Happy New Year · See the sunrise festivals", "💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요": "💝 Valentine's Day · Find a festival for two", "🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다": "🇰🇷 March 1st Independence Movement Day (public holiday)", "🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기": "🎈 Children's Day (public holiday) · Festivals for families", "🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다": "🇰🇷 Memorial Day (public holiday)", "🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다": "🇰🇷 Liberation Day (public holiday)", "🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요": "🏞️ National Foundation Day (public holiday)", "ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요": "ㄱㄴ Hangeul Day (public holiday) · Celebrating the Korean alphabet", "🎃 할로윈 · 가을 밤 축제 모아 보기": "🎃 Halloween · Autumn night festivals", "🎄 메리 크리스마스 · 크리스마스 축제 모아 보기": "🎄 Merry Christmas · Browse Christmas festivals", "🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기": "🧧 Seollal (Lunar New Year) holidays · Browse Lunar New Year events", "🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요": "🌕 Jeongwol Daeboreum (first full moon) · Bonfire and moon-viewing events"}, "season": {"weekend": "This weekend", "spring": ["🌸 Spring flower season", "Cherry blossom, canola and tulip festivals. Bloom dates shift by a week or two with the weather, so check the latest bloom news."], "summer": ["🏖️ Summer festival season", "Beach, water and fireworks festivals. Prepare for midday heat and sudden showers, and check last trains for night events."], "autumn": ["🍁 Autumn festival season", "Foliage, chrysanthemum and food festivals. Weekend roads get congested, so public transport or an early start helps."]}, "approx": " (expected, based on last year)"};</script>
+<script>window.I18N={"lang": "en", "data": "festivals.json", "root": "../", "regions": {"서울": "Seoul", "부산": "Busan", "대구": "Daegu", "인천": "Incheon", "광주": "Gwangju", "대전": "Daejeon", "울산": "Ulsan", "세종": "Sejong", "경기": "Gyeonggi", "강원": "Gangwon", "충북": "Chungbuk", "충남": "Chungnam", "전북": "Jeonbuk", "전남": "Jeonnam", "경북": "Gyeongbuk", "경남": "Gyeongnam", "제주": "Jeju"}, "dow": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "ym": "{mon} {y}", "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "types": {"빛": "Lights", "얼음": "Ice", "눈": "Snow", "해맞이": "Sunrise", "먹거리": "Food", "크리스마스": "Christmas", "전통": "Traditional", "기타": "Other"}, "ico": {"빛": "Lgt", "얼음": "Ice", "눈": "Sno", "해맞이": "Sun", "먹거리": "Eat", "크리스마스": "Xms", "전통": "Trd", "기타": "Etc"}, "pin": {"빛": "Lt", "얼음": "Ice", "눈": "Sn", "해맞이": "Sun", "먹거리": "Fd", "크리스마스": "X", "전통": "Tr", "기타": "F"}, "s": {"끝남": "Ended", "일정 미확정": "Dates unconfirmed", "열리는 중": "On now", "오늘 시작": "Starts today", "서 해": "Yellow Sea", "동 해": "East Sea", "남 해": "South Sea", "이번 주말": "This weekend", "{n}개": "{n}", "열리는 축제 보기 →": "festivals open · view →", "축제 종류 색 안내": "Festival type colors", "축제 종류": "Festival types", "이번 겨울 놓치기 아까운 축제": "On now and coming up this winter", "지도나 목록에서 축제를 누르면 여기에 자세히 나와요.": "Select a festival on the map or in the list to see details here.", "지금 열리는 중": "On now", "곧 열려요": "Coming up", "이미 끝났어요": "Ended", "<b>{r}<\/b> 축제": "Festivals in <b>{r}<\/b>", "전체 지역 보기": "Show all regions", "지도에서 지역을 누르면 그 지역 축제만 보여요": "Click a region on the map to see only its festivals", "{r}에는 ": "{r}: ", "조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.": "No festivals match yet.<br>New ones are added when dates are officially announced.", "닫기": "Close", "장소": "Venue", "요금": "Fee", "미확인": "Not confirmed", "공식 홈페이지": "Official website", "공식 홈페이지 (확인 중)": "Official website (not confirmed)", "주변 숙소<small>네이버 지도<\/small>": "Nearby stays<small>Naver Map<\/small>", "일정 출처": "Source", "공식 자료": "Official source", "날씨에 따라 바뀔 수 있어요": "may change due to weather", "<br><b>일정 미확정:<\/b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.": "<br><b>Dates unconfirmed:<\/b> the organizer has not announced them yet. Please check the official notice before you go.", "전체": "All", "축제 정보를 불러오지 못했습니다.": "Could not load festival data.", "일정 미확정 · 공식 발표 전": "Dates TBC · not yet announced", "길찾기": "Directions", "카카오맵": "Kakao Map", "네이버 지도": "Naver Map", "구글 지도": "Google Maps", "사진: 한국관광공사": "Photo: Korea Tourism Organization"}, "hday": {"🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요": "🌅 Happy New Year · See the sunrise festivals", "💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요": "💝 Valentine's Day · Find a festival for two", "🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다": "🇰🇷 March 1st Independence Movement Day (public holiday)", "🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기": "🎈 Children's Day (public holiday) · Festivals for families", "🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다": "🇰🇷 Memorial Day (public holiday)", "🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다": "🇰🇷 Liberation Day (public holiday)", "🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요": "🏞️ National Foundation Day (public holiday)", "ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요": "ㄱㄴ Hangeul Day (public holiday) · Celebrating the Korean alphabet", "🎃 할로윈 · 가을 밤 축제 모아 보기": "🎃 Halloween · Autumn night festivals", "🎄 메리 크리스마스 · 크리스마스 축제 모아 보기": "🎄 Merry Christmas · Browse Christmas festivals", "🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기": "🧧 Seollal (Lunar New Year) holidays · Browse Lunar New Year events", "🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요": "🌕 Jeongwol Daeboreum (first full moon) · Bonfire and moon-viewing events"}, "season": {"weekend": "This weekend", "spring": ["🌸 Spring flower season", "Cherry blossom, canola and tulip festivals. Bloom dates shift by a week or two with the weather, so check the latest bloom news."], "summer": ["🏖️ Summer festival season", "Beach, water and fireworks festivals. Prepare for midday heat and sudden showers, and check last trains for night events."], "autumn": ["🍁 Autumn festival season", "Foliage, chrysanthemum and food festivals. Weekend roads get congested, so public transport or an early start helps."]}, "approx": " (expected, based on the last edition)"};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // 다국어: 언어별 화면은 빌드가 window.I18N(문구 사전)을 먼저 넣는다. 사전에 없으면 한국어 그대로 나온다.
 // 자료의 region·type 값은 지도 경계 이름·색 변수와 맞추는 열쇠라서 한국어 그대로 두고, 화면에 보일 때만 바꾼다.
 const I18N=window.I18N||{},LANG=I18N.lang||"ko";
+// 2026-11-28 리디자인으로 새로 생긴 문구(탭·장식 토글). 사전 파일을 건드리지 않게 여기에 4개 언어를 함께 둔다.
+const XT=({ko:{list:"축제 목록",home:"추천 축제",off:"장식 끄기",on:"장식 켜기",tabs:"목록 보기 방식"},en:{list:"All festivals",home:"Picks",off:"Hide decorations",on:"Show decorations",tabs:"List view"},zh:{list:"全部庆典",home:"推荐",off:"关闭装饰",on:"显示装饰",tabs:"列表视图"},ja:{list:"祭り一覧",home:"おすすめ",off:"装飾をオフ",on:"装飾をオン",tabs:"リスト表示"}})[LANG]||{list:"List",home:"Picks",off:"Hide decorations",on:"Show decorations",tabs:"List view"};
 const REGFULL={경기:"경기도",강원:"강원도",충북:"충청북도",충남:"충청남도",전북:"전북",전남:"전라남도",경북:"경상북도",경남:"경상남도",제주:"제주도"};
 function regName(nm){return LANG==="ko"?(REGFULL[nm]||nm):tReg(nm)}
 const t=s=>(I18N.s&&I18N.s[s])||s;
@@ -269,6 +299,7 @@ const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const tType=x=>(I18N.types&&I18N.types[x])||x;
 const tReg=x=>(I18N.regions&&I18N.regions[x])||x;
 const ico2=x=>(I18N.ico&&I18N.ico[x])||x.slice(0,2);
+{const qi=document.getElementById("q");qi.setAttribute("aria-label",qi.placeholder)}
 document.getElementById("langsel").onchange=e=>{location.href=e.target.value};
 const TYPES=["빛","얼음","눈","해맞이","먹거리","크리스마스","전통","기타"];
 const SHORT=I18N.pin||{빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"X",전통:"전",기타:"축"};
@@ -276,19 +307,28 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n)
 const today=new Date();today.setHours(0,0,0,0);
 const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>{const d=D(s);return `${d.getMonth()+1}.${d.getDate()}(${(I18N.dow||"일월화수목금토")[d.getDay()]})`};
-const span=f=>{if(f.approx){const a=+f.start.slice(5,7),b=+f.end.slice(5,7);return (a===b?`${a}월`:`${a}~${b}월`)+(I18N.approx||" 예정(지난해 기준)")}return f.start===f.end?fmt(f.start):`${fmt(f.start)} ~ ${fmt(f.end)}`};
+const span=f=>{if(f.approx){const a=+f.start.slice(5,7),b=+f.end.slice(5,7);return (a===b?`${a}월`:`${a}~${b}월`)+(I18N.approx||" 예정(지난 개최 시기 기준)")}return f.start===f.end?fmt(f.start):`${fmt(f.start)} ~ ${fmt(f.end)}`};
 function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end",t("끝남")];if(f.date_unconfirmed)return["tbd",t("일정 미확정")];if(today>=s)return["live",t("열리는 중")];const n=Math.round((s-today)/864e5);return["soon",n===0?t("오늘 시작"):"D-"+n]}
-let ALL=[],month="all",types=new Set(),q="",sel=null;
+let ALL=[],month="all",types=new Set(),q="",sel=null,tab="list";
 const isMobile=()=>matchMedia("(max-width:860px)").matches;
-const isWide=()=>matchMedia("(min-width:1100px)").matches;
+const isWide=()=>matchMedia("(min-width:1280px)").matches;
 const KOREA=[[33.15,125.95],[38.62,129.62]];
-// 지도를 화면 크기에 맞는 자리로(넓은 화면: 목록 | 한국 지도 | 상세 3단)
+// 왼쪽 패널 탭(1280px 미만): 축제 목록 | 추천 축제(넓은 화면에서는 오른쪽 칸에 있던 내용)
+function setTab(k){tab=k;const home=k==="home"&&!isWide();
+ document.getElementById("list").hidden=home;document.getElementById("lhome").hidden=!home;
+ [["tabList",!home],["tabHome",home]].forEach(([id,on])=>{const b=document.getElementById(id);b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")})}
+document.getElementById("ltabs").setAttribute("aria-label",XT.tabs);
+document.getElementById("tabList").textContent=XT.list;document.getElementById("tabHome").textContent=XT.home;
+document.getElementById("tabList").onclick=()=>setTab("list");document.getElementById("tabHome").onclick=()=>setTab("home");
+// 지도를 화면 크기에 맞는 자리로(넓은 화면: 목록 | 한국 지도 | 추천·상세 3단)
 function placeMap(){const host=document.getElementById(isMobile()?"mapwrap-m":"mapwrap-d");const m=document.getElementById("map");if(m.parentElement!==host){host.prepend(m)}
  document.getElementById("mapwrap-m").style.display=isMobile()?"block":"none";
  document.getElementById("mapwrap-d").style.display=isMobile()?"none":"block";
  document.getElementById("rside").style.display=isWide()?"block":"none";
  const sh=document.getElementById("sheet"),want=isMobile()?document.body:(isWide()?document.getElementById("rside"):document.getElementById("mapwrap-d"));
  if(sh.parentElement!==want){want.id==="rside"?want.prepend(sh):want.appendChild(sh)}
+ const rh=document.getElementById("rhome"),hw=document.getElementById(isWide()?"rside":"lhome");if(rh.parentElement!==hw)hw.appendChild(rh);
+ setTab(tab);
  setTimeout(()=>{map.invalidateSize();if(!region&&!sel)map.fitBounds(KOREA,{padding:[8,8]})},60)}
 const map=L.map("map",{zoomSnap:.1,scrollWheelZoom:true,zoomControl:true,attributionControl:false});
 map.fitBounds(KOREA,{padding:[8,8]});
@@ -298,26 +338,29 @@ function seaDecor(){
   L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:LANG==="ko"?"sealabel":"sealabel x",html:LANG==="ko"?k+"<small>"+e+"</small>":t(k),iconSize:[90,34],iconAnchor:[45,17]})}).addTo(map));
  const host=document.getElementById("mapwrap-d");if(!host)return;
  const d=today.getDay(),sat=new Date(today);sat.setDate(today.getDate()+(d===0?-1:6-d));const sun=new Date(sat);sun.setDate(sat.getDate()+1);
- const n=ALL.filter(f=>D(f.start)<=sun&&D(f.end)>=sat).length;
+ const n=ALL.filter(f=>!f.date_unconfirmed&&D(f.start)<=sun&&D(f.end)>=(d===0?today:sat)).length; /* 미확정 제외, 일요일엔 오늘 이후만(네온 검수) */
  const w=document.createElement("a");w.className="mcard wkcard";w.href="weekend/";
  w.innerHTML=`<span>${t("이번 주말")}(${sat.getMonth()+1}.${sat.getDate()}~${sun.getMonth()+1}.${sun.getDate()})</span><b>${tf("{n}개",{n})}</b><span>${t("열리는 축제 보기 →")}</span>`;host.appendChild(w);
  const g=document.createElement("div");g.className="mcard legend";g.setAttribute("aria-label",t("축제 종류 색 안내"));
  g.innerHTML="<h4>"+t("축제 종류")+"</h4><ul>"+TYPES.map(x=>`<li><i style="background:${css(x)}"></i>${tType(x)}</li>`).join("")+"</ul>";host.appendChild(g);
 }
-// 오른쪽 칸 기본 화면: 곧 열리는·열리는 중 축제
+// 목록·추천 카드에 마우스를 올리거나 초점을 주면 지도 핀을 강조한다(지도는 움직이지 않는다)
+function hl(id,on){const mk=markers[id],el=mk&&mk.getElement&&mk.getElement();if(!el)return;const p=el.querySelector(".pin");if(p)p.classList.toggle("hl",on);mk.setZIndexOffset(on?900:(id===sel?1000:0))}
+function bindHl(el){const id=el.dataset.id;el.onmouseenter=()=>hl(id,true);el.onmouseleave=()=>hl(id,false);el.onfocus=()=>hl(id,true);el.onblur=()=>hl(id,false)}
+// 추천 카드(넓은 화면: 오른쪽 칸, 그보다 좁으면 왼쪽 패널 '추천 축제' 탭): 열리는 중·곧 열리는 축제
 function drawHome(){const h=document.getElementById("rhome");if(!h)return;
  const L3=ALL.filter(f=>status(f)[0]!=="end").sort((a,b)=>{const sa=status(a)[0]==="live"?0:1,sb=status(b)[0]==="live"?0:1;return sa-sb||a.start.localeCompare(b.start)}).slice(0,8);
  h.innerHTML=`<div class="rh-title">${t("이번 겨울 놓치기 아까운 축제")}</div><p class="rh-sub">${t("지도나 목록에서 축제를 누르면 여기에 자세히 나와요.")}</p>`+
-  L3.map(f=>{const s=status(f);return `<button class="rcard" data-id="${f.id}"><span class="ico" style="background:${css(f.type)}">${ico2(f.type)}</span><span class="rc-body"><b>${f.name}</b><span>${span(f)} · ${tReg(f.region)} ${f.city}</span></span><span class="badge b-${s[0]}">${s[1]}</span></button>`}).join("");
- h.querySelectorAll(".rcard").forEach(b=>b.onclick=()=>pick(b.dataset.id,true))}
+  L3.map(f=>{const s=status(f);return `<button type="button" class="rcard" data-id="${f.id}"><span class="ico" style="background:${css(f.type)}">${ico2(f.type)}</span><span class="rc-body"><b>${f.name}</b><span>${span(f)} · ${tReg(f.region)} ${f.city}</span></span><span class="badge b-${s[0]}">${s[1]}</span></button>`}).join("");
+ h.querySelectorAll(".rcard").forEach(b=>{b.onclick=()=>pick(b.dataset.id,true);bindHl(b)})}
 map.setMinZoom(5.5);map.setMaxZoom(11);map.setMaxBounds([[32,124],[39.6,131.5]]);
 let geo=null,region=null;const labels={};
 function regionStyle(name){const n=ALL.filter(f=>f.region===name&&inMonthType(f)).length;const on=name===region;
  return {color:on?css("focus"):css("land-line"),weight:on?2.5:1,fillColor:on?css("focus"):(n?css("brand"):css("land")),fillOpacity:on?.35:(n?Math.min(.18+.12*n,.6):1)}}
 function drawGeo(){if(!geo)return;geo.eachLayer(l=>{const nm=l.feature.properties.name;l.setStyle(regionStyle(nm));
  const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${regName(nm)}${n?` <b>${n}</b>`:""}`)})}
-function pickRegion(nm){region=region===nm?null:nm;sel=null;document.getElementById("sheet").classList.remove("show");draw();
- if(region){const l=geo.getLayers().find(x=>x.feature.properties.name===nm);map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:9,duration:.5})}else map.flyToBounds([[33.1,125.9],[38.6,129.6]],{duration:.5})}
+function pickRegion(nm){region=region===nm?null:nm;sel=null;document.getElementById("sheet").classList.remove("show");setTab("list");draw();
+ if(region&&geo){const l=geo.getLayers().find(x=>x.feature.properties.name===nm);if(l)map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:9,duration:.5})}else map.flyToBounds([[33.1,125.9],[38.6,129.6]],{duration:.5})}
 const markers={};
 function inMonthType(f){
  if(month!=="all"){const [y,m]=month.split("-").map(Number);const a=new Date(y,m-1,1),b=new Date(y,m,0);if(D(f.end)<a||D(f.start)>b)return false}
@@ -335,12 +378,12 @@ function draw(){
  document.getElementById("sSoon").textContent=V.filter(f=>{const s=status(f);return s[0]==="soon"&&(D(f.start)-today)/864e5<=14}).length;
  const groups=[["live",t("지금 열리는 중")],["soon",t("곧 열려요")],["tbd",t("일정 미확정 · 공식 발표 전")],["end",t("이미 끝났어요")]];
  const L2=document.getElementById("list");
- const head=region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)})}<button class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`;
+ const head=region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)})}<button type="button" class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`;
  if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
  L2.innerHTML=head+groups.map(([k,t])=>{const G=V.filter(f=>status(f)[0]===k).sort((a,b)=>a.start.localeCompare(b.start));if(!G.length)return"";
   return `<div class="sec">${t} · ${G.length}</div>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico" style="background:${css(f.type)}">${ico2(f.type)}</div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span></h3><div class="meta">${span(f)} · ${tReg(f.region)} ${f.city}</div></div></div>`}).join("")}).join("");
  const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
- L2.querySelectorAll(".item").forEach(el=>{el.onclick=()=>pick(el.dataset.id,true);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.id,true)}}});
+ L2.querySelectorAll(".item").forEach(el=>{el.onclick=()=>pick(el.dataset.id,true);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.id,true)}};bindHl(el)});
 }
 function pick(id,fly){sel=id;const f=ALL.find(x=>x.id===id);draw();
  if(fly){const z=Math.max(map.getZoom(),9);matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView([f.lat,f.lng],z):map.flyTo([f.lat,f.lng],z,{duration:.6})}
@@ -350,25 +393,25 @@ function pick(id,fly){sel=id;const f=ALL.find(x=>x.id===id);draw();
  const naver=`https://map.naver.com/p/search/${encodeURIComponent(nk)}?c=${f.lng},${f.lat},15,0,0,0,dh`;
  const gmap=`https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}&travelmode=transit`;
  const stay=`https://map.naver.com/p/search/${encodeURIComponent("숙소")}?c=${f.lng},${f.lat},14,0,0,0,dh`;
- sh.innerHTML=`<button class="x" aria-label="${t("닫기")}">✕</button><span class="type" style="background:${css(f.type)}">${tType(f.type)}</span> <span class="badge b-${s[0]}">${s[1]}</span>
+ sh.innerHTML=`<button type="button" class="x" aria-label="${t("닫기")}">✕</button><span class="type" style="background:${css(f.type)}">${tType(f.type)}</span> <span class="badge b-${s[0]}">${s[1]}</span>
  <h2>${f.name}</h2>${f.name_ko?`<div class="fine" lang="ko" style="margin-top:0">${f.name_ko}</div>`:""}<div class="when">${span(f)}</div>
  <dl><dt>${t("장소")}</dt><dd>${tReg(f.region)} ${f.city} · ${f.place}</dd><dt>${t("요금")}</dt><dd>${f.fee||t("미확인")}</dd></dl>
  ${f.summary?`<p class="desc">${f.summary}</p>`:""}
- <div class="acts"><a class="a1 wide${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener">${f.official_url?t("공식 홈페이지"):t("공식 홈페이지 (확인 중)")}</a><a class="a2" href="${kakao}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("카카오맵")}</small></a><a class="a2" href="${naver}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("네이버 지도")}</small></a><a class="a2" href="${gmap}" target="_blank" rel="noopener">${t("길찾기")}<small>${t("구글 지도")}</small></a><a class="a2" href="${stay}" target="_blank" rel="noopener">${t("주변 숙소<small>네이버 지도</small>")}</a><a class="a1 wide" style="background:var(--ink)" href="festival/${f.id}/">Festival details</a></div>
+ <div class="acts"><a class="a1${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener"${f.official_url?"":` aria-disabled="true" tabindex="-1"`}>${f.official_url?t("공식 홈페이지"):t("공식 홈페이지 (확인 중)")}</a><div class="seg" role="group" aria-label="${t("길찾기")}"><span class="seg-l" aria-hidden="true">${t("길찾기")}</span><a class="a2" href="${kakao}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("카카오맵")}">${t("카카오맵")}</a><a class="a2" href="${naver}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("네이버 지도")}">${t("네이버 지도")}</a><a class="a2" href="${gmap}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("구글 지도")}">${t("구글 지도")}</a></div><a class="a2" href="${stay}" target="_blank" rel="noopener">${t("주변 숙소<small>네이버 지도</small>")}</a><a class="a3 wide" href="festival/${f.id}/">Festival details</a></div>
  <div class="fine">${t("일정 출처")}: <a href="${f.source_url}" target="_blank" rel="noopener">${f.source_note||t("공식 자료")}</a> · ${t("날씨에 따라 바뀔 수 있어요")}${f.date_unconfirmed?t("<br><b>일정 미확정:</b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요."):""}</div>`;
  sh.classList.add("show");sh.querySelector(".x").onclick=()=>{sh.classList.remove("show");sel=null;draw()};
- if(!isMobile()){const it=document.querySelector(`.item[data-id="${id}"]`);it&&it.scrollIntoView({block:"nearest",behavior:"smooth"})}
+ if(!isMobile()&&tab==="list"){const it=document.querySelector(`.item[data-id="${id}"]`);it&&it.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 }
 function chips(){
  const months=[["all",t("전체")]];const set=new Set();ALL.forEach(f=>{let d=D(f.start);d.setDate(1);while(d<=D(f.end)){set.add(`${d.getFullYear()}-${d.getMonth()+1}`);d.setMonth(d.getMonth()+1)}});
  [...set].sort((a,b)=>{const[x1,y1]=a.split("-").map(Number),[x2,y2]=b.split("-").map(Number);return x1-x2||y1-y2}).forEach(k=>{const[y,m]=k.split("-");months.push([k,I18N.ym?I18N.ym.replace("{yy}",y.slice(2)).replace("{y}",y).replace("{m}",m).replace("{mon}",(I18N.mon||[])[m-1]):`${y.slice(2)}년 ${m}월`])});
- const M=document.getElementById("months");M.innerHTML=months.map(([k,t])=>`<button class="chip${k===month?" on":""}" data-k="${k}">${t}</button>`).join("");
+ const M=document.getElementById("months");M.innerHTML=months.map(([k,t])=>`<button type="button" class="chip${k===month?" on":""}" data-k="${k}" aria-pressed="${k===month}">${t}</button>`).join("");
  M.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{month=b.dataset.k;chips();draw()});
  const used=TYPES.filter(t=>ALL.some(f=>f.type===t));
- const T=document.getElementById("types");T.innerHTML=used.map(t=>`<button class="chip${types.has(t)?" on":""}" data-t="${t}"><span class="dot" style="background:${css(t)}"></span>${tType(t)}</button>`).join("");
+ const T=document.getElementById("types");T.innerHTML=used.map(t=>`<button type="button" class="chip${types.has(t)?" on":""}" data-t="${t}" aria-pressed="${types.has(t)}"><span class="dot" style="background:${css(t)}"></span>${tType(t)}</button>`).join("");
  T.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const t=b.dataset.t;types.has(t)?types.delete(t):types.add(t);chips();draw()});
 }
-document.getElementById("q").oninput=e=>{q=e.target.value.replace(/\s/g,"").toLowerCase();draw()};
+document.getElementById("q").oninput=e=>{q=e.target.value.replace(/\s/g,"").toLowerCase();setTab("list");draw()};
 addEventListener("resize",placeMap);
 Promise.all([fetch(I18N.data||"data/festivals.json",{cache:"no-store"}).then(r=>r.json()),fetch((I18N.root||"")+"data/provinces.json").then(r=>r.json())]).then(([d,gj])=>{
  geo=L.geoJSON(gj,{style:()=>({}),onEachFeature:(ft,l)=>{const nm=ft.properties.name;
@@ -416,19 +459,26 @@ var h=document.getElementById("hday");if(x&&h){h.className="hday "+x[0];h.textCo
 var q=(location.search.match(/season=(\w+)/)||[])[1],m=new Date().getMonth()+1;
 var S=q||({3:"spring",4:"spring",5:"spring",6:"summer",7:"summer",8:"summer",9:"autumn",10:"autumn"})[m];
 if(!S||S==="winter")return;var w=document.getElementById("mapwrap-d"),box=document.getElementById("sdeco"),card=document.getElementById("scard");if(!w||!box)return;
-var T={spring:{p:["🌸","🌸","💮","🌼"],ch:[["🌷",24,"l","282px","s"],["🌳",58,"r","240px",""],["🐝",28,"t","30%","b"],["🦋",30,"t","62%","b opt"],["🌱",30,"l","330px","s opt"],["🐣",30,"r","306px","b opt"]],
+var T={spring:{p:["🌸","🌸","💮","🌼"],ch:[["🌷",24,"l","250px","s"],["🌳",58,"r","240px",""],["🐝",28,"t","30%","b"],["🦋",30,"t","62%","b opt"],["🌱",30,"l","292px","s opt"],["🐣",30,"r","306px","b opt"]],
  card:["🌸 봄꽃 축제 시즌","벚꽃·유채·튤립 축제가 이어지는 때예요. 꽃 피는 시기는 날씨에 따라 1~2주 달라지니 개화 소식을 꼭 확인하세요."]},
- summer:{p:["💧","🫧","💧"],ch:[["⛱️",50,"l","282px","s"],["🏖️",54,"r","240px",""],["🐚",26,"l","340px","b opt"],["🍉",30,"r","304px","b opt"],["🐬",34,"t","40%","b opt"],["🌞",0,"","",""]],
+ summer:{p:["💧","🫧","💧"],ch:[["⛱️",50,"l","250px","s"],["🏖️",54,"r","240px",""],["🐚",26,"l","300px","b opt"],["🍉",30,"r","304px","b opt"],["🐬",34,"t","40%","b opt"],["🌞",0,"","",""]],
  card:["🏖️ 여름 축제 시즌","바다·물놀이·불꽃 축제의 계절이에요. 한낮 더위와 소나기에 대비하고, 야간 행사는 막차 시간을 미리 확인하세요."]},
- autumn:{p:["🍁","🍂","🍁","🍃"],ch:[["🌾",48,"l","282px","s"],["🍁",56,"r","240px","s"],["🐿️",30,"l","336px","b opt"],["🌰",26,"r","300px","b opt"],["🎑",34,"t","45%","opt"]],
+ autumn:{p:["🍁","🍂","🍁","🍃"],ch:[["🌾",48,"l","250px","s"],["🍁",56,"r","240px","s"],["🐿️",30,"l","298px","b opt"],["🌰",26,"r","300px","b opt"],["🎑",34,"t","45%","opt"]],
  card:["🍁 가을 축제 시즌","단풍·국화·먹거리 축제가 몰리는 때예요. 주말 정체가 심하니 대중교통이나 이른 출발을 추천해요."]}}[S];
 if(!T)return;w.classList.add("season-"+S);
 var g=document.createElement("div");g.className="ground";box.appendChild(g);
-for(var i=0;i<16;i++){var p=document.createElement("span");p.className="pc";p.textContent=T.p[i%T.p.length];p.style.left=(Math.random()*100)+"%";p.style.fontSize=(14+Math.random()*14)+"px";p.style.animationDuration=(14+Math.random()*14)+"s";p.style.animationDelay=(-Math.random()*20)+"s";box.appendChild(p)}
-T.ch.forEach(function(c){if(!c[1])return;var e=document.createElement("span");e.className="ch "+c[4];e.textContent=c[0];e.style.fontSize=c[1]+"px";if(c[2]==="l"){e.style.left=c[3];e.style.bottom="16px"}else if(c[2]==="r"){e.style.right=c[3];e.style.bottom="14px"}else{e.style.left=c[3];e.style.top="70px"}box.appendChild(e)});
+for(var i=0;i<10;i++){var p=document.createElement("span");p.className="pc";p.textContent=T.p[i%T.p.length];p.style.left=(Math.random()*100)+"%";p.style.fontSize=(12+Math.random()*10)+"px";p.style.animationDuration=(16+Math.random()*14)+"s";p.style.animationDelay=(-Math.random()*20)+"s";box.appendChild(p)}
+T.ch.forEach(function(c){if(!c[1])return;var e=document.createElement("span");e.className="ch "+c[4];e.textContent=c[0];e.style.fontSize=Math.round(c[1]*.78)+"px";if(c[2]==="l"){e.style.left=c[3];e.style.bottom="12px"}else if(c[2]==="r"){e.style.right=c[3];e.style.bottom="11px"}else{e.style.left=c[3];e.style.top="70px"}box.appendChild(e)});
 var sc=window.I18N&&window.I18N.season;if(sc){if(!sc[S])card=null;else T.card=sc[S]}
 if(card&&innerWidth>=1100){card.innerHTML="<b>"+T.card[0]+"</b><span>"+T.card[1]+"</span><nav>"+(sc?"<a href='weekend/'>"+sc.weekend+"</a>":"<a href='weekend/'>이번 주말</a><a href='region/'>지역별</a><a href='guide/'>가이드</a>")+"</nav>";card.hidden=false}
 })();</script>
 <script>/* 겨울 장식은 11~2월만, 크리스마스 소품은 11/20~12/25만 */(function(){var q=(location.search.match(/season=(\w+)/)||[])[1];if(q&&q!=="winter")return;var t=new Date(),m=t.getMonth()+1,d=t.getDate(),w=document.getElementById("mapwrap-d");if(q==="winter"){m=12;d=10}if([11,12,1,2].indexOf(m)>-1){w.classList.add("winter-on");document.getElementById("wcard").hidden=false}if(!((m===11&&d>=20)||(m===12&&d<=25)))w.classList.add("xmas-off")})();</script>
+<script>/* 장식 끄기/켜기: 계절 장식·기념일 리본이 있을 때만 단추를 보이고, 고른 값은 이 브라우저에 기억한다(저장이 막혀 있어도 동작) */(function(){
+var w=document.getElementById("mapwrap-d"),b=document.getElementById("decobtn"),h=document.getElementById("hday");if(!w||!b)return;
+if(!/winter-on|season-/.test(w.className)&&!(h&&!h.hidden))return;
+var off=false;try{off=localStorage.getItem("fm-deco")==="off"}catch(e){}
+var T=typeof XT==="object"?XT:{off:"장식 끄기",on:"장식 켜기"};
+function set(){w.classList.toggle("deco-off",off);b.textContent=off?T.on:T.off}
+b.hidden=false;set();b.onclick=function(){off=!off;try{localStorage.setItem("fm-deco",off?"off":"on")}catch(e){}set()}})();</script>
 </body>
 </html>
