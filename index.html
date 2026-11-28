@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전국 축제 지도 — 지역·날짜로 찾는 축제 일정</title><link rel="canonical" href="https://festivalmap.kr/"><meta property="og:url" content="https://festivalmap.kr/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "전국 축제 지도", "url": "https://festivalmap.kr/", "inLanguage": "ko", "description": "한국관광공사 등록 일정과 주최 측 공식 발표로 확인한 전국 축제를 지도와 날짜로 찾는 사이트", "publisher": {"@type": "Organization", "name": "전국 축제 지도", "url": "https://festivalmap.kr/"}}</script>
+<meta name="description" content="이번 겨울 전국 축제를 지도에서 한눈에. 지역을 누르면 언제 어디서 무슨 축제가 열리는지 공식 일정으로 보여 줍니다.">
+<meta property="og:title" content="전국 축제 지도 — 이번 겨울 어디 갈까">
+<meta property="og:description" content="공식 일정으로 확인한 전국 겨울 축제를 지도에서 한눈에.">
+<style>/* Leaflet 1.9.4 CSS (BSD-2) */.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:none;display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:none;width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:none;background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:none}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+ --bg:#f4f2ec;--panel:#ffffff;--ink:#17181a;--sub:#5d6269;--mute:#676c74;--line:#e6e2d9;--chip:#f0ede6;
+ --brand:#c23d26;--brand-ink:#fff;--focus:#1f6feb;--shadow:0 6px 24px rgba(20,20,20,.10);
+ --sea:#d7e6ef;--land:#fbfaf6;--land-line:#b9b3a6;
+ --빛:#f2a516;--얼음:#2f80ed;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#8a5a2b;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#6b7280;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#101113;--panel:#1a1c1f;--ink:#f1f2f3;--sub:#b3b8bf;--mute:#8a9097;--line:#2a2d31;--chip:#24272b;--shadow:0 6px 24px rgba(0,0,0,.45);--sea:#0e1a22;--land:#22262b;--land-line:#4a5059;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101113;--panel:#1a1c1f;--ink:#f1f2f3;--sub:#b3b8bf;--mute:#8a9097;--line:#2a2d31;--chip:#24272b;--shadow:0 6px 24px rgba(0,0,0,.45);--sea:#0e1a22;--land:#22262b;--land-line:#4a5059;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:400px 1fr;height:100vh}
+.rside{display:none}
+@media (min-width:1100px){
+ .app{grid-template-columns:380px minmax(380px,calc(100vh*.78)) minmax(320px,1fr)}
+ #mapwrap-d{border-right:1px solid var(--line)}
+ .rside{display:block;overflow-y:auto;background:var(--panel);padding:24px 22px}
+ .rside .sheet{position:static;width:auto;max-width:none;box-shadow:none;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+ .rside .sheet .x{top:-6px;right:0}
+ .rside .sheet.show~#rhome .rh-title{font-size:15px}
+}
+.rh-title{font-size:18px;font-weight:900;margin:0 0 4px}
+.rh-sub{margin:0 0 12px;color:var(--sub);font-size:13.5px}
+.rcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.rcard:hover{background:var(--chip)}
+.rcard .ico{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:900}
+.rc-body{flex:1;min-width:0}
+.rc-body b{display:block;font-size:14.5px;line-height:1.35}
+.rc-body span{display:block;font-size:12.5px;color:var(--sub)}
+.rcard:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line);z-index:2}
+.top{padding:22px 22px 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+h1{font-size:21px;font-weight:900;margin:0;letter-spacing:-.4px}
+.lead{margin:8px 0 0;color:var(--sub);font-size:14px}
+.search{margin-top:14px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:11px 14px 11px 38px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--focus);background:var(--panel)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 22px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.summary{display:flex;gap:8px;padding:12px 22px 4px}
+.stat{flex:1;background:var(--chip);border-radius:12px;padding:9px 12px}
+.stat b{display:block;font-size:19px;font-weight:900}
+.stat span{font-size:12px;color:var(--sub)}
+.list{flex:1;overflow-y:auto;padding:6px 14px 20px}
+.sec{font-size:12.5px;font-weight:700;color:var(--mute);margin:14px 8px 6px;letter-spacing:.3px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-radius:14px;cursor:pointer;border:1px solid transparent}
+.item:hover{background:var(--chip)}
+.item.on{border-color:var(--focus);background:var(--chip)}
+.item:focus-visible,.chip:focus-visible,.acts a:focus-visible,.sheet .x:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sheet.show{animation:none}}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+.item h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.35}
+.item .meta{font-size:13px;color:var(--sub);margin-top:2px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.b-live{background:#e8f7ee;color:#137a3e}.b-soon{background:#fff1e8;color:#c2410c}.b-end{background:var(--chip);color:var(--mute)}.b-tbd{background:#fef9c3;color:#854d0e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b-live{background:#12351f;color:#6ee7a0}:root:not([data-theme=light]) .b-soon{background:#3a2112;color:#fdba74}}
+.empty{color:var(--sub);font-size:14px;padding:20px 10px;text-align:center}
+.mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0;background:var(--sea)}
+/* 겨울 장식(11~2월만): 지도 위 옅은 눈, 빈 바다 쪽 시즌 카드. 표식·클릭을 가리지 않게 표식 층(600)보다 아래, 클릭 통과 */
+.snow{--flake:#9fbbe0;display:none;position:absolute;inset:0;z-index:450;pointer-events:none;opacity:.75;
+ background-image:radial-gradient(4px 4px at 20px 30px,var(--flake) 50%,transparent 51%),radial-gradient(3px 3px at 90px 120px,var(--flake) 50%,transparent 51%),radial-gradient(5px 5px at 160px 60px,var(--flake) 50%,transparent 51%),radial-gradient(3px 3px at 230px 180px,var(--flake) 50%,transparent 51%),radial-gradient(4px 4px at 60px 210px,var(--flake) 50%,transparent 51%);
+ background-size:260px 240px;animation:snowfall 18s linear infinite}
+.winter-on .snow{display:block}
+@keyframes snowfall{from{background-position:0 0}to{background-position:40px 240px}}
+/* 겨울 꾸미기 2단계(11~2월): 겨울 바다 색, 두 겹 눈, 꼬마전구 줄, 큰 눈송이, 아래 눈 둔덕, 서리 낀 카드 */
+.winter-on .leaflet-container{background-color:#cfe2f1;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:100% 100%,120px 40px;background-repeat:no-repeat,repeat}
+.snow2{opacity:.9;background-image:radial-gradient(6px 6px at 40px 50px,#fff 45%,transparent 55%),radial-gradient(5px 5px at 190px 140px,#fff 45%,transparent 55%),radial-gradient(7px 7px at 300px 30px,#fff 45%,transparent 55%),radial-gradient(5px 5px at 120px 260px,#fff 45%,transparent 55%);background-size:360px 320px;animation:snowfall2 26s linear infinite;filter:drop-shadow(0 0 2px rgba(120,160,200,.6))}
+@keyframes snowfall2{from{background-position:0 0}to{background-position:-60px 320px}}
+.wdeco{display:none;position:absolute;inset:0;z-index:440;pointer-events:none;overflow:hidden}
+.winter-on .wdeco{display:block}
+.garland{position:absolute;left:0;right:0;top:-6px;height:34px;background:radial-gradient(circle at 50% 70%,var(--c,#ffd54a) 0 4px,transparent 5px) 0 0/48px 34px repeat-x;filter:drop-shadow(0 0 4px rgba(255,210,90,.9));animation:twinkle 2.4s ease-in-out infinite alternate}
+.garland::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;border-bottom:1.5px solid rgba(70,90,110,.45);border-radius:0 0 50% 50%/0 0 100% 100%;background:none}
+.garland::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,#ff6b6b 0 4px,transparent 5px) 24px 0/48px 34px repeat-x;filter:drop-shadow(0 0 4px rgba(255,110,110,.9));animation:twinkle 2.4s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+/* 봄·여름·가을 테마(겨울은 winter-on). 떨어지는 조각(꽃잎·물방울·낙엽)은 JS 가 만든다. 클릭 통과·움직임 줄이기 존중 */
+.sdeco{display:none;position:absolute;inset:0;z-index:445;pointer-events:none;overflow:hidden}
+.season-spring .sdeco,.season-summer .sdeco,.season-autumn .sdeco{display:block}
+.sdeco .pc{position:absolute;top:-40px;animation:pfall linear infinite;opacity:.85;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+@keyframes pfall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(40px,50vh) rotate(180deg)}100%{transform:translate(-20px,105vh) rotate(360deg)}}
+.sdeco .ch{position:absolute;line-height:1;filter:drop-shadow(0 3px 4px rgba(40,70,110,.25))}
+.sdeco .ch.b{animation:bob 2.4s ease-in-out infinite}.sdeco .ch.s{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.sdeco .ground{position:absolute;left:0;right:0;bottom:0;height:40px}
+.season-spring .leaflet-container{background-color:#e3f1ec;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,228,238,.7),transparent 60%)}
+.season-spring .ground{background:linear-gradient(transparent,rgba(170,215,150,.55))}
+.season-summer .leaflet-container{background-color:#bfe3f5;background-image:radial-gradient(circle at 92% 6%,rgba(255,236,150,.9) 0 46px,rgba(255,236,150,.25) 47px 90px,transparent 91px)}
+.season-summer .ground{background:linear-gradient(transparent,rgba(250,225,170,.7))}
+.season-autumn .leaflet-container{background-color:#e9e2d3;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,214,160,.55),transparent 60%)}
+.season-autumn .ground{background:linear-gradient(transparent,rgba(214,150,80,.45))}
+.season-spring .scard{border-top:3px solid #f4a7c0}.season-summer .scard{border-top:3px solid #4db3e6}.season-autumn .scard{border-top:3px solid #e08a3c}
+.season-spring .wcard,.season-summer .wcard,.season-autumn .wcard,.season-spring .mcard,.season-summer .mcard,.season-autumn .mcard{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.scard b{color:#333}
+@media (max-width:1099px){.sdeco .ch.opt{display:none}}
+@media (prefers-reduced-motion:reduce){.sdeco .pc{display:none}.sdeco .ch{animation:none}}
+/* 기념일·공휴일 장식: 날짜가 맞을 때만 지도 위 가운데 리본(클릭 통과) */
+.hday{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:660;pointer-events:none;padding:6px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(200,60,60,.35);color:#b4232a;box-shadow:0 4px 14px rgba(120,30,30,.15)}
+.hday.newyear{border-color:rgba(200,150,40,.45);color:#9a6700}.hday.calm{border-color:rgba(60,80,110,.35);color:#2c3e57}.hday.fest{border-color:rgba(220,90,120,.35);color:#b4235a}.hday.xmas{border-color:rgba(200,60,60,.35);color:#b4232a}
+@media (max-width:1099px){.hday{top:10px;font-size:12.5px}}
+.flake{position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5'/%3E%3Cpath d='M-2.5-7.5 0-5 2.5-7.5M-2.5 7.5 0 5 2.5 7.5M-7.7-1.2-4.3-2.5-5.2-5.8M7.7 1.2 4.3 2.5 5.2 5.8M-7.7 1.2-4.3 2.5-5.2 5.8M7.7-1.2 4.3-2.5 5.2-5.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.75;filter:drop-shadow(0 0 3px rgba(140,180,220,.8));animation:spin 40s linear infinite}
+.f1{width:70px;height:70px;left:5%;top:16%}
+.f2{width:44px;height:44px;right:6%;top:42%;animation-duration:30s}
+.f3{width:56px;height:56px;left:9%;bottom:26%;animation-duration:50s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 겨울 캐릭터: 눈 둔덕 위 눈사람·트리·선물·펭귄, 하늘을 지나가는 산타 썰매(트리·산타·선물은 11/20~12/25만) */
+.deco{position:absolute;line-height:1;filter:drop-shadow(0 3px 4px rgba(40,70,110,.25));user-select:none}
+.snowman{left:282px;bottom:18px;font-size:54px;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.penguin{left:340px;bottom:16px;font-size:30px;animation:waddle 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.tree{right:240px;bottom:16px;font-size:64px}
+.gift{right:306px;bottom:14px;font-size:30px;animation:bob 2.2s ease-in-out infinite}
+.tree::after{content:"✨";position:absolute;left:18px;top:-8px;font-size:20px;animation:twinkle 1.2s ease-in-out infinite alternate}
+.sleigh{top:52px;left:-260px;font-size:34px;display:flex;gap:2px;animation:fly 32s linear infinite;animation-delay:3s}
+.sleigh span:first-child{transform:scaleX(-1);display:inline-block}
+@keyframes fly{0%{left:-260px;transform:translateY(0)}25%{transform:translateY(-14px)}50%{transform:translateY(6px)}75%{transform:translateY(-10px)}60%,100%{left:110%}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes waddle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.xmas-off .tree,.xmas-off .gift,.xmas-off .sleigh{display:none}
+@media (max-width:1099px){.snowman{font-size:38px;left:6%}.tree{right:4%}.tree{font-size:44px}.penguin,.gift{display:none}.sleigh{font-size:24px;top:40px}}
+@media (prefers-reduced-motion:reduce){.deco,.tree::after{animation:none}.sleigh{display:none}}
+.bank{position:absolute;left:0;right:0;bottom:0;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C40 8 70 30 110 18 S180 6 220 20 S300 30 340 14 S390 12 400 20 V40 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;filter:drop-shadow(0 -2px 4px rgba(120,160,200,.35))}
+.winter-on .wcard,.winter-on .mcard{background:rgba(255,255,255,.72);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2);border-color:rgba(160,190,225,.7);box-shadow:0 6px 20px rgba(40,80,130,.16),inset 0 1px 0 rgba(255,255,255,.9)}
+.winter-on .wcard{border-top:3px solid #9cc3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .winter-on .leaflet-container{background-color:#0f2233}:root:not([data-theme=light]) .winter-on .wcard,:root:not([data-theme=light]) .winter-on .mcard{background:rgba(20,34,50,.72);border-color:#2d4a6b}:root:not([data-theme=light]) .bank{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.snow2,.garland,.garland::after,.flake{animation:none}}
+.wcard{position:absolute;left:14px;bottom:14px;z-index:650;max-width:250px;background:color-mix(in srgb,var(--card,#fff) 88%,#dbeafe);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(30,64,120,.12);font-size:13px;line-height:1.5}
+.wcard b{display:block;font-size:14.5px;margin-bottom:3px;color:#1e4e8c}
+.wcard span{color:var(--mute)}
+.wcard nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wcard nav a{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#e0ecff;color:#1e4e8c;text-decoration:none}
+.wcard nav a:hover{background:#cfe0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wcard b{color:#9cc3ff}:root:not([data-theme=light]) .wcard nav a{background:#1d3352;color:#cfe0ff}:root:not([data-theme=light]) .snow{--flake:#fff;opacity:.4}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
+@media (max-width:1099px){.wcard{display:none}}
+.leaflet-container{background:var(--sea);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 12 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%237fa6c2' stroke-opacity='.18' stroke-width='1.2'/%3E%3C/svg%3E");background-size:120px 40px}
+/* 바다 빈 곳 채우기: 바다 이름(지도와 함께 움직임), 이번 주말 카드(왼쪽 위), 축제 종류 범례(오른쪽 아래) */
+.sealabel{color:#5f86a6;font-size:15px;font-weight:600;letter-spacing:.6em;white-space:nowrap;opacity:.7;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
+.sealabel small{display:block;font-size:10.5px;letter-spacing:.15em;font-weight:500;opacity:.8}
+.mcard{position:absolute;z-index:650;background:color-mix(in srgb,var(--panel,#fff) 92%,#dbeafe);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(30,64,120,.12);font-size:13px;line-height:1.45}
+.wkcard{right:14px;top:14px;padding:10px 13px;text-decoration:none;color:inherit;display:block;max-width:170px}
+.wkcard b{font-size:24px;color:#1e4e8c;display:block;line-height:1.1}
+.wkcard span{color:var(--mute)}
+.wkcard:hover{border-color:#9fbbe0}
+.legend{right:14px;bottom:14px;padding:10px 12px;max-width:210px}
+.legend h4{margin:0 0 6px;font-size:12.5px;color:var(--mute);font-weight:600}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.legend li{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sealabel{color:#7fa6c2;text-shadow:none}:root:not([data-theme=light]) .wkcard b{color:#9cc3ff}}
+@media (max-width:1099px){.mcard{display:none}}
+.leaflet-interactive{cursor:pointer}
+.rlabel{background:transparent;border:0;box-shadow:none;color:var(--ink);font-weight:700;font-size:12px;padding:0;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.rlabel::before{display:none}
+.rlabel b{color:var(--brand);margin-left:2px}
+.rhead{display:flex;align-items:center;gap:8px;margin:10px 8px 2px;font-size:15px}
+.rhead.hint{font-size:13px;color:var(--mute)}
+.rhead .clear{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center}
+.pin i{transform:rotate(45deg);color:#fff;font-style:normal;font-size:11px;font-weight:900}
+.pin.on{width:40px;height:40px;border-width:4px}
+.pin.dim{opacity:.35}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-container{font-family:inherit}
+.sheet{position:absolute;left:16px;bottom:16px;width:380px;max-width:calc(100% - 32px);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:18px 18px 16px;z-index:500;display:none}
+.sheet.show{display:block;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.sheet .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:16px}
+.sheet .type{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff}
+.sheet h2{margin:8px 34px 4px 0;font-size:20px;font-weight:900;line-height:1.3}
+.sheet .when{font-size:15px;font-weight:700}
+.sheet dl{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;margin:10px 0 0;font-size:14px}
+.sheet dt{color:var(--mute)}
+.sheet dd{margin:0}
+.sheet .desc{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acts a{display:block;text-align:center;padding:11px 8px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none}
+.a1{background:var(--brand);color:#fff}.a2{background:var(--chip);color:var(--ink)}
+.acts .wide{grid-column:1/-1}
+.acts small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:1px}
+.a1.off{opacity:.45;pointer-events:none}
+.fine{margin-top:10px;font-size:12px;color:var(--mute)}
+.fine a{color:var(--mute)}
+.foot{padding:10px 22px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);z-index:400;pointer-events:none}
+/* 휴대폰·태블릿 */
+@media (max-width:860px){
+ .app{display:block;height:auto}
+ .side{border-right:0}
+ .top{padding:18px 16px 8px}
+ .chips{padding:8px 16px 2px}
+ .summary{padding:10px 16px 4px}
+ .mapwrap{height:58vh;min-height:360px;margin:10px 16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+ .list{overflow:visible;padding:4px 8px 24px}
+ .sheet{position:fixed;left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));z-index:1000;max-height:80vh;overflow-y:auto}
+ .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:-8px auto 10px}
+ .foot{border-top:0}
+ .m-order{display:flex;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="top">
+   <div class="brand"><div class="logo">축</div><h1>전국 축제 지도</h1></div>
+   <p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p>
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="축제·지역 검색 (예: 강원, 해맞이)"></label>
+  </div>
+  <div class="chips" id="months"></div>
+  <div class="chips" id="types"></div>
+  <div class="summary"><div class="stat"><b id="sLive">0</b><span>지금 열리는 중</span></div><div class="stat"><b id="sSoon">0</b><span>2주 안에 시작</span></div><div class="stat"><b id="sAll">0</b><span>보이는 축제</span></div></div>
+  <div class="mapwrap" id="mapwrap-m"></div>
+  <div class="list" id="list"></div>
+  <div class="foot">일정은 <span id="checked"></span> 기준 한국관광공사 등록 정보와 공식 발표로 확인했습니다. 날씨·현지 사정으로 바뀔 수 있으니 방문 전 공식 홈페이지를 꼭 확인하세요. 지도 경계: 통계청(2013) 자료<nav class="sitelinks" aria-label="사이트 안내" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px"><a href="weekend/">이번 주말 축제</a><a href="region/">지역별</a><a href="month/2026-11/">11월 축제</a><a href="guide/">축제 가이드</a><a href="about/">사이트 소개</a><a href="editorial/">편집 원칙</a><a href="terms/">이용약관</a><a href="privacy/">개인정보처리방침</a><a href="contact/">문의</a></nav><noscript><p>지도를 보려면 자바스크립트가 필요해요. 아래 목록에서 축제를 고를 수 있어요.</p><ul><li><a href="festival/kto-2987791/">2026 DMZ OPEN Festival (10월 12일(월) ~ 11월 29일(일), 경기)</a></li><li><a href="festival/kto-3468240/">전라관찰사의 탄생 (10월 18일(일) ~ 11월 29일(일), 전북)</a></li><li><a href="festival/kto-2789700/">운정호수공원 불꽃축제 (10월 31일(토) ~ 12월 31일(목), 경기)</a></li><li><a href="festival/sm2-36/">세종 베어트리파크 크리스마스 판타지 (11월 23일(월) ~ 2월 2일(화), 세종)</a></li><li><a href="festival/kto-3437916/">크리스마스 빌리지 부산 2026 (11월 26일(목) ~ 12월 25일(금), 부산)</a></li><li><a href="festival/kto-2853386/">2026 단단단페스티벌 (11월 26일(목) ~ 11월 28일(토), 강원)</a></li><li><a href="festival/kto-4179229/">거제 K-푸드로드 92데이 (11월 27일(금) ~ 11월 29일(일), 경남)</a></li><li><a href="festival/kto-3578130/">울산 크리스마스 마켓 (11월 27일(금) ~ 12월 26일(토), 울산)</a></li><li><a href="festival/kto-4111479/">제3회 추도 섬 영화제 (11월 27일(금) ~ 11월 29일(일), 경남)</a></li><li><a href="festival/haeundae-light/">해운대 빛축제 (11월 28일(토) ~ 1월 10일(일), 부산)</a></li><li><a href="festival/sm-26/">제주 휴애리 동백축제 (11월 28일(토) ~ 1월 31일(일), 제주)</a></li><li><a href="festival/sm2-33/">양천 비체나라 페스티벌 (11월 28일(토) ~ 2월 1일(월), 서울)</a></li><li><a href="festival/kto-3569496/">담그랑께 나누랑께 (11월 29일(일), 전북)</a></li><li><a href="festival/kto-3545306/">포천펫스타 (11월 29일(일), 경기)</a></li><li><a href="festival/kto-4153641/">2026 럭키칠곡 크리스마스 마켓 (12월 1일(화) ~ 1월 10일(일), 경북)</a></li><li><a href="festival/sm2-30/">서울 관악별빛산책 (12월 1일(화) ~ 12월 31일(목), 서울)</a></li><li><a href="festival/sm2-34/">경기도 북부청사 겨울 빛축제 (12월 1일(화) ~ 2월 18일(목), 경기)</a></li><li><a href="festival/sm2-38/">비체올린 겨울꽃·나비꽃축제 (12월 1일(화) ~ 12월 31일(목), 제주)</a></li><li><a href="festival/sm2-39/">카멜리아힐 동백축제 (12월 1일(화) ~ 1월 31일(일), 제주)</a></li><li><a href="festival/kto-3522322/">오슬로우 빈티지 크리스마스 마켓 (12월 4일(금) ~ 12월 20일(일), 인천)</a></li><li><a href="festival/kto-4088149/">발코니 뮤직쇼 앤 스트릿 페스타 (12월 5일(토), 부산)</a></li><li><a href="festival/kto-4144190/">2026 인천공항 온-아트 페스티벌 (12월 5일(토), 인천)</a></li><li><a href="festival/sm-04/">양평 수미마을 빙송어축제 (12월 5일(토) ~ 3월 7일(일), 경기)</a></li><li><a href="festival/kto-4178037/">서울한국춤페스티벌 (12월 7일(월) ~ 12월 8일(화), 서울)</a></li><li><a href="festival/kto-3035607/">광화문 마켓 (12월 11일(금) ~ 1월 10일(일), 서울)</a></li><li><a href="festival/kto-1139979/">논산양촌곶감축제 (12월 11일(금) ~ 12월 13일(일), 충남)</a></li><li><a href="festival/kto-1095732/">서울빛초롱축제 (12월 11일(금) ~ 1월 31일(일), 서울)</a></li><li><a href="festival/kto-2785797/">청계천의 빛 (12월 11일(금) ~ 12월 31일(목), 서울)</a></li><li><a href="festival/kto-2515174/">2026 전국민 AI 페스티벌 (12월 11일(금) ~ 12월 13일(일), 서울)</a></li><li><a href="festival/sm2-28/">서울라이트 광화문 (12월 12일(토) ~ 1월 4일(월), 서울)</a></li><li><a href="festival/kto-4178087/">제3회 익산 크리스마스 마켓 (12월 18일(금) ~ 12월 25일(금), 전북)</a></li><li><a href="festival/kto-3432658/">함평 겨울빛축제 (12월 18일(금) ~ 12월 31일(목), 전남)</a></li><li><a href="festival/sm2-29/">서울라이트 DDP 겨울 (12월 18일(금) ~ 12월 31일(목), 서울)</a></li><li><a href="festival/sm-28/">서울광장 스케이트장 (12월 19일(토) ~ 2월 8일(월), 서울)</a></li><li><a href="festival/sm2-31/">로맨틱 한강 크리스마스 마켓 (12월 19일(토) ~ 12월 25일(금), 서울)</a></li><li><a href="festival/sm2-32/">강남 미디어 윈터페스타 (12월 19일(토) ~ 1월 3일(일), 서울)</a></li><li><a href="festival/sm2-35/">부산 온천천 빛 축제 (12월 19일(토) ~ 2월 1일(월), 부산)</a></li><li><a href="festival/sm-20/">봉화 분천 산타마을 (12월 20일(일) ~ 2월 15일(월), 경북)</a></li><li><a href="festival/sm2-42/">강화 빙어대잔치 (12월 21일(월) ~ 2월 16일(화), 인천)</a></li><li><a href="festival/kto-2641128/">수성빛예술제 (12월 24일(목) ~ 1월 3일(일), 대구)</a></li><li><a href="festival/kto-2933428/">울산 성남동 눈꽃축제 (12월 24일(목) ~ 12월 27일(일), 울산)</a></li><li><a href="festival/kto-2802702/">포천백운계곡 동장군축제 (12월 24일(목) ~ 2월 9일(화), 경기)</a></li><li><a href="festival/sm2-43/">강화 왕방마을 얼음축제 (12월 25일(금) ~ 3월 3일(수), 인천)</a></li><li><a href="festival/sm2-44/">강화 길상 빙어 축제 (12월 25일(금) ~ 3월 28일(일), 인천)</a></li><li><a href="festival/sm2-40/">양주 눈꽃축제 (12월 27일(일) ~ 2월 16일(화), 경기)</a></li><li><a href="festival/kto-674023/">정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제 (12월 31일(목) ~ 1월 1일(금), 강원)</a></li><li><a href="festival/kto-3049823/">제4회 겨울엔 양평 (12월 31일(목), 경기)</a></li><li><a href="festival/sm-01/">정동진 해맞이 축제 (12월 31일(목) ~ 1월 1일(금), 강원)</a></li><li><a href="festival/sm-17/">해남 땅끝 해넘이·해맞이 축제 (12월 31일(목) ~ 1월 1일(금), 전남)</a></li><li><a href="festival/sm-27/">서울 한강 눈썰매장 (12월 31일(목) ~ 2월 18일(목), 서울)</a></li><li><a href="festival/sm-33/">인천 송년 제야 축제 (12월 31일(목) ~ 1월 1일(금), 인천)</a></li><li><a href="festival/sm2-01/">속초시민 새해맞이 행사·해맞이 공연 (12월 31일(목) ~ 1월 1일(금), 강원)</a></li><li><a href="festival/sm2-02/">삼척해변 카운트다운 (12월 31일(목), 강원)</a></li><li><a href="festival/sm2-20/">보신각 제야의 종 타종행사 (12월 31일(목) ~ 1월 1일(금), 서울)</a></li><li><a href="festival/sm2-21/">전주 제야축제 (12월 31일(목), 전북)</a></li><li><a href="festival/kto-386053/">평창송어축제 (1월 1일(금) ~ 1월 31일(일), 강원)</a></li><li><a href="festival/cheongyang-ice/">칠갑산 얼음분수축제(청양 알프스마을) (1월 1일(금) ~ 2월 21일(일), 충남)</a></li><li><a href="festival/sm-14/">부안 변산반도 해돋이 문화제 (1월 1일(금), 전북)</a></li><li><a href="festival/sm-23/">고성 해맞이 행사(남산공원·해맞이공원) (1월 1일(금), 경남)</a></li><li><a href="festival/sm-24/">거창 감악산 해맞이 행사 (1월 1일(금), 경남)</a></li><li><a href="festival/sm-29/">부산 송도 해맞이 축제 (1월 1일(금), 부산)</a></li><li><a href="festival/sm-30/">광안리 새해 해맞이 드론쇼 (1월 1일(금), 부산)</a></li><li><a href="festival/sm2-03/">양양 낙산해변 해맞이 축제 (1월 1일(금), 강원)</a></li><li><a href="festival/sm2-04/">울릉 대한민국 일출제 (1월 1일(금), 경북)</a></li><li><a href="festival/sm2-05/">울진 망양정해변 해맞이 행사 (1월 1일(금), 경북)</a></li><li><a href="festival/sm2-06/">문경시 해맞이 행사 (1월 1일(금), 경북)</a></li><li><a href="festival/sm2-07/">영주 철탄산 신년 해맞이 (1월 1일(금), 경북)</a></li><li><a href="festival/sm2-08/">의성 봉의산 해맞이 행사 (1월 1일(금), 경북)</a></li><li><a href="festival/sm2-09/">대구 동구 동촌유원지 해맞이 (1월 1일(금), 대구)</a></li><li><a href="festival/sm2-10/">수성구 천을산 해맞이 (1월 1일(금), 대구)</a></li><li><a href="festival/sm2-11/">달성군 사문진 해맞이 (1월 1일(금), 대구)</a></li><li><a href="festival/sm2-12/">해운대해수욕장 해맞이 (1월 1일(금), 부산)</a></li><li><a href="festival/sm2-13/">오륙도 스카이워크 해맞이 (1월 1일(금), 부산)</a></li><li><a href="festival/sm2-14/">통영 이순신공원 해맞이 (1월 1일(금), 경남)</a></li><li><a href="festival/sm2-15/">의령 솥바위 부자 기원 해맞이 (1월 1일(금), 경남)</a></li><li><a href="festival/sm2-17/">서울 인왕산 해맞이 (1월 1일(금), 서울)</a></li><li><a href="festival/sm2-18/">하늘공원 해맞이 (1월 1일(금), 서울)</a></li><li><a href="festival/kto-507599/">얼음나라화천 산천어축제 (1월 9일(토) ~ 1월 31일(일), 강원)</a></li><li><a href="festival/sm-19/">영양 꽁꽁 겨울축제 (1월 9일(토) ~ 2월 1일(월), 경북)</a></li><li><a href="festival/sm-13/">무주 초리꽁꽁놀이축제 (1월 10일(일) ~ 1월 25일(월), 전북)</a></li><li><a href="festival/sm2-41/">가평 청평 설빙 송어빙어 축제 (1월 11일(월) ~ 3월 3일(수), 경기)</a></li><li><a href="festival/kto-1882134/">철원 한탄강 얼음트레킹 축제 (1월 16일(토) ~ 2월 14일(일), 강원)</a></li><li><a href="festival/sm2-45/">의왕 왕송호수 겨울축제 (1월 16일(토) ~ 2월 1일(월), 경기)</a></li><li><a href="festival/sm-03/">안성 동막골 빙어축제 (1월 17일(일) ~ 2월 15일(월), 경기)</a></li><li><a href="festival/sm-09/">홍성 남당항 새조개 축제 (1월 17일(일) ~ 2월 22일(월), 충남)</a></li><li><a href="festival/sm-18/">상주 곶감축제 (1월 22일(금) ~ 1월 24일(일), 경북)</a></li><li><a href="festival/sm-06/">단양 겨울놀이 축제 (1월 23일(토) ~ 1월 26일(화), 충북)</a></li><li><a href="festival/sm2-47/">함안곶감축제 (1월 23일(토) ~ 1월 25일(월), 경남)</a></li><li><a href="festival/sm-16/">무안 겨울숭어축제 (1월 24일(일) ~ 1월 25일(월), 전남)</a></li><li><a href="festival/sm2-59/">남산골 설축제 (2월 6일(토) ~ 2월 9일(화), 서울)</a></li><li><a href="festival/sm2-60/">운현궁 설맞이 행사 (2월 6일(토) ~ 2월 9일(화), 서울)</a></li><li><a href="festival/sm2-61/">국립민속박물관 설맞이 한마당 (2월 6일(토) ~ 2월 9일(화), 서울)</a></li><li><a href="festival/sm2-62/">서울역사박물관 설맞이 한마당 (2월 6일(토) ~ 2월 9일(화), 서울)</a></li><li><a href="festival/sm2-63/">경복궁 설맞이 세화 나눔 (2월 6일(토) ~ 2월 9일(화), 서울)</a></li><li><a href="festival/sm2-51/">달배달맞이축제 (2월 21일(일), 대구)</a></li><li><a href="festival/sm2-52/">기장 장안 정월대보름 달집축제 (2월 21일(일), 부산)</a></li><li><a href="festival/sm2-53/">청도 정월대보름 민속한마당 (2월 21일(일), 경북)</a></li><li><a href="festival/sm2-54/">양구 국토정중앙 달맞이축제 (2월 21일(일), 강원)</a></li><li><a href="festival/sm2-55/">노원 정월대보름 한마당 (2월 21일(일), 서울)</a></li><li><a href="festival/sm2-56/">여주 정월대보름 달집태우기 (2월 21일(일), 경기)</a></li><li><a href="festival/sm2-57/">동탄 정월대보름 달집태우기 (2월 21일(일), 경기)</a></li><li><a href="festival/sm2-58/">고싸움놀이축제 (2월 21일(일), 광주)</a></li><li><a href="festival/sm-10/">논산 세계딸기산업엑스포 (2월 26일(금) ~ 3월 21일(일), 충남)</a></li><li><a href="festival/sm-21/">울진 대게와 붉은대게 축제 (2월 27일(토) ~ 3월 2일(화), 경북)</a></li><li><a href="festival/sm-08/">제천 빨간오뎅축제 (2월 28일(일) ~ 3월 2일(화), 충북)</a></li><li><a href="festival/sm2-49/">정선 메밀전병축제 (2월 28일(일) ~ 3월 2일(화), 강원)</a></li><li><a href="festival/sm2-50/">양양 낙산해변 달빛 모닥불축제 (2월 28일(일) ~ 3월 1일(월), 강원)</a></li></ul></noscript></div>
+ </aside>
+ <main class="mapwrap" id="mapwrap-d">
+  <div id="map"></div>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="snow snow2" aria-hidden="true"></div>
+  <div class="wdeco" aria-hidden="true"><div class="garland"></div><div class="flake f1"></div><div class="flake f2"></div><div class="flake f3"></div><div class="bank"></div><div class="deco snowman">⛄</div><div class="deco tree">🎄</div><div class="deco gift">🎁</div><div class="deco sleigh"><span>🦌🦌</span><span>🛷</span><span>🎅</span></div><div class="deco penguin">🐧</div></div>
+  <div class="hday" id="hday" hidden></div>
+  <div class="sdeco" id="sdeco" aria-hidden="true"></div>
+  <div class="wcard scard" id="scard" hidden></div>
+  <div class="wcard" id="wcard" hidden>
+   <b>❄ 겨울 축제 시즌</b>
+   <span>빛 축제·얼음 축제·해맞이가 이어지는 때예요. 달별로 모아 봤어요.</span>
+   <nav aria-label="겨울 달별 축제"><a href="month/2026-12/">12월</a><a href="month/2027-01/">1월</a><a href="month/2027-02/">2월</a><a href="guide/winter-festival-cold-weather/">한파 대비</a></nav>
+  </div>
+  <div class="loading" id="loading">축제 정보를 불러오는 중…</div>
+  <div class="sheet" id="sheet"></div>
+ </main>
+ <aside class="rside" id="rside"><div id="rhome"></div></aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const TYPES=["빛","얼음","눈","해맞이","먹거리","크리스마스","전통","기타"];
+const SHORT={빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"X",전통:"전",기타:"축"};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();
+const today=new Date();today.setHours(0,0,0,0);
+const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>{const d=D(s);return `${d.getMonth()+1}.${d.getDate()}(${"일월화수목금토"[d.getDay()]})`};
+const span=f=>f.start===f.end?fmt(f.start):`${fmt(f.start)} ~ ${fmt(f.end)}`;
+function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end","끝남"];if(f.date_unconfirmed)return["tbd","일정 미확정"];if(today>=s)return["live","열리는 중"];const n=Math.round((s-today)/864e5);return["soon",n===0?"오늘 시작":"D-"+n]}
+let ALL=[],month="all",types=new Set(),q="",sel=null;
+const isMobile=()=>matchMedia("(max-width:860px)").matches;
+const isWide=()=>matchMedia("(min-width:1100px)").matches;
+const KOREA=[[33.15,125.95],[38.62,129.62]];
+// 지도를 화면 크기에 맞는 자리로(넓은 화면: 목록 | 한국 지도 | 상세 3단)
+function placeMap(){const host=document.getElementById(isMobile()?"mapwrap-m":"mapwrap-d");const m=document.getElementById("map");if(m.parentElement!==host){host.prepend(m)}
+ document.getElementById("mapwrap-m").style.display=isMobile()?"block":"none";
+ document.getElementById("mapwrap-d").style.display=isMobile()?"none":"block";
+ document.getElementById("rside").style.display=isWide()?"block":"none";
+ const sh=document.getElementById("sheet"),want=isMobile()?document.body:(isWide()?document.getElementById("rside"):document.getElementById("mapwrap-d"));
+ if(sh.parentElement!==want){want.id==="rside"?want.prepend(sh):want.appendChild(sh)}
+ setTimeout(()=>{map.invalidateSize();if(!region&&!sel)map.fitBounds(KOREA,{padding:[8,8]})},60)}
+const map=L.map("map",{zoomSnap:.1,scrollWheelZoom:true,zoomControl:true,attributionControl:false});
+map.fitBounds(KOREA,{padding:[8,8]});
+// 바다 빈 곳: 바다 이름 표시, 이번 주말 축제 수 카드, 종류 범례
+function seaDecor(){
+ [["서 해","Yellow Sea",[37.05,125.55]],["동 해","East Sea",[36.2,130.3]],["남 해","South Sea",[34.0,127.9]]].forEach(([k,e,ll])=>
+  L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:"sealabel",html:k+"<small>"+e+"</small>",iconSize:[90,34],iconAnchor:[45,17]})}).addTo(map));
+ const host=document.getElementById("mapwrap-d");if(!host)return;
+ const d=today.getDay(),sat=new Date(today);sat.setDate(today.getDate()+(d===0?-1:6-d));const sun=new Date(sat);sun.setDate(sat.getDate()+1);
+ const n=ALL.filter(f=>D(f.start)<=sun&&D(f.end)>=sat).length;
+ const w=document.createElement("a");w.className="mcard wkcard";w.href="weekend/";
+ w.innerHTML=`<span>이번 주말(${sat.getMonth()+1}.${sat.getDate()}~${sun.getMonth()+1}.${sun.getDate()})</span><b>${n}개</b><span>열리는 축제 보기 →</span>`;host.appendChild(w);
+ const g=document.createElement("div");g.className="mcard legend";g.setAttribute("aria-label","축제 종류 색 안내");
+ g.innerHTML="<h4>축제 종류</h4><ul>"+TYPES.map(t=>`<li><i style="background:${css(t)}"></i>${t}</li>`).join("")+"</ul>";host.appendChild(g);
+}
+// 오른쪽 칸 기본 화면: 곧 열리는·열리는 중 축제
+function drawHome(){const h=document.getElementById("rhome");if(!h)return;
+ const L3=ALL.filter(f=>status(f)[0]!=="end").sort((a,b)=>{const sa=status(a)[0]==="live"?0:1,sb=status(b)[0]==="live"?0:1;return sa-sb||a.start.localeCompare(b.start)}).slice(0,8);
+ h.innerHTML=`<div class="rh-title">이번 겨울 놓치기 아까운 축제</div><p class="rh-sub">지도나 목록에서 축제를 누르면 여기에 자세히 나와요.</p>`+
+  L3.map(f=>{const s=status(f);return `<button class="rcard" data-id="${f.id}"><span class="ico" style="background:${css(f.type)}">${f.type.slice(0,2)}</span><span class="rc-body"><b>${f.name}</b><span>${span(f)} · ${f.region} ${f.city}</span></span><span class="badge b-${s[0]}">${s[1]}</span></button>`}).join("");
+ h.querySelectorAll(".rcard").forEach(b=>b.onclick=()=>pick(b.dataset.id,true))}
+map.setMinZoom(5.5);map.setMaxZoom(11);map.setMaxBounds([[32,124],[39.6,131.5]]);
+let geo=null,region=null;const labels={};
+function regionStyle(name){const n=ALL.filter(f=>f.region===name&&inMonthType(f)).length;const on=name===region;
+ return {color:on?css("focus"):css("land-line"),weight:on?2.5:1,fillColor:on?css("focus"):(n?css("brand"):css("land")),fillOpacity:on?.35:(n?Math.min(.18+.12*n,.6):1)}}
+function drawGeo(){if(!geo)return;geo.eachLayer(l=>{const nm=l.feature.properties.name;l.setStyle(regionStyle(nm));
+ const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${nm}${n?` <b>${n}</b>`:""}`)})}
+function pickRegion(nm){region=region===nm?null:nm;sel=null;document.getElementById("sheet").classList.remove("show");draw();
+ if(region){const l=geo.getLayers().find(x=>x.feature.properties.name===nm);map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:9,duration:.5})}else map.flyToBounds([[33.1,125.9],[38.6,129.6]],{duration:.5})}
+const markers={};
+function inMonthType(f){
+ if(month!=="all"){const [y,m]=month.split("-").map(Number);const a=new Date(y,m-1,1),b=new Date(y,m,0);if(D(f.end)<a||D(f.start)>b)return false}
+ if(types.size&&!types.has(f.type))return false;
+ if(q){const t=(f.name+f.region+f.city+f.place+f.type+f.summary).replace(/\s/g,"");if(!t.includes(q))return false}
+ return true}
+function visible(){return ALL.filter(f=>inMonthType(f)&&(!region||f.region===region))}
+function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}" style="background:${css(f.type)||css("기타")}"><i>${SHORT[f.type]||"축"}</i></div>`})}
+function draw(){
+ const V=visible(),ids=new Set(V.map(f=>f.id));
+ ALL.forEach(f=>{const mk=markers[f.id];const show=ids.has(f.id);mk.setIcon(icon(f,f.id===sel,!show&&!!sel));mk.setOpacity(show?1:0);mk.setZIndexOffset(f.id===sel?1000:0)});
+ drawGeo();
+ document.getElementById("sAll").textContent=V.length;
+ document.getElementById("sLive").textContent=V.filter(f=>status(f)[0]==="live").length;
+ document.getElementById("sSoon").textContent=V.filter(f=>{const s=status(f);return s[0]==="soon"&&(D(f.start)-today)/864e5<=14}).length;
+ const groups=[["live","지금 열리는 중"],["soon","곧 열려요"],["end","이미 끝났어요"]];
+ const L2=document.getElementById("list");
+ const head=region?`<div class="rhead"><b>${region}</b> 축제<button class="clear" id="clearR">전체 지역 보기</button></div>`:`<div class="rhead hint">지도에서 지역을 누르면 그 지역 축제만 보여요</div>`;
+ if(!V.length){L2.innerHTML=head+`<div class="empty">${region?region+"에는 ":""}조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.</div>`;const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
+ L2.innerHTML=head+groups.map(([k,t])=>{const G=V.filter(f=>status(f)[0]===k).sort((a,b)=>a.start.localeCompare(b.start));if(!G.length)return"";
+  return `<div class="sec">${t} · ${G.length}</div>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico" style="background:${css(f.type)}">${f.type.slice(0,2)}</div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span></h3><div class="meta">${span(f)} · ${f.region} ${f.city}</div></div></div>`}).join("")}).join("");
+ const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
+ L2.querySelectorAll(".item").forEach(el=>{el.onclick=()=>pick(el.dataset.id,true);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.id,true)}}});
+}
+function pick(id,fly){sel=id;const f=ALL.find(x=>x.id===id);draw();
+ if(fly){const z=Math.max(map.getZoom(),9);matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView([f.lat,f.lng],z):map.flyTo([f.lat,f.lng],z,{duration:.6})}
+ const s=status(f);const sh=document.getElementById("sheet");
+ const route=`https://map.kakao.com/link/to/${encodeURIComponent(f.name)},${f.lat},${f.lng}`;
+ const stay=`https://map.naver.com/p/search/${encodeURIComponent("숙소")}?c=${f.lng},${f.lat},14,0,0,0,dh`;
+ sh.innerHTML=`<button class="x" aria-label="닫기">✕</button><span class="type" style="background:${css(f.type)}">${f.type}</span> <span class="badge b-${s[0]}">${s[1]}</span>
+ <h2>${f.name}</h2><div class="when">${span(f)}</div>
+ <dl><dt>장소</dt><dd>${f.region} ${f.city} · ${f.place}</dd><dt>요금</dt><dd>${f.fee||"미확인"}</dd></dl>
+ ${f.summary?`<p class="desc">${f.summary}</p>`:""}
+ <div class="acts"><a class="a1 wide${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener">${f.official_url?"공식 홈페이지":"공식 홈페이지 (확인 중)"}</a><a class="a2" href="${route}" target="_blank" rel="noopener">길찾기<small>카카오맵</small></a><a class="a2" href="${stay}" target="_blank" rel="noopener">주변 숙소<small>네이버 지도</small></a><a class="a1 wide" style="background:var(--ink)" href="festival/${f.id}/">축제 안내 자세히 보기</a></div>
+ <div class="fine">일정 출처: <a href="${f.source_url}" target="_blank" rel="noopener">${f.source_note||"공식 자료"}</a> · 날씨에 따라 바뀔 수 있어요${f.date_unconfirmed?"<br><b>일정 미확정:</b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.":""}</div>`;
+ sh.classList.add("show");sh.querySelector(".x").onclick=()=>{sh.classList.remove("show");sel=null;draw()};
+ if(!isMobile()){const it=document.querySelector(`.item[data-id="${id}"]`);it&&it.scrollIntoView({block:"nearest",behavior:"smooth"})}
+}
+function chips(){
+ const months=[["all","전체"]];const set=new Set();ALL.forEach(f=>{let d=D(f.start);d.setDate(1);while(d<=D(f.end)){set.add(`${d.getFullYear()}-${d.getMonth()+1}`);d.setMonth(d.getMonth()+1)}});
+ [...set].sort((a,b)=>{const[x1,y1]=a.split("-").map(Number),[x2,y2]=b.split("-").map(Number);return x1-x2||y1-y2}).forEach(k=>{const[y,m]=k.split("-");months.push([k,`${y.slice(2)}년 ${m}월`])});
+ const M=document.getElementById("months");M.innerHTML=months.map(([k,t])=>`<button class="chip${k===month?" on":""}" data-k="${k}">${t}</button>`).join("");
+ M.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{month=b.dataset.k;chips();draw()});
+ const used=TYPES.filter(t=>ALL.some(f=>f.type===t));
+ const T=document.getElementById("types");T.innerHTML=used.map(t=>`<button class="chip${types.has(t)?" on":""}" data-t="${t}"><span class="dot" style="background:${css(t)}"></span>${t}</button>`).join("");
+ T.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const t=b.dataset.t;types.has(t)?types.delete(t):types.add(t);chips();draw()});
+}
+document.getElementById("q").oninput=e=>{q=e.target.value.replace(/\s/g,"");draw()};
+addEventListener("resize",placeMap);
+Promise.all([fetch("data/festivals.json",{cache:"no-store"}).then(r=>r.json()),fetch("data/provinces.json").then(r=>r.json())]).then(([d,gj])=>{
+ geo=L.geoJSON(gj,{style:()=>({}),onEachFeature:(ft,l)=>{const nm=ft.properties.name;
+  labels[nm]=L.tooltip({permanent:true,direction:"center",className:"rlabel",interactive:false}).setLatLng(l.getBounds().getCenter()).setContent(nm);
+  if(nm==="경기")labels[nm].setLatLng([37.2,127.45]);if(nm==="충남")labels[nm].setLatLng([36.5,126.8]);if(nm==="경북")labels[nm].setLatLng([36.35,128.75]);if(nm==="전남")labels[nm].setLatLng([34.85,126.95]);if(nm==="인천")labels[nm].setLatLng([37.47,126.6]);
+  labels[nm].addTo(map);l.on("click",()=>pickRegion(nm))}}).addTo(map);
+ // 자료 안의 글자는 화면용으로 안전하게 바꾸고, 주소는 https 만 허용
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const url=s=>/^https:\/\/[^\s"'<>]+$/.test(s||"")?s:"";
+ const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+ ALL=(d.festivals||[]).filter(f=>okDate(f.start)&&okDate(f.end)&&isFinite(f.lat)&&isFinite(f.lng)&&TYPES.includes(f.type)).map(f=>({...f,
+  id:String(f.id).replace(/[^\w-]/g,""),name:esc(f.name),region:esc(f.region),city:esc(f.city),place:esc(f.place),fee:esc(f.fee),summary:esc(f.summary),source_note:esc(f.source_note),
+  official_url:url(f.official_url),source_url:url(f.source_url),lat:+f.lat,lng:+f.lng}));
+ document.getElementById("checked").textContent=d.checked_at||"";
+ ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(map).on("click",()=>pick(f.id,false))});
+ document.getElementById("loading").remove();placeMap();chips();draw();drawHome();
+ seaDecor();
+}).catch(()=>{document.getElementById("loading").textContent="축제 정보를 불러오지 못했습니다."});
+placeMap();
+</script>
+<script>/* 기념일·공휴일 장식: 양력 고정일은 아래 표, 음력(설·부처님오신날·추석)은 공식 월력요항으로 날짜를 확인한 해만 LUNAR 에 넣는다 */(function(){
+var t=new Date();t.setHours(0,0,0,0);var Y=t.getFullYear();
+/* [월,일,며칠 전부터,종류,문구] — 종류: fest(축하)·calm(차분)·newyear */
+var FIXED=[[1,1,0,"newyear","🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요"],[2,14,0,"fest","💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요"],
+[3,1,0,"calm","🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다"],[3,14,0,"fest","🍬 화이트데이 · 데이트 코스로 축제 어때요?"],
+[4,5,1,"fest","🌱 식목일 · 나무 심는 날, 봄꽃 축제도 함께"],[5,5,1,"fest","🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기"],
+[5,8,1,"fest","💐 어버이날 · 부모님과 함께 가는 축제"],[5,15,0,"fest","🍎 스승의 날 · 감사한 마음을 전하는 날"],
+[6,6,0,"calm","🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다"],[7,17,0,"calm","📜 제헌절 · 헌법을 만든 날"],
+[8,15,1,"calm","🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다"],[10,1,0,"calm","🎖️ 국군의 날 · 고마운 마음을 전합니다"],
+[10,3,1,"fest","🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요"],[10,9,1,"fest","ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요"],
+[10,31,1,"fest","🎃 할로윈 · 가을 밤 축제 모아 보기"],[11,11,0,"fest","🥢 빼빼로데이 · 오늘 같이 갈 축제 어때요?"]];
+/* 음력 공휴일: [YYYY-MM-DD 시작, YYYY-MM-DD 끝, 종류, 문구] — 확인된 해만 추가 */
+var LUNAR=[["2027-02-05","2027-02-09","fest","🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기"],["2027-02-20","2027-02-21","fest","🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요"]]; /* 2027 월력요항: 설날 2/7, 연휴 2/6~9, 대보름 2/21 */
+var x=null;function D(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+var m=t.getMonth()+1,d=t.getDate();
+if(m===12&&d>=18&&d<=25)x=["fest xmas","🎄 메리 크리스마스 · 크리스마스 축제 모아 보기"];
+else if(m===12&&d>=29||m===1&&d<=3)x=["newyear","🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요"];
+for(var k=0;!x&&k<LUNAR.length;k++){if(t>=D(LUNAR[k][0])&&t<=D(LUNAR[k][1]))x=[LUNAR[k][2],LUNAR[k][3]]}
+for(var k=0;!x&&k<FIXED.length;k++){var f=FIXED[k],day=new Date(Y,f[0]-1,f[1]),from=new Date(day);from.setDate(day.getDate()-f[2]);if(t>=from&&t<=day)x=[f[3],f[4]]}
+var h=document.getElementById("hday");if(x&&h){h.className="hday "+x[0];h.textContent=x[1];h.hidden=false}})();</script>
+<script>/* 봄(3~5)·여름(6~8)·가을(9~10) 테마. 겨울(11~2)은 아래 스크립트. ?season=spring 처럼 미리보기 가능 */(function(){
+var q=(location.search.match(/season=(\w+)/)||[])[1],m=new Date().getMonth()+1;
+var S=q||({3:"spring",4:"spring",5:"spring",6:"summer",7:"summer",8:"summer",9:"autumn",10:"autumn"})[m];
+if(!S||S==="winter")return;var w=document.getElementById("mapwrap-d"),box=document.getElementById("sdeco"),card=document.getElementById("scard");if(!w||!box)return;
+var T={spring:{p:["🌸","🌸","💮","🌼"],ch:[["🌷",24,"l","282px","s"],["🌳",58,"r","240px",""],["🐝",28,"t","30%","b"],["🦋",30,"t","62%","b opt"],["🌱",30,"l","330px","s opt"],["🐣",30,"r","306px","b opt"]],
+ card:["🌸 봄꽃 축제 시즌","벚꽃·유채·튤립 축제가 이어지는 때예요. 꽃 피는 시기는 날씨에 따라 1~2주 달라지니 개화 소식을 꼭 확인하세요."]},
+ summer:{p:["💧","🫧","💧"],ch:[["⛱️",50,"l","282px","s"],["🏖️",54,"r","240px",""],["🐚",26,"l","340px","b opt"],["🍉",30,"r","304px","b opt"],["🐬",34,"t","40%","b opt"],["🌞",0,"","",""]],
+ card:["🏖️ 여름 축제 시즌","바다·물놀이·불꽃 축제의 계절이에요. 한낮 더위와 소나기에 대비하고, 야간 행사는 막차 시간을 미리 확인하세요."]},
+ autumn:{p:["🍁","🍂","🍁","🍃"],ch:[["🌾",48,"l","282px","s"],["🍁",56,"r","240px","s"],["🐿️",30,"l","336px","b opt"],["🌰",26,"r","300px","b opt"],["🎑",34,"t","45%","opt"]],
+ card:["🍁 가을 축제 시즌","단풍·국화·먹거리 축제가 몰리는 때예요. 주말 정체가 심하니 대중교통이나 이른 출발을 추천해요."]}}[S];
+if(!T)return;w.classList.add("season-"+S);
+var g=document.createElement("div");g.className="ground";box.appendChild(g);
+for(var i=0;i<16;i++){var p=document.createElement("span");p.className="pc";p.textContent=T.p[i%T.p.length];p.style.left=(Math.random()*100)+"%";p.style.fontSize=(14+Math.random()*14)+"px";p.style.animationDuration=(14+Math.random()*14)+"s";p.style.animationDelay=(-Math.random()*20)+"s";box.appendChild(p)}
+T.ch.forEach(function(c){if(!c[1])return;var e=document.createElement("span");e.className="ch "+c[4];e.textContent=c[0];e.style.fontSize=c[1]+"px";if(c[2]==="l"){e.style.left=c[3];e.style.bottom="16px"}else if(c[2]==="r"){e.style.right=c[3];e.style.bottom="14px"}else{e.style.left=c[3];e.style.top="70px"}box.appendChild(e)});
+if(card&&innerWidth>=1100){card.innerHTML="<b>"+T.card[0]+"</b><span>"+T.card[1]+"</span><nav><a href='weekend/'>이번 주말</a><a href='region/'>지역별</a><a href='guide/'>가이드</a></nav>";card.hidden=false}
+})();</script>
+<script>/* 겨울 장식은 11~2월만, 크리스마스 소품은 11/20~12/25만 */(function(){var q=(location.search.match(/season=(\w+)/)||[])[1];if(q&&q!=="winter")return;var t=new Date(),m=t.getMonth()+1,d=t.getDate(),w=document.getElementById("mapwrap-d");if(q==="winter"){m=12;d=10}if([11,12,1,2].indexOf(m)>-1){w.classList.add("winter-on");document.getElementById("wcard").hidden=false}if(!((m===11&&d>=20)||(m===12&&d<=25)))w.classList.add("xmas-off")})();</script>
+</body>
+</html>
