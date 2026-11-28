@@ -334,7 +334,7 @@ function draw(){
  document.getElementById("sAll").textContent=V.length;
  document.getElementById("sLive").textContent=V.filter(f=>status(f)[0]==="live").length;
  document.getElementById("sSoon").textContent=V.filter(f=>{const s=status(f);return s[0]==="soon"&&(D(f.start)-today)/864e5<=14}).length;
- const groups=[["live",t("지금 열리는 중")],["soon",t("곧 열려요")],["end",t("이미 끝났어요")]];
+ const groups=[["live",t("지금 열리는 중")],["soon",t("곧 열려요")],["tbd",t("일정 미확정 · 공식 발표 전")],["end",t("이미 끝났어요")]];
  const L2=document.getElementById("list");
  const head=region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)})}<button class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`;
  if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
