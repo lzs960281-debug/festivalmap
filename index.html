@@ -28,7 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 button,select,input{font:inherit;color:inherit}
 a{color:var(--focus)}
 /* 3단: 왼쪽 목록 360px | 지도(남는 폭 전부) | 오른쪽 추천·상세 290px. 1280px 미만은 오른쪽 칸을 숨기고 그 내용을 왼쪽 패널의 '추천 축제' 탭으로 옮긴다 */
-.app{display:grid;grid-template-columns:360px minmax(0,1fr);height:100vh;height:100dvh}
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);height:calc(100vh - 52px);height:calc(100dvh - 52px)}
+.gbar{position:sticky;top:0;z-index:1100;height:52px;background:var(--panel);border-bottom:1px solid var(--line)}.gin{height:52px;display:flex;align-items:center;gap:20px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.gin::-webkit-scrollbar{display:none}.glogo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px;white-space:nowrap;flex:none}.glogo .logo{width:28px;height:28px;font-size:14px}.gnav{display:flex;gap:2px;flex:none}.gnav a{font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}.gnav a:hover{background:var(--bg-sub);color:var(--ink)}.gnav a[aria-current]{color:var(--ink);background:var(--bg-sub)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.bsub{font-size:14px;font-weight:700;color:var(--sub);flex:1}
 .rside{display:none}
 @media (min-width:1280px){
  .app{grid-template-columns:360px minmax(0,1fr) 290px}
@@ -255,11 +256,11 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 </style>
 </head>
 <body>
+<header class="gbar"><div class="gin"><a class="glogo" href="./"><span class="logo" aria-hidden="true">축</span><span class="gname">전국 축제 지도</span></a><nav class="gnav" aria-label="사이트 메뉴"><a href="./" aria-current="page">지도</a><a href="./weekend/">이번 주말</a><a href="./month/2026-11/">11월 축제</a><a href="./region/">지역별</a><a href="./guide/">가이드</a></nav></div></header>
 <div class="app">
  <aside class="side">
   <div class="top">
-   <div class="brand"><div class="logo" aria-hidden="true">축</div><h1>전국 축제 지도</h1><select class="langsel" id="langsel" aria-label="언어 선택 (Language)"><option value="./" selected>한국어</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option></select></div>
-   <nav class="maptabs" aria-label="사이트 메뉴"><a href="./" aria-current="page">지도</a><a href="./weekend/">이번 주말</a><a href="./month/2026-11/">11월 축제</a><a href="./region/">지역별</a><a href="./guide/">가이드</a></nav>
+   <div class="brand"><h1 class="vh">전국 축제 지도</h1><span class="bsub">축제 찾기</span><select class="langsel" id="langsel" aria-label="언어 선택 (Language)"><option value="./" selected>한국어</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option></select></div>
    <p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="축제·지역 검색 (예: 강원, 해맞이)"></label>
   </div>
