@@ -51,7 +51,8 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .search input::placeholder{color:var(--mute)}
 .search input:focus{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:-1px}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0;min-height:36px;flex:none}
+.side>*{flex-shrink:0}
 .chip{flex:none;min-height:28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 10px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
 .chip:hover{background:var(--bg-sub);border-color:var(--line-control)}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -356,7 +357,7 @@ function drawHome(){const h=document.getElementById("rhome");if(!h)return;
 map.setMinZoom(5.5);map.setMaxZoom(11);map.setMaxBounds([[32,124],[39.6,131.5]]);
 let geo=null,region=null;const labels={};
 function regionStyle(name){const n=ALL.filter(f=>f.region===name&&inMonthType(f)).length;const on=name===region;
- return {color:on?css("focus"):css("land-line"),weight:on?2.5:1,fillColor:on?css("focus"):(n?css("brand"):css("land")),fillOpacity:on?.35:(n?Math.min(.18+.12*n,.6):1)}}
+ return {color:on?css("focus"):css("land-line"),weight:on?2.5:1,fillColor:on?css("focus"):(n?css("brand"):css("land")),fillOpacity:on?.35:(n?Math.min(.1+.025*n,.32):1)}}
 function drawGeo(){if(!geo)return;geo.eachLayer(l=>{const nm=l.feature.properties.name;l.setStyle(regionStyle(nm));
  const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${regName(nm)}${n?` <b>${n}</b>`:""}`)})}
 function pickRegion(nm){region=region===nm?null:nm;sel=null;document.getElementById("sheet").classList.remove("show");setTab("list");draw();
