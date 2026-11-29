@@ -186,6 +186,8 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 @keyframes waddle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .xmas-off .tree,.xmas-off .gift,.xmas-off .sleigh{display:none}
+/* 11/29 rest2: 1280~1439px 는 지도 칸이 좁아(약 630~790px) 눈사람·펭귄이 왼쪽 아래 겨울 카드 뒤에 가렸다 → 카드 오른쪽·범례 왼쪽 사이로 옮기고 펭귄·선물은 숨김 */
+@media (min-width:1280px) and (max-width:1439px){.snowman{right:auto;left:322px}.tree{right:auto;left:366px}.penguin,.gift{display:none}}
 @media (max-width:1099px){.snowman{font-size:32px;left:6%;right:auto}.tree{right:4%;font-size:36px}.penguin,.gift{display:none}.sleigh{font-size:20px;top:40px}}
 .bank{position:absolute;left:0;right:0;bottom:0;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C40 8 70 30 110 18 S180 6 220 20 S300 30 340 14 S390 12 400 20 V40 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;filter:drop-shadow(0 -1px 3px rgba(120,160,200,.3))}
 .winter-on .wcard,.winter-on .mcard{background:rgba(255,255,255,.82);backdrop-filter:blur(8px) saturate(1.2);-webkit-backdrop-filter:blur(8px) saturate(1.2)}
@@ -446,7 +448,7 @@ const I18N=window.I18N||{},LANG=I18N.lang||"ko";
 /* 2026-11-29 날짜 미확정·공유·캘린더 문구: 빌드가 build_site.py 의 FX 표(4개 언어)를 window.FX 로 넣는다 */
 const FX=window.FX||{},FM=window.FM||null;
 const un=s=>{const x=document.createElement("textarea");x.innerHTML=s||"";return x.value}; /* 화면용으로 바꾼 글자를 원래 글자로(캘린더·공유 주소용) */
-const REGFULL={경기:"경기도",강원:"강원도",충북:"충청북도",충남:"충청남도",전북:"전북",전남:"전라남도",경북:"경상북도",경남:"경상남도",제주:"제주도"};
+const REGFULL={경기:"경기도",강원:"강원도",충북:"충청북도",충남:"충청남도",전북:"전북",전남:"전남",경북:"경상북도",경남:"경상남도",제주:"제주도"};
 function regName(nm){return LANG==="ko"?(isMobile()?nm:(REGFULL[nm]||nm)):tReg(nm)} /* 휴대폰은 짧은 이름(충남·경남)으로 이름표 겹침을 줄인다 */
 const t=s=>(I18N.s&&I18N.s[s])||s;
 const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
@@ -568,19 +570,27 @@ function dodge(){const cs=map.hasLayer(pinLayer)?[...document.querySelectorAll("
  const ov=(r,dx,dy,c)=>Math.max(0,Math.min(r.right+dx,c.right)-Math.max(r.left+dx,c.left))*Math.max(0,Math.min(r.bottom+dy,c.bottom)-Math.max(r.top+dy,c.top));
  const els=Object.values(labels).map(lb=>lb.getElement&&lb.getElement()).filter(Boolean);
  els.forEach(el=>{el.style.marginTop=el.style.marginLeft=""});
- const R=new Map(els.map(el=>[el,el.getBoundingClientRect()])),placed=[];
+ const R=new Map(els.map(el=>[el,el.getBoundingClientRect()])),placed=[],PE=[];
  const area=r=>(r.right-r.left)*(r.bottom-r.top);
  const near=(r,c)=>c.right>r.left-70&&c.left<r.right+70&&c.bottom>r.top-70&&c.top<r.bottom+70; /* 가까운 장애물만(계산량 줄이기) */
  const ex=c=>({left:c.left-3,right:c.right+3,top:c.top-3,bottom:c.bottom+3}); /* 11/29 p3: 이름표끼리 3px 틈(1024px 모서리 겹침 4건) */
  els.slice().sort((a,b)=>area(R.get(b))-area(R.get(a))).forEach(el=>{const r=R.get(el),obs=cs.concat(placed).map(ex).filter(c=>near(r,c)),C=[[0,0]];
-  if(!obs.some(c=>ov(r,0,0,c)>0)){placed.push(r);return}
+  if(!obs.some(c=>ov(r,0,0,c)>0)){placed.push(r);PE.push([el,{left:r.left,right:r.right,top:r.top,bottom:r.bottom},[0,0]]);return}
   obs.forEach(c=>{C.push([0,c.top-2-r.bottom],[0,c.bottom+2-r.top],[c.left-2-r.right,0],[c.right+2-r.left,0])});
   C.slice().forEach(([a,b])=>C.forEach(([c,d])=>{if(!a&&!d&&b&&c)C.push([c,b])}));
   const sc=([dx,dy])=>[obs.reduce((s,c)=>s+ov(r,dx,dy,c),0),Math.hypot(dx,dy)];
-  const best=C.filter(([dx,dy])=>Math.hypot(dx,dy)<=72).map(p=>[p,sc(p)]).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1])[0][0];
+  const pick=lim=>C.filter(([dx,dy])=>Math.hypot(dx,dy)<=lim).map(p=>[p,sc(p)]).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1])[0];
+  let bb=pick(72);if(bb[1][0]>0){const b2=pick(110),done=new Set(placed),far=cs.concat(placed).map(ex).concat(els.filter(x=>x!==el&&!done.has(R.get(x))).map(x=>ex(R.get(x)))),o2=([dx,dy])=>far.reduce((t,c)=>t+ov(r,dx,dy,c),0);
+   if(o2(b2[0])<o2(bb[0]))bb=b2} /* 11/29 rest2: 72px 안에 빈자리가 없으면 110px 까지 — 아직 안 놓인 이름표 자리와도 안 겹칠 때만(1440 경북·대구 1px 겹침) */
+  const best=bb[0];
   if(best[0])el.style.marginLeft=best[0]+"px";if(best[1])el.style.marginTop=best[1]+"px";
-  placed.push({left:r.left+best[0],right:r.right+best[0],top:r.top+best[1],bottom:r.bottom+best[1]})})}
+  placed.push({left:r.left+best[0],right:r.right+best[0],top:r.top+best[1],bottom:r.bottom+best[1]});PE.push([el,placed[placed.length-1],best])});
+ /* 11/29 rest2: 빈자리가 없어 이름표끼리 1~4px 만 겹친 채 남으면, 나중에 놓인 쪽을 겹친 만큼(+1px) 위나 아래로 밀어 떼어 놓는다 */
+ for(let i=0;i<PE.length;i++)for(let j=0;j<i;j++){const a=PE[j][1],b=PE[i][1],w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+  if(w>0&&h>0&&h<=4){const d=(b.top>=a.top?1:-1)*(h+1),nb={left:b.left,right:b.right,top:b.top+d,bottom:b.bottom+d};/* 민 자리가 다른 이름표·묶음 원과 새로 겹치면 밀지 않는다 */if(PE.some((q,k)=>k!==i&&ov(nb,0,0,q[1])>0)||cs.some(c=>ov(nb,0,0,c)>0))continue;b.top+=d;b.bottom+=d;PE[i][2][1]+=d;PE[i][0].style.marginTop=PE[i][2][1]+"px"}}}
 map.on("zoomend",()=>{syncPins();cluster()});
+/* 11/29 rest2: 첫 맞춤(fitKorea 두 번)·글꼴 뒤 이름표 크기가 바뀌어 1px 겹침이 남던 것 — 이동이 끝날 때·불러오기 끝난 뒤에도 다시 비킨다 */
+map.on("moveend",()=>requestAnimationFrame(dodge));addEventListener("load",()=>setTimeout(()=>requestAnimationFrame(dodge),900));
 if(document.fonts){document.fonts.ready.then(()=>requestAnimationFrame(dodge));document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",()=>requestAnimationFrame(dodge))} /* 글꼴이 늦게 와 이름표 폭이 바뀌면 다시 비킨다 */
 function inMonthType(f){
  if(month==="today"||month==="week"){if(f.date_unconfirmed)return false;const e2=new Date(today);if(month==="week")e2.setDate(today.getDate()+(7-today.getDay())%7);if(D(f.end)<today||D(f.start)>e2)return false}
@@ -751,9 +761,13 @@ var T=typeof XT==="object"?XT:{off:"장식 끄기",on:"장식 켜기"};
 function set(){w.classList.toggle("deco-off",off);b.textContent=off?T.on:T.off}
 b.hidden=false;set();b.onclick=function(){off=!off;try{localStorage.setItem("fm-deco",off?"off":"on")}catch(e){}set()}})();</script>
 <!-- 2026-11-29 동접자 수(실제 숫자만, live-counter\worker.js). LIVE_URL 이 비어 있으면 아무것도 안 보임 -->
-<div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84">●</span> 동접자 <b id="live-n">-</b>명</div>
-<script>(function(){var LIVE_URL="";if(!LIVE_URL)return;var k="fm_live_id",id;try{id=sessionStorage.getItem(k)}catch(e){}if(!id){id=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);try{sessionStorage.setItem(k,id)}catch(e){}}
-function ping(){if(document.hidden)return;fetch(LIVE_URL+"/ping?id="+id,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(typeof j.online==="number"&&j.online>0){document.getElementById("live-n").textContent=j.online.toLocaleString("ko-KR");document.getElementById("live-badge").style.display="block"}}).catch(function(){})}
-ping();setInterval(ping,45000);document.addEventListener("visibilitychange",ping)})();</script>
+<div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84" aria-hidden="true">●</span> <span id="live-t"></span></div>
+<script>(function(){var LIVE_URL="https://festivalmap-live.live-counter.workers.dev";if(!LIVE_URL)return;
+/* 11/29 rest2: 실제 숫자만(꾸밈·최소값 없음). 실패·0 이면 숨김. 45초마다, 탭이 가려지면 보내지 않음. id 는 무작위(세션 저장소, 쿠키 없음) */
+var L=(window.I18N&&window.I18N.lang)||document.documentElement.lang||"ko",T={ko:"지금 {n}명 보는 중",en:"{n} viewing now",zh:"当前 {n} 人在看",ja:"いま {n} 人が閲覧中"},LOC={ko:"ko-KR",en:"en-US",zh:"zh-CN",ja:"ja-JP"};
+var k="fm_live_id",id;try{id=sessionStorage.getItem(k)}catch(e){}if(!id||!/^[a-z0-9]{8,40}$/.test(id)){id=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);try{sessionStorage.setItem(k,id)}catch(e){}}
+var b=document.getElementById("live-badge");function hide(){b.style.display="none"}
+function ping(){if(document.hidden)return;fetch(LIVE_URL+"/ping?id="+id,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(typeof j.online==="number"&&j.online>0){document.getElementById("live-t").textContent=(T[L]||T.ko).replace("{n}",j.online.toLocaleString(LOC[L]||"ko-KR"));b.style.display="block"}else hide()}).catch(hide)}
+ping();setInterval(ping,45000);document.addEventListener("visibilitychange",function(){if(!document.hidden)ping()})})();</script>
 </body>
 </html>
