@@ -284,6 +284,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 /* 2026-11-29 데스크톱 피드백: 가까운 핀은 숫자 묶음(누르거나 확대하면 펼침), 시·도 이름표는 핀 위 층 */
 .pclu{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(31,35,40,.35);display:grid;place-items:center;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;transition:transform .12s}
 .pclu:hover{transform:scale(1.12)}.pclu.tbd{opacity:.7;border-style:dashed}
+.cluk{outline:none;border-radius:50%}.cluk:focus-visible .pclu{outline:3px solid var(--ink);outline-offset:2px}.clu-mix{font-weight:600}
 .leaflet-rlabels-pane .rlabel{pointer-events:none}
 @media (max-width:360px){.rlabel{font-size:10px;padding:0 4px;letter-spacing:-.03em}.rlabel b{font-size:9.5px;min-width:13px;margin-left:2px;padding:0 3px}}
 </style>
@@ -325,7 +326,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
  </main>
  <aside class="rside" id="rside"><div id="rhome"></div></aside>
 </div>
-<script>window.FX={"tbd": "날짜 미확정", "est": "예정", "last": "지난 개최 {span} (이번 일정 발표 전)", "f_lab": "날짜", "f_all": "전체", "f_ok": "확정", "f_tbd": "미확정", "f_aria": "날짜 확정 여부", "share": "공유", "share_note": "카톡·문자·주소 복사", "copied": "주소를 복사했어요", "copy_fail": "복사가 안 돼요. 이 주소를 직접 복사해 주세요:", "cal": "내 캘린더에 추가", "ics": "캘린더 파일(.ics)", "ics_note": "휴대폰·PC 캘린더", "gcal": "구글 캘린더", "gcal_note": "웹에서 바로 추가", "ics_done": "캘린더 파일을 내려받았어요. 파일을 열면 캘린더에 추가돼요.", "ev_official": "공식 홈페이지", "ev_page": "축제 안내", "ev_note": "가기 전에 공식 공지로 일정을 꼭 확인하세요.", "cal_later": "날짜가 공식 확정되면 캘린더에 추가할 수 있어요.", "legend_tbd": "점선 핀: 날짜 미확정", "clu": "축제 {n}개 · 눌러서 펼치기", "site": "https://festivalmap.kr"};</script><script src="assets/feat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.FX={"tbd": "날짜 미확정", "est": "예정", "last": "지난 개최 {span} (이번 일정 발표 전)", "f_lab": "날짜", "f_all": "전체", "f_ok": "확정", "f_tbd": "미확정", "f_aria": "날짜 확정 여부", "share": "공유", "share_note": "카톡·문자·주소 복사", "copied": "주소를 복사했어요", "copy_fail": "복사가 안 돼요. 이 주소를 직접 복사해 주세요:", "cal": "내 캘린더에 추가", "ics": "캘린더 파일(.ics)", "ics_note": "휴대폰·PC 캘린더", "gcal": "구글 캘린더", "gcal_note": "웹에서 바로 추가", "ics_done": "캘린더 파일을 내려받았어요. 파일을 열면 캘린더에 추가돼요.", "ev_official": "공식 홈페이지", "ev_page": "축제 안내", "ev_note": "가기 전에 공식 공지로 일정을 꼭 확인하세요.", "cal_later": "날짜가 공식 확정되면 캘린더에 추가할 수 있어요.", "legend_tbd": "점선 핀: 날짜 미확정", "clu": "축제 {n}개 · 눌러서 펼치기", "clu_aria": "축제 {n}개, 날짜 미확정 {m}개", "clu_aria0": "축제 {n}개", "clu_open": "누르면 펼쳐져요", "clu_mix": "확정 {a} · 미확정 {b}", "site": "https://festivalmap.kr"};</script><script src="assets/feat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // 다국어: 언어별 화면은 빌드가 window.I18N(문구 사전)을 먼저 넣는다. 사전에 없으면 한국어 그대로 나온다.
 // 자료의 region·type 값은 지도 경계 이름·색 변수와 맞추는 열쇠라서 한국어 그대로 두고, 화면에 보일 때만 바꾼다.
@@ -421,8 +422,13 @@ function cluster(){cluLayer.clearLayers();const z=map.getZoom(),G=[];
   g.L.forEach(f=>pinLayer.removeLayer(markers[f.id]));
   const n=g.L.length,lat=g.L.reduce((a,f)=>a+f.lat,0)/n,lng=g.L.reduce((a,f)=>a+f.lng,0)/n,allT=g.L.every(f=>f.date_unconfirmed);
   const lab=(FX.clu||"{n}").replace("{n}",n);
-  const cm=L.marker([lat,lng],{icon:L.divIcon({className:"",iconSize:[36,36],iconAnchor:[18,18],html:`<div class="pclu${allT?" tbd":""}">${n}</div>`}),title:lab,alt:lab,zIndexOffset:500}).addTo(cluLayer);
-  if(matchMedia("(hover:hover)").matches)cm.bindTooltip(`<b>${lab}</b><br>`+g.L.slice(0,5).map(f=>f.name).join("<br>")+(n>5?"<br>…":""),{direction:"top",offset:[0,-18]});
+  /* 11/29 묶음 보완: 화면 읽기용 이름('축제 N개, 날짜 미확정 M개'), Tab 으로 닿고 Enter·Space 로 펼치기, 확정·미확정 섞이면 미리보기에 '확정 a · 미확정 b' */
+  const m=g.L.filter(f=>f.date_unconfirmed).length,aria=(m?(FX.clu_aria||"{n} / {m}"):(FX.clu_aria0||"{n}")).replace("{n}",n).replace("{m}",m)+", "+(FX.clu_open||"");
+  const mix=m&&m<n?(FX.clu_mix||"{a} · {b}").replace("{a}",n-m).replace("{b}",m):"";
+  const cm=L.marker([lat,lng],{icon:L.divIcon({className:"",iconSize:[36,36],iconAnchor:[18,18],html:`<div class="pclu${allT?" tbd":""}" aria-hidden="true">${n}</div>`}),title:lab,alt:lab,zIndexOffset:500,keyboard:true}).addTo(cluLayer);
+  const ce=cm.getElement();if(ce){ce.setAttribute("role","button");ce.tabIndex=0;ce.setAttribute("aria-label",aria);ce.removeAttribute("title");ce.classList.add("cluk");
+   ce.addEventListener("keydown",ev=>{if(ev.key===" "||ev.key==="Spacebar"||ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();cm.fire("click")}})}
+  if(matchMedia("(hover:hover)").matches)cm.bindTooltip(`<b>${lab}</b>`+(mix?`<br><span class="clu-mix">${mix}</span>`:"")+"<br>"+g.L.slice(0,5).map(f=>f.name).join("<br>")+(n>5?"<br>…":""),{direction:"top",offset:[0,-18]});
   cm.on("click",()=>{const b=L.latLngBounds(g.L.map(f=>[f.lat,f.lng]));let zz=map.getBoundsZoom(b,false,L.point(80,80));zz=Math.min(Math.max(zz,map.getZoom()+1.5),CLU_Z+.5);
    matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView(b.getCenter(),zz):map.flyTo(b.getCenter(),zz,{duration:.5})})})}
 map.on("zoomend",()=>{syncPins();cluster()});
