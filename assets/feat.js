@@ -34,7 +34,10 @@ function getS(){try{var a=JSON.parse(localStorage.getItem("fm-saved")||"[]");ret
 function putS(a){try{localStorage.setItem("fm-saved",JSON.stringify(a));return true}catch(e){return false}}
 FM.saved=getS;
 FM.syncSave=function(){var S=getS();[].forEach.call(document.querySelectorAll("[data-fm-save]"),function(b){var on=S.indexOf(b.getAttribute("data-id"))>-1,l=b.querySelector("[data-fm-save-l]");
- b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);if(l)l.textContent=(on?"\u2605 ":"\u2606 ")+(on?b.getAttribute("data-on"):b.getAttribute("data-off"))})};
+ b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);if(l){l.textContent="";var st=document.createElement("span");st.setAttribute("aria-hidden","true");st.textContent=on?"\u2605":"\u2606";l.appendChild(st);l.appendChild(document.createTextNode(" "+(on?b.getAttribute("data-on"):b.getAttribute("data-off"))))}})};
+/* 11/29 p3: 받은 저장 목록을 내 저장에 담기(서버 없음, 이 브라우저 localStorage 만) */
+FM.toast=toast;
+FM.addSaved=function(ids){var S=getS();(ids||[]).forEach(function(i){i=String(i).replace(/[^\w-]/g,"");if(i&&S.indexOf(i)<0)S.push(i)});var ok=putS(S);FM.syncSave();try{G.dispatchEvent(new CustomEvent("fm-saved"))}catch(x){}return ok};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-save]");if(!b)return;e.preventDefault();var id=b.getAttribute("data-id"),S=getS(),i=S.indexOf(id);
  if(i>-1)S.splice(i,1);else S.push(id);if(!putS(S)){toast("Storage blocked");return}FM.syncSave();toast(i>-1?b.getAttribute("data-toff"):b.getAttribute("data-ton"));
  try{G.dispatchEvent(new CustomEvent("fm-saved"))}catch(x){}});

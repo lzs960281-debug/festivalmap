@@ -95,6 +95,7 @@ ul.pt{padding-left:20px}ul.pt li{margin:4px 0}
 .rchips button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-control);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}
 .rchips button:hover{background:var(--bg-sub)}.rchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.rchips button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .rchips .rz{flex:none;align-self:center;padding:0 4px;color:var(--mute);font-size:13px;white-space:nowrap}
+.rchips.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)} /* 11/29 p3: 넘치면 오른쪽 흐림 */
 .list li[hidden],.list[hidden],h2[hidden]{display:none}
 .list a.tbd{border-style:dashed;border-color:var(--line-control);background:var(--bg-sub)}.list a.tbd b{color:var(--sub)}
 .cta .seg.cal2{flex:1 1 100%;display:flex}.cta .sub button.btn{font-family:inherit}.ended .last{display:block;margin-top:6px;font-weight:600}
