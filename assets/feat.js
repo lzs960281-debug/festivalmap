@@ -29,6 +29,16 @@ FM.download=function(b){var d=b.dataset,s=FM.ics({id:d.id,name:d.name,start:d.st
  var u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="festival-"+String(d.id||"event").replace(/[^\w-]/g,"")+".ics";
  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);if(d.done)toast(d.done)};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-share],[data-fm-ics]");if(!b)return;e.preventDefault();b.hasAttribute("data-fm-share")?FM.share(b):FM.download(b)});
+/* 11/29 M1 저장(찜): localStorage 'fm-saved'(축제 id 배열). 막혀 있으면 조용히 안내만 */
+function getS(){try{var a=JSON.parse(localStorage.getItem("fm-saved")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function putS(a){try{localStorage.setItem("fm-saved",JSON.stringify(a));return true}catch(e){return false}}
+FM.saved=getS;
+FM.syncSave=function(){var S=getS();[].forEach.call(document.querySelectorAll("[data-fm-save]"),function(b){var on=S.indexOf(b.getAttribute("data-id"))>-1,l=b.querySelector("[data-fm-save-l]");
+ b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);if(l)l.textContent=(on?"\u2605 ":"\u2606 ")+(on?b.getAttribute("data-on"):b.getAttribute("data-off"))})};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-save]");if(!b)return;e.preventDefault();var id=b.getAttribute("data-id"),S=getS(),i=S.indexOf(id);
+ if(i>-1)S.splice(i,1);else S.push(id);if(!putS(S)){toast("Storage blocked");return}FM.syncSave();toast(i>-1?b.getAttribute("data-toff"):b.getAttribute("data-ton"));
+ try{G.dispatchEvent(new CustomEvent("fm-saved"))}catch(x){}});
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",FM.syncSave):FM.syncSave();
 /* 배포 뒤 끝난 축제의 캘린더 묶음은 한국 시간 오늘 기준으로 숨긴다 */
 function hideEnded(){var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);[].forEach.call(document.querySelectorAll("[data-fm-cal-end]"),function(x){if(x.getAttribute("data-fm-cal-end")<t){x.hidden=true;x.style.display="none"}})}
 FM.hideEnded=hideEnded;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",hideEnded):hideEnded();
