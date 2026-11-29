@@ -107,7 +107,7 @@ var IDX=null;
 function index(){if(IDX)return Promise.resolve(IDX);var root=(document.getElementById("fm-plan").dataset.root||"/");
   return Promise.all([fetch(root+"data/festivals.json").then(function(r){return r.json()}).catch(function(){return {festivals:[]}}),
     fetch(root+"assets/places.json").then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){IDX={};
-    (a[0].festivals||[]).forEach(function(f){IDX[f.id]={k:"f",n:f.name,la:f.lat,lo:f.lng,s:f.start,e:f.end,u:(document.getElementById("fm-plan").dataset.fp||"/festival/")+String(f.id).replace(/[^\w-]/g,"")+"/"}});
+    (a[0].festivals||[]).forEach(function(f){IDX[f.id]={k:"f",n:f.name,la:f.lat,lo:f.lng,s:f.date_unconfirmed?"":f.start,e:f.end,u:(document.getElementById("fm-plan").dataset.fp||"/festival/")+String(f.id).replace(/[^\w-]/g,"")+"/"}});
     Object.keys(a[1]).forEach(function(id){var p=a[1][id];IDX[id]={k:"p",n:p[0],la:p[1],lo:p[2],u:""}});return IDX})}
 function ics(P){var rows=P.filter(function(x){return okd(x.d)});if(!rows.length)return "";var st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
   var esc=function(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")};
@@ -145,7 +145,7 @@ function tools(){var t=document.getElementById("fm-plan-tools");if(!t)return;t.t
   btn(T.ics,function(){var s=ics(get());if(!s){toast(T.noics);return}var u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"})),a=el("a",{href:u,download:"my-festival-plan.ics"});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)});
   btn(T.print,function(){G.print()});
   btn(T.saved,function(){var S=FM.saved?FM.saved():[];if(!S.length){toast(T.nosaved);return}index().then(function(I){S.forEach(function(id){var f=I[id];if(!f)return;var P=get();if(P.some(function(x){return x.id===id})||P.length>=MAX)return;
-    var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s,e:f.e,d:f.s>=now?f.s:(f.e>=now?now:""),t:"",m:""});put(P)});toast(T.moved);render();sync()})});
+    var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s,e:f.e,d:!f.s?"":f.s>=now?f.s:(f.e>=now?now:""),t:"",m:""});put(P)});toast(T.moved);render();sync()})});
   btn(T.clear,function(){if(get().length&&confirm(T.cfm)){put([]);render();sync()}})}
 function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)return;var R=dec(q);if(!R.length)return;var box=document.getElementById("fm-plan-shared");if(!box)return;
   index().then(function(I){box.hidden=false;box.textContent="";box.appendChild(el("p",{cls:"note"},T.shared));var ul=el("ul",{cls:"plist"});
