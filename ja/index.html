@@ -787,7 +787,7 @@ var T=typeof XT==="object"?XT:{off:"장식 끄기",on:"장식 켜기"};
 function set(){w.classList.toggle("deco-off",off);b.textContent=off?T.on:T.off}
 b.hidden=false;set();b.onclick=function(){off=!off;try{localStorage.setItem("fm-deco",off?"off":"on")}catch(e){}set()}})();</script>
 <!-- 2026-11-29 동접자 수(실제 숫자만, live-counter\worker.js). LIVE_URL 이 비어 있으면 아무것도 안 보임 -->
-<div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84" aria-hidden="true">●</span> <span id="live-t"></span></div>
+<style>/* 11/29 rest2: 데스크톱에서 왼쪽 아래 배지가 목록 글자를 가려(1440 눈 확인) 지도 칸 위쪽 가운데로 */@media (min-width:900px){#live-badge{left:auto!important;bottom:auto!important;top:62px;right:50%;transform:translateX(50%)}}@media (min-width:1280px){#live-badge{right:calc(50% - 35px)}}</style><div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84" aria-hidden="true">●</span> <span id="live-t"></span></div>
 <script>(function(){var LIVE_URL="https://festivalmap-live.live-counter.workers.dev";if(!LIVE_URL)return;
 /* 11/29 rest2: 실제 숫자만(꾸밈·최소값 없음). 실패·0 이면 숨김. 45초마다, 탭이 가려지면 보내지 않음. id 는 무작위(세션 저장소, 쿠키 없음) */
 var L=(window.I18N&&window.I18N.lang)||document.documentElement.lang||"ko",T={ko:"지금 {n}명 보는 중",en:"{n} viewing now",zh:"当前 {n} 人在看",ja:"いま {n} 人が閲覧中"},LOC={ko:"ko-KR",en:"en-US",zh:"zh-CN",ja:"ja-JP"};
