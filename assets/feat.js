@@ -91,8 +91,8 @@ function fromBtn(b){var d=b.dataset;return {id:clean(d.id,40),k:d.kind==="f"?"f"
   la:+d.lat||0,lo:+d.lng||0,s:okd(d.start)?d.start:"",e:okd(d.end)?d.end:"",d:"",t:"",m:""}}
 FM.planAdd=function(it){if(!it||!okid(it.id))return;var P=get();if(P.some(function(x){return x.id===it.id})){toast(T.tdup);return}if(P.length>=MAX){toast(T.full);return}
   if(!it.d&&it.s){var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);it.d=it.s>=now?it.s:(it.e&&it.e>=now?now:"")}
-  P.push(it);if(!put(P)){toast(T.blocked);return}toast(T.tadd);sync()};
-function sync(){var P=get().map(function(x){return x.id});[].forEach.call(document.querySelectorAll("[data-fm-plan]"),function(b){var on=P.indexOf(b.dataset.id)>-1;
+  P.push(it);if(!put(P)){toast(T.blocked);return}toast(T.tadd);sync();if(!document.getElementById("fm-plan"))openD(document.activeElement,it.id)};
+function sync(){badge();var P=get().map(function(x){return x.id});[].forEach.call(document.querySelectorAll("[data-fm-plan]"),function(b){var on=P.indexOf(b.dataset.id)>-1;
   b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);var l=b.querySelector("[data-fm-plan-l]")||b;l.textContent=on?"\u2713 "+T.added:T.add})}
 FM.planSync=sync;
 G.addEventListener("storage",function(e){if(e.key===K||e.key===null){sync();if(document.getElementById("fm-plan")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#fm-plan")))render()}});
@@ -164,4 +164,62 @@ function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)r
 function boot(){if(!document.getElementById("fm-plan"))return;tools();render();shared();
   var sp=new URLSearchParams(location.search);if(sp.get("from")==="saved"){sp.delete("from");var qs=sp.toString();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))}catch(e){}moveSaved()}}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
+/* ── 11/30 대표님 '작은 사이드 창': 상단 메뉴 '내 일정'(숫자 배지) → 오른쪽(휴대폰은 아래) 서랍. 페이지를 떠나지 않고 보기·순서 바꾸기·빼기.
+   담기 누르면 잠깐 열려 보여 줌(자동으로 닫지 않음). 닫기: 버튼·Esc·바깥 누르기. role=dialog + aria-modal + 포커스 가두기, 닫으면 연 자리로 포커스 되돌림. */
+var DR={ko:{title:"내 일정",all:"전체 일정 보기",close:"닫기",empty:"아직 담은 곳이 없어요. '＋ 내 일정에 담기'를 누르면 여기에 모여요.",n:"개",just:"방금 담음",note:"이 기기 브라우저에만 저장돼요"},
+  en:{title:"My plan",all:"Open full plan",close:"Close",empty:"Nothing here yet. Tap '+ Add to my plan' and items gather here.",n:" items",just:"Just added",note:"Saved in this browser only"},
+  ja:{title:"マイ日程",all:"日程ページを開く",close:"閉じる",empty:"まだ何もありません。「＋ マイ日程に追加」を押すとここに集まります。",n:"件",just:"追加しました",note:"このブラウザーにだけ保存"},
+  zh:{title:"我的行程",all:"查看完整行程",close:"关闭",empty:"还没有项目。点“＋ 加入我的行程”后会显示在这里。",n:"项",just:"刚加入",note:"仅保存在本浏览器"}};
+DR=DR[LANG]||DR.ko;
+function badge(){if(!DR||!DR.title)return;var n=get().length;[].forEach.call(document.querySelectorAll("[data-fm-plan-n]"),function(b){b.textContent=n?String(n):"";b.hidden=!n;
+  var a=b.closest("a");if(a)a.setAttribute("aria-label",DR.title+(n?" "+n+DR.n:""))})}
+function planHref(){var a=document.querySelector("a.nplan");return a?a.getAttribute("href"):"/plan/"}
+function dcss(){if(document.getElementById("fmd-css")||!document.head)return;var s=el("style",{id:"fmd-css"});s.textContent=
+  ".npc{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--accent,#c2410c);color:#fff;font-size:11px;font-weight:700;line-height:1}.npc[hidden]{display:none}"+
+  ".fmd-bg{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:3000}.fmd{position:fixed;z-index:3001;top:0;right:0;bottom:0;width:min(360px,100vw);display:flex;flex-direction:column;background:var(--panel,#fff);color:var(--ink,#111);border-left:1px solid var(--line,#ddd);box-shadow:-6px 0 24px rgba(0,0,0,.18)}"+
+  ".fmd[hidden],.fmd-bg[hidden]{display:none}.fmd-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line,#ddd)}.fmd-hd h2{margin:0;font-size:17px}"+
+  ".fmd button,.fmd a.fb{min-height:44px;min-width:44px;border:1px solid var(--line,#ddd);background:var(--panel,#fff);color:inherit;border-radius:10px;padding:0 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}"+
+  ".fmd button[disabled]{opacity:.4;cursor:default}.fmd .fx{font-size:22px;border:0}.fmd-body{overflow:auto;flex:1}.fmd-l{list-style:none;margin:0;padding:8px 12px}.fmd-l li{border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 10px;margin:0 0 8px}.fmd-l li.nw{outline:2px solid var(--accent,#c2410c)}"+
+  ".fmd-l b,.fmd-l .nm{display:block;font-size:15px;word-break:keep-all}.fmd-l small{display:block;color:var(--sub,#555);font-size:13px;margin:2px 0 6px}.fmd-r{display:flex;gap:6px;flex-wrap:wrap}"+
+  ".fmd-ft{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line,#ddd)}.fmd-ft .pri{background:var(--ink,#111);color:var(--panel,#fff);border-color:var(--ink,#111)}.fmd-note{width:100%;margin:0;color:var(--sub,#555);font-size:12px}.fmd-e{padding:16px;margin:0;color:var(--sub,#555)}"+
+  "@media (max-width:640px){.fmd{top:auto;left:0;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line,#ddd);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18)}}";
+  document.head.appendChild(s)}
+var DW=null,DBG=null,OPENER=null,NEWID="";
+function drawer(){if(DW)return DW;dcss();DBG=el("div",{cls:"fmd-bg"});DBG.hidden=true;DBG.addEventListener("click",closeD);
+  DW=el("div",{cls:"fmd",role:"dialog","aria-modal":"true","aria-labelledby":"fmd-h"});DW.hidden=true;
+  var hd=el("div",{cls:"fmd-hd"});hd.appendChild(el("h2",{id:"fmd-h"},DR.title));var x=el("button",{type:"button",cls:"fx","aria-label":DR.close},"×");x.addEventListener("click",closeD);hd.appendChild(x);DW.appendChild(hd);
+  DW.appendChild(el("div",{cls:"fmd-body"}));
+  var ft=el("div",{cls:"fmd-ft"});ft.appendChild(el("a",{cls:"fb pri",href:planHref()},DR.all));
+  var sh=el("button",{type:"button"},T.share);sh.addEventListener("click",function(){var P=get();if(!P.length)return;var u=new URL(planHref(),location.href).href.split(/[?#]/)[0]+"?plan="+enc(P);
+    var done=function(){toast(P.length>12?T.copied+" · "+T.over12:T.copied)};if(navigator.share)navigator.share({title:DR.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt("",u)});else prompt("",u)});ft.appendChild(sh);
+  var ic=el("button",{type:"button"},T.ics);ic.addEventListener("click",function(){var s=ics(get());if(!s){toast(T.noics);return}var u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"})),a=el("a",{href:u,download:"my-festival-plan.ics"});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)});ft.appendChild(ic);
+  ft.appendChild(el("p",{cls:"fmd-note"},DR.note));DW.appendChild(ft);
+  DW.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();closeD();return}if(e.key!=="Tab")return;
+    var f=[].filter.call(DW.querySelectorAll("a[href],button:not([disabled])"),function(n){return n.getClientRects().length>0});if(!f.length)return;
+    var a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!DW.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(document.activeElement===z||!DW.contains(document.activeElement))){e.preventDefault();a.focus()}});
+  document.addEventListener("focusin",function(e){if(DW&&!DW.hidden&&!DW.contains(e.target))DW.querySelector(".fx").focus()});
+  document.body.appendChild(DBG);document.body.appendChild(DW);return DW}
+function drawList(focusSel){if(!DW)return;var box=DW.querySelector(".fmd-body"),P=get();box.textContent="";
+  DW.querySelector("#fmd-h").textContent=DR.title+(P.length?" ("+P.length+")":"");
+  if(!P.length){box.appendChild(el("p",{cls:"fmd-e"},DR.empty))}else{
+  var ol=el("ol",{cls:"fmd-l"});P.forEach(function(x,i){var li=el("li",x.id===NEWID?{cls:"nw"}:null);
+    li.appendChild(okurl(x.u)?el("a",{cls:"nm",href:x.u},x.n||T.unknown):el("b",null,x.n||T.unknown));
+    li.appendChild(el("small",null,(x.id===NEWID?DR.just+" · ":"")+(okd(x.d)?x.d:T.nodate)+(okt(x.t)?" "+x.t:"")));
+    var r=el("div",{cls:"fmd-r"});
+    function b(lab,aria,fn,dis,key){var k=el("button",{type:"button","aria-label":aria,"data-k":key+i},lab);if(dis)k.disabled=true;k.addEventListener("click",fn);r.appendChild(k)}
+    b("↑",(x.n||"")+" "+T.up,function(){dmove(i,-1)},i===0,"u");b("↓",(x.n||"")+" "+T.down,function(){dmove(i,1)},i===P.length-1,"d");
+    b(T.del,(x.n||"")+" "+T.del,function(){var Q=get().filter(function(y){return y.id!==x.id});if(!put(Q)){toast(T.blocked);return}after('[data-k="x'+Math.min(i,Q.length-1)+'"]')},false,"x");
+    li.appendChild(r);ol.appendChild(li)});box.appendChild(ol)}
+  if(focusSel){var f=DW.querySelector(focusSel);if(f&&!f.disabled)f.focus();else DW.querySelector(".fx").focus()}}
+function dmove(i,d){var Q=get(),j=i+d;if(i<0||i>=Q.length||j<0||j>=Q.length)return;var t=Q[i];Q[i]=Q[j];Q[j]=t;if(!put(Q)){toast(T.blocked);return}
+  after('[data-k="'+(d<0?"u":"d")+j+'"]:not([disabled]),[data-k="'+(d<0?"d":"u")+j+'"]')}
+function after(sel){drawList(sel);sync();if(document.getElementById("fm-plan"))render()}
+function openD(opener,newId){drawer();OPENER=opener||document.activeElement;NEWID=newId||"";DW.querySelector("a.fb").setAttribute("href",planHref());DBG.hidden=false;DW.hidden=false;drawList();DW.querySelector(".fx").focus()}
+function closeD(){if(!DW||DW.hidden)return;DW.hidden=true;DBG.hidden=true;NEWID="";var o=OPENER;OPENER=null;if(o&&o.focus&&document.contains(o))o.focus()}
+FM.planDrawer=openD;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-fm-drawer]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  if(document.getElementById("fm-plan"))return;   /* 일정 쪽에서는 그 쪽 목록을 그대로 쓴다 */
+  e.preventDefault();openD(a)});
+G.addEventListener("storage",function(e){if(e.key===K||e.key===null){badge();if(DW&&!DW.hidden&&!DW.contains(document.activeElement))drawList()}});
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){dcss();badge()}):(dcss(),badge());
 })(typeof window!=="undefined"?window:globalThis);
