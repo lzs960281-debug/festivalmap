@@ -46,3 +46,113 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",FM.
 function hideEnded(){var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);[].forEach.call(document.querySelectorAll("[data-fm-cal-end]"),function(x){if(x.getAttribute("data-fm-cal-end")<t){x.hidden=true;x.style.display="none"}})}
 FM.hideEnded=hideEnded;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",hideEnded):hideEnded();
 })(typeof window!=="undefined"?window:globalThis);
+/* 전국 축제 지도 '내 일정'(2026-11-30): 방문자가 직접 짜는 일정. 이 기기 브라우저 localStorage 'fm-plan' 에만 저장(서버·로그인·쿠키 없음).
+   자동 순서·이동 시간 계산 없음(길찾기 링크만). 공유 링크 ?plan= 에는 항목 id·날짜·시간만(최대 12개, 메모 제외). */
+(function(G){if(typeof document==="undefined")return;var FM=G.FM=G.FM||{};
+var LANG=(document.documentElement.lang||"ko").slice(0,2);
+var TT={ko:{add:"＋ 내 일정에 담기",added:"일정에 담김",tadd:"내 일정에 담았어요",tdup:"이미 내 일정에 있어요",full:"일정은 최대 40개까지 담을 수 있어요",blocked:"이 브라우저에서는 저장이 막혀 있어요",
+  empty:"아직 담은 곳이 없어요. 축제 쪽이나 '함께 즐길 곳' 카드의 '＋ 내 일정에 담기'를 눌러 보세요.",date:"날짜",time:"시간",memo:"메모",up:"위로",down:"아래로",del:"빼기",route:"길찾기",
+  share:"링크로 공유",ics:"캘린더 파일(.ics) 받기",print:"인쇄용 보기",clear:"모두 비우기",cfm:"내 일정을 모두 비울까요? 되돌릴 수 없어요.",nodate:"날짜 미정",
+  shared:"받은 일정이에요. 내 일정에 합치면 이 기기에 저장돼요.",merge:"내 일정에 합치기",merged:"내 일정에 합쳤어요",copied:"공유 링크를 복사했어요(메모는 빠져요)",
+  noics:"날짜를 넣은 항목이 없어 캘린더 파일을 만들 수 없어요",saved:"찜한 축제에서 옮기기",nosaved:"찜한 축제가 없어요",moved:"찜한 축제를 일정에 담았어요",
+  fest:"축제",place:"장소",over12:"공유 링크에는 앞의 12개만 들어가요",unknown:"(이름을 찾지 못한 항목)"},
+ en:{add:"+ Add to my plan",added:"In my plan",tadd:"Added to my plan",tdup:"Already in my plan",full:"Up to 40 items",blocked:"Storage is blocked in this browser",
+  empty:"Nothing here yet. Tap '+ Add to my plan' on a festival page.",date:"Date",time:"Time",memo:"Note",up:"Move up",down:"Move down",del:"Remove",route:"Directions",
+  share:"Share link",ics:"Download calendar (.ics)",print:"Print view",clear:"Clear all",cfm:"Clear your whole plan? This cannot be undone.",nodate:"No date",
+  shared:"This is a shared plan. Merge it to save it on this device.",merge:"Merge into my plan",merged:"Merged into my plan",copied:"Link copied (notes are not included)",
+  noics:"Add a date to at least one item first",saved:"Move from saved festivals",nosaved:"No saved festivals",moved:"Saved festivals added",
+  fest:"Festival",place:"Place",over12:"Only the first 12 items go into the link",unknown:"(unknown item)"},
+ ja:{add:"＋ マイ日程に追加",added:"日程に追加済み",tadd:"マイ日程に追加しました",tdup:"すでにマイ日程にあります",full:"最大40件まで追加できます",blocked:"このブラウザでは保存できません",
+  empty:"まだ何もありません。祭りのページで「＋ マイ日程に追加」を押してください。",date:"日付",time:"時間",memo:"メモ",up:"上へ",down:"下へ",del:"削除",route:"経路",
+  share:"リンクで共有",ics:"カレンダー(.ics)を保存",print:"印刷用表示",clear:"すべて消去",cfm:"マイ日程をすべて消去しますか?元に戻せません。",nodate:"日付未定",
+  shared:"共有された日程です。統合するとこの端末に保存されます。",merge:"マイ日程に統合",merged:"統合しました",copied:"リンクをコピーしました(メモは含まれません)",
+  noics:"日付のある項目がありません",saved:"保存した祭りから移す",nosaved:"保存した祭りがありません",moved:"保存した祭りを追加しました",
+  fest:"祭り",place:"場所",over12:"リンクには最初の12件のみ入ります",unknown:"(不明な項目)"},
+ zh:{add:"＋ 加入我的行程",added:"已加入行程",tadd:"已加入我的行程",tdup:"已在我的行程中",full:"最多可加入40项",blocked:"此浏览器无法保存",
+  empty:"还没有内容。请在庆典页面点击“＋ 加入我的行程”。",date:"日期",time:"时间",memo:"备注",up:"上移",down:"下移",del:"移除",route:"路线",
+  share:"通过链接分享",ics:"下载日历(.ics)",print:"打印视图",clear:"全部清空",cfm:"确定清空全部行程吗?无法恢复。",nodate:"日期未定",
+  shared:"这是分享的行程。合并后会保存在本设备。",merge:"合并到我的行程",merged:"已合并",copied:"已复制链接(不含备注)",
+  noics:"没有填写日期的项目",saved:"从收藏的庆典移入",nosaved:"没有收藏的庆典",moved:"已加入收藏的庆典",
+  fest:"庆典",place:"地点",over12:"链接只包含前12项",unknown:"(未知项目)"}};
+var T=TT[LANG]||TT.ko;
+var K="fm-plan",MAX=40;
+function clean(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f<>]/g,"").slice(0,n||80)}
+function okid(s){return /^[\w-]{1,40}$/.test(s||"")}
+function okd(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return false;var x=new Date(s+"T00:00:00Z");return !isNaN(x)&&x.toISOString().slice(0,10)===s}
+function blen(ch){var c=ch.codePointAt(0);return c<128?1:c<2048?2:c<65536?3:4}
+function fold(line){var out=[],cur="",n=0;Array.from(line).forEach(function(ch){var b=blen(ch);if(n+b>75){out.push(cur);cur=" "+ch;n=1+b}else{cur+=ch;n+=b}});out.push(cur);return out.join("\r\n")}
+function okt(s){return /^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")}
+function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return x&&okid(x.id)}):[]}catch(e){return []}}
+function put(a){try{localStorage.setItem(K,JSON.stringify(a.slice(0,MAX)));return true}catch(e){return false}}
+function toast(m){FM.toast?FM.toast(m):0}
+function fromBtn(b){var d=b.dataset;return {id:clean(d.id,40),k:d.kind==="f"?"f":"p",n:clean(d.name,60),u:/^(https:\/\/|\.\.?\/|\/)[^\s"'<>]*$/.test(d.href||"")?d.href:"",
+  la:+d.lat||0,lo:+d.lng||0,s:okd(d.start)?d.start:"",e:okd(d.end)?d.end:"",d:"",t:"",m:""}}
+FM.planAdd=function(it){var P=get();if(P.some(function(x){return x.id===it.id})){toast(T.tdup);return}if(P.length>=MAX){toast(T.full);return}
+  if(!it.d&&it.s){var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);it.d=it.s>=now?it.s:(it.e&&it.e>=now?now:"")}
+  P.push(it);if(!put(P)){toast(T.blocked);return}toast(T.tadd);sync()};
+function sync(){var P=get().map(function(x){return x.id});[].forEach.call(document.querySelectorAll("[data-fm-plan]"),function(b){var on=P.indexOf(b.dataset.id)>-1;
+  b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);var l=b.querySelector("[data-fm-plan-l]")||b;l.textContent=on?"\u2713 "+T.added:T.add})}
+FM.planSync=sync;
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-plan]");if(!b)return;e.preventDefault();FM.planAdd(fromBtn(b))});
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",sync):sync();
+
+/* ── 일정 쪽(#fm-plan 이 있는 쪽에서만) ── */
+function el(t,a,txt){var x=document.createElement(t);if(a)for(var k in a){if(k==="cls")x.className=a[k];else x.setAttribute(k,a[k])}if(txt!=null)x.textContent=txt;return x}
+function mapUrl(x){return x.la&&x.lo?"https://map.kakao.com/link/to/"+encodeURIComponent(x.n||"")+","+x.la+","+x.lo:""}
+function enc(P){return P.slice(0,12).map(function(x){return x.id+(x.d||x.t?"~"+(x.d?x.d.replace(/-/g,""):"")+(x.t?"~"+x.t.replace(":",""):""):"")}).join(".")}
+function dec(s){return String(s||"").split(".").slice(0,12).map(function(p){var a=p.split("~"),d=a[1]||"",t=a[2]||"";
+  d=/^\d{8}$/.test(d)?d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6):"";t=/^\d{4}$/.test(t)?t.slice(0,2)+":"+t.slice(2):"";
+  return okid(a[0])?{id:a[0],d:okd(d)?d:"",t:okt(t)?t:""}:null}).filter(Boolean)}
+var IDX=null;
+function index(){if(IDX)return Promise.resolve(IDX);var root=(document.getElementById("fm-plan").dataset.root||"/");
+  return Promise.all([fetch(root+"data/festivals.json").then(function(r){return r.json()}).catch(function(){return {festivals:[]}}),
+    fetch(root+"assets/places.json").then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){IDX={};
+    (a[0].festivals||[]).forEach(function(f){IDX[f.id]={k:"f",n:f.name,la:f.lat,lo:f.lng,s:f.start,e:f.end,u:(document.getElementById("fm-plan").dataset.fp||"/festival/")+String(f.id).replace(/[^\w-]/g,"")+"/"}});
+    Object.keys(a[1]).forEach(function(id){var p=a[1][id];IDX[id]={k:"p",n:p[0],la:p[1],lo:p[2],u:""}});return IDX})}
+function ics(P){var rows=P.filter(function(x){return okd(x.d)});if(!rows.length)return "";var st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  var esc=function(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")};
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//festivalmap.kr//My plan//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  rows.forEach(function(x,i){var d=x.d.replace(/-/g,""),nx=new Date(Date.UTC(+x.d.slice(0,4),+x.d.slice(5,7)-1,+x.d.slice(8)+1)).toISOString().slice(0,10).replace(/-/g,"");
+    L.push("BEGIN:VEVENT","UID:plan-"+x.id+"-"+d+"-"+i+"@festivalmap.kr","DTSTAMP:"+st);
+    if(okt(x.t)){/* 한국 시간(UTC+9, 서머타임 없음)을 UTC 로 적는다(VTIMEZONE 없이도 같은 시각으로 읽게) */
+      var s0=Date.UTC(+x.d.slice(0,4),+x.d.slice(5,7)-1,+x.d.slice(8),+x.t.slice(0,2)-9,+x.t.slice(3)),z=function(ms){return new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"")};
+      L.push("DTSTART:"+z(s0),"DTEND:"+z(s0+36e5))}else L.push("DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+nx);
+    L.push("SUMMARY:"+esc(x.n));if(x.m)L.push("DESCRIPTION:"+esc(x.m));L.push("TRANSP:TRANSPARENT","END:VEVENT")});
+  L.push("END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
+function render(){var box=document.getElementById("fm-plan");if(!box)return;var P=get();box.textContent="";
+  if(!P.length){box.appendChild(el("p",{cls:"note"},T.empty));return}
+  var ol=el("ol",{cls:"plist"});P.forEach(function(x,i){var li=el("li",{cls:"pitem"}),top=el("div",{cls:"ptop"});
+    var nm=x.u?el("a",{href:x.u},x.n||T.unknown):el("b",null,x.n||T.unknown);top.appendChild(el("span",{cls:"pk"},x.k==="f"?T.fest:T.place));top.appendChild(nm);li.appendChild(top);
+    var row=el("div",{cls:"prow"});
+    function field(lab,type,val,key,extra){var l=el("label",null,lab+" "),inp=el("input",{type:type});inp.value=val||"";for(var k in extra||{})inp.setAttribute(k,extra[k]);
+      inp.addEventListener("change",function(){var Q=get(),j=Q.findIndex(function(y){return y.id===x.id});if(j<0)return;var v=clean(inp.value,key==="m"?200:10);
+        if(key==="d"&&v&&!okd(v))return;if(key==="t"&&v&&!okt(v))return;Q[j][key]=v;put(Q)});l.appendChild(inp);return l}
+    row.appendChild(field(T.date,"date",x.d,"d"));row.appendChild(field(T.time,"time",x.t,"t"));row.appendChild(field(T.memo,"text",x.m,"m",{maxlength:"200"}));li.appendChild(row);
+    var act=el("div",{cls:"pact"});
+    function btn(lab,fn,dis){var b=el("button",{type:"button",cls:"btn"},lab);if(dis)b.disabled=true;b.addEventListener("click",fn);act.appendChild(b);return b}
+    btn("\u2191 "+T.up,function(){move(i,-1)},i===0).setAttribute("aria-label",(x.n||"")+" "+T.up);
+    btn("\u2193 "+T.down,function(){move(i,1)},i===P.length-1).setAttribute("aria-label",(x.n||"")+" "+T.down);
+    var mu=mapUrl(x);if(mu){var a=el("a",{cls:"btn",href:mu,target:"_blank",rel:"noopener"},T.route);act.appendChild(a)}
+    btn(T.del,function(){var Q=get().filter(function(y){return y.id!==x.id});put(Q);render();sync()}).setAttribute("aria-label",(x.n||"")+" "+T.del);
+    li.appendChild(act);ol.appendChild(li)});
+  box.appendChild(ol)}
+function move(i,dlt){var Q=get(),j=i+dlt;if(j<0||j>=Q.length)return;var t=Q[i];Q[i]=Q[j];Q[j]=t;put(Q);render();
+  var bs=document.querySelectorAll("#fm-plan .pitem")[j];if(bs){var b=bs.querySelectorAll(".pact button")[dlt<0?0:1];if(b&&!b.disabled)b.focus();else if(bs.querySelector("button:not([disabled])"))bs.querySelector("button:not([disabled])").focus()}}
+function tools(){var t=document.getElementById("fm-plan-tools");if(!t)return;t.textContent="";
+  function btn(lab,fn){var b=el("button",{type:"button",cls:"btn"},lab);b.addEventListener("click",fn);t.appendChild(b)}
+  btn(T.share,function(){var P=get();if(!P.length)return;var u=location.href.split(/[?#]/)[0]+"?plan="+enc(P);if(P.length>12)toast(T.over12);
+    var done=function(){toast(T.copied)};if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt("",u)});else prompt("",u)});
+  btn(T.ics,function(){var s=ics(get());if(!s){toast(T.noics);return}var u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"})),a=el("a",{href:u,download:"my-festival-plan.ics"});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)});
+  btn(T.print,function(){G.print()});
+  btn(T.saved,function(){var S=FM.saved?FM.saved():[];if(!S.length){toast(T.nosaved);return}index().then(function(I){S.forEach(function(id){var f=I[id];if(!f)return;var P=get();if(P.some(function(x){return x.id===id})||P.length>=MAX)return;
+    var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s,e:f.e,d:f.s>=now?f.s:(f.e>=now?now:""),t:"",m:""});put(P)});toast(T.moved);render();sync()})});
+  btn(T.clear,function(){if(get().length&&confirm(T.cfm)){put([]);render();sync()}})}
+function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)return;var R=dec(q);if(!R.length)return;var box=document.getElementById("fm-plan-shared");if(!box)return;
+  index().then(function(I){box.hidden=false;box.textContent="";box.appendChild(el("p",{cls:"note"},T.shared));var ul=el("ul",{cls:"plist"});
+    R.forEach(function(r){var f=I[r.id];ul.appendChild(el("li",{cls:"pitem"},(r.d||T.nodate)+(r.t?" "+r.t:"")+" · "+(f?f.n:T.unknown)))});box.appendChild(ul);
+    var b=el("button",{type:"button",cls:"btn primary"},T.merge);b.addEventListener("click",function(){var P=get();R.forEach(function(r){var f=I[r.id];if(!f||P.some(function(x){return x.id===r.id})||P.length>=MAX)return;
+      P.push({id:r.id,k:f.k,n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s||"",e:f.e||"",d:r.d,t:r.t,m:""})});if(!put(P)){toast(T.blocked);return}toast(T.merged);box.hidden=true;history.replaceState(null,"",location.pathname);render();sync()});
+    box.appendChild(b)})}
+function boot(){if(!document.getElementById("fm-plan"))return;tools();render();shared();G.addEventListener("storage",function(e){if(e.key===K){render();sync()}})}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
+})(typeof window!=="undefined"?window:globalThis);

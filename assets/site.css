@@ -94,6 +94,16 @@ ul.pt{padding-left:20px}ul.pt li{margin:4px 0}
 .awt{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;font-size:14px;line-height:1.5}.awt b{font-size:15px;word-break:keep-all}
 .awm{color:var(--sub);font-size:13px}.awa{color:var(--sub);font-size:13px}.awd{font-size:13px}
 .awl{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}.awc-src{color:var(--sub);font-size:12px}
+.awp{margin-top:4px;min-height:44px;font-size:14px}.btn.on{border-color:var(--brand);color:var(--brand-fg)}
+.plan-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.plan-tools .btn,.pact .btn{min-height:44px}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:pl}
+.pitem{border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);padding:12px 14px;counter-increment:pl}
+.ptop{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:16px}.ptop::before{content:counter(pl) ".";font-weight:700;color:var(--sub)}
+.pk{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg-sub);color:var(--sub)}
+.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.prow label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
+.prow input{min-height:44px;padding:6px 10px;border:1px solid var(--line-control);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.pact{display:flex;flex-wrap:wrap;gap:8px}
+@media print{.plan-tools,.pact,.crumb,.lead-note,#fm-plan-shared,.skip{display:none!important}.pitem{break-inside:avoid;border-color:#999}.prow input{border:0;padding:0;min-height:0}}
 @media (max-width:640px){.aw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}.awc{flex:0 0 72%;scroll-snap-align:start}}
 .near tbody tr:last-child td{border-bottom:0}.near td:last-child,.near th:last-child{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .faq{margin:0;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
