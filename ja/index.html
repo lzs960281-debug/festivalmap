@@ -469,6 +469,7 @@ const span=f=>{if(f.approx){const a=+f.start.slice(5,7),b=+f.end.slice(5,7);retu
 function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end",t("끝남")];if(f.date_unconfirmed)return["tbd",FX.tbd||t("일정 미확정")];if(today>=s)return["live",t("열리는 중")];const n=Math.round((s-today)/864e5);return["soon",n===0?t("오늘 시작"):n===1?(FX.dn1||"내일"):(FX.dn||"{n}일 뒤").replace("{n}",n)]} /* 11/29 패널: D-n 대신 풀어 쓰기 */
 let ALL=[],month="all",types=new Set(),q="",sel=null,tab="list",conf="all",free=false,savedOnly=false,me=null,meMk=null;
 let SAVED=new Set((window.FM&&FM.saved&&FM.saved())||[]);
+/* 11/29 주제 묶음 쪽의 "지도에서 보기": ?type=빛,크리스마스 (아는 종류만) */try{const tp=new URLSearchParams(location.search).get("type");if(tp)tp.split(",").forEach(x=>{if(["빛","얼음","눈","해맞이","먹거리","크리스마스","전통","기타"].includes(x))types.add(x)})}catch(e){}
 let SHARED=null,sharedOnly=false;try{const sp=new URLSearchParams(location.search).get("saved");if(sp){const ids=sp.split(/[.,]/).map(x=>x.replace(/[^\w-]/g,"")).filter(Boolean).slice(0,60);if(ids.length){SHARED=new Set(ids);sharedOnly=true}}}catch(e){}
 addEventListener("fm-saved",()=>{SAVED=new Set((window.FM&&FM.saved&&FM.saved())||[]);if(!SAVED.size)savedOnly=false;chips();draw()});
 /* 11/29 M2 내 주변 순: 위치는 이 화면 안에서 거리 계산에만(전송·저장 없음) */
