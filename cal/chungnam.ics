@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 충남
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:kto-1139979@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:논산양촌곶감축제
+LOCATION:충남 논산시 충청남도 논산시 양촌면 양촌리
+URL:https://festivalmap.kr/festival/kto-1139979/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1139979/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nv-19@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:왜목마을 해넘이·해돋이 소원제
+LOCATION:충남 당진시 석문면 왜목마을관광지
+URL:https://festivalmap.kr/festival/nv-19/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-19/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

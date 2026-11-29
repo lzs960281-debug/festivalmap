@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 부산
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:kto-3437916@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261226
+SUMMARY:크리스마스 빌리지 부산 2026
+LOCATION:부산 해운대구 부산광역시 해운대구 수영강변대
+ 로 120 (우동)
+URL:https://festivalmap.kr/festival/kto-3437916/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3437916/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:haeundae-light@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20270111
+SUMMARY:해운대 빛축제
+LOCATION:부산 해운대구 구남로·해운대해수욕장 일원
+URL:https://festivalmap.kr/festival/haeundae-light/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/haeundae-light/\
+ n가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-4088149@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:발코니 뮤직쇼 앤 스트릿 페스타
+LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
+ )
+URL:https://festivalmap.kr/festival/kto-4088149/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4088149/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

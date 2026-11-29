@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 전남
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:kto-3432658@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270101
+SUMMARY:함평 겨울빛축제
+LOCATION:전남 함평군 전남광주통합특별시 함평군 함평읍 
+ 곤재로 27
+URL:https://festivalmap.kr/festival/kto-3432658/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3432658/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

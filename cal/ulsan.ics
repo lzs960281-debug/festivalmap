@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 울산
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:kto-3578130@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261227
+SUMMARY:울산 크리스마스 마켓
+LOCATION:울산 남구 울산광역시 남구 대공원로 94 (옥동)
+URL:https://festivalmap.kr/festival/kto-3578130/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3578130/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-2933428@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:울산 성남동 눈꽃축제
+LOCATION:울산 중구 울산광역시 중구 젊음의거리 15 (성남동
+ )
+URL:https://festivalmap.kr/festival/kto-2933428/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2933428/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 인천
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:sm3-02@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20270116
+SUMMARY:연수구 크리스마스트리 문화 축제
+LOCATION:인천 연수구 연수구청 한마음광장·송도한마당
+URL:https://festivalmap.kr/festival/sm3-02/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-02/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm3-01@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20270201
+SUMMARY:계양구 크리스마스트리 문화행사
+LOCATION:인천 계양구 계양구청 남측광장
+URL:https://festivalmap.kr/festival/sm3-01/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-01/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm3-03@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20270201
+SUMMARY:영종소리 울려라~ 메리 크리스마스
+LOCATION:인천 영종구 하늘체육공원·운서역·을왕리 등 9개
+  권역
+URL:https://festivalmap.kr/festival/sm3-03/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-03/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-3522322@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261221
+SUMMARY:오슬로우 빈티지 크리스마스 마켓
+LOCATION:인천 제물포구 인천광역시 제물포구 월미로 33 (북
+ 성동1가)
+URL:https://festivalmap.kr/festival/kto-3522322/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3522322/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-4144190@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:2026 인천공항 온-아트 페스티벌
+LOCATION:인천 영종구 인천광역시 영종구 공항로 271 (운서
+ 동)
+URL:https://festivalmap.kr/festival/kto-4144190/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4144190/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

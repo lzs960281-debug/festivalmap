@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 대전
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:sm3-08@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20261212
+SUMMARY:유성온날
+LOCATION:대전 유성구 유성온천 일원
+URL:https://festivalmap.kr/festival/sm3-08/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-08/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm3-06@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20270131
+SUMMARY:대전시청 성탄트리 점등
+LOCATION:대전 서구 대전시청 남문광장
+URL:https://festivalmap.kr/festival/sm3-06/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-06/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm3-07@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:국립중앙과학관 2026 첨단기술 원정대
+LOCATION:대전 유성구 국립중앙과학관
+URL:https://festivalmap.kr/festival/sm3-07/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-07/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

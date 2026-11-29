@@ -1,0 +1,120 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//festivalmap.kr//Festival Map//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:전국 축제 지도 · 경기
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:kto-2987791@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261130
+SUMMARY:2026 DMZ OPEN Festival
+LOCATION:경기 파주시 경기도 파주시 문산읍 임진각로 148-40
+URL:https://festivalmap.kr/festival/kto-2987791/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2987791/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-2789700@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20270101
+SUMMARY:운정호수공원 불꽃축제
+LOCATION:경기 파주시 경기도 파주시 소리천로 67 (와동동)
+URL:https://festivalmap.kr/festival/kto-2789700/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2789700/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm3-34@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20270101
+SUMMARY:에버랜드 크리스마스 위시
+LOCATION:경기 용인시 에버랜드
+URL:https://festivalmap.kr/festival/sm3-34/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-34/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nv-07@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 안산 겨울 빛의 나라
+LOCATION:경기 안산시 안산문화광장
+URL:https://festivalmap.kr/festival/nv-07/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-07/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nv-15@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20270125
+SUMMARY:한국민속촌 '설레는 신비마을\, 정령들의 초대'
+LOCATION:경기 용인시 한국민속촌
+URL:https://festivalmap.kr/festival/nv-15/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-15/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-3545306@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:포천펫스타
+LOCATION:경기 포천시 경기도 포천시 신북면 아트밸리로 234
+URL:https://festivalmap.kr/festival/kto-3545306/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3545306/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nv-08@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:2026 의정부 크리스마스마켓
+LOCATION:경기 의정부시 행복로 동부치안센터 앞 광장·민
+ 락2지구 로데오거리 광장
+URL:https://festivalmap.kr/festival/nv-08/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-08/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-2802702@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20270210
+SUMMARY:포천백운계곡 동장군축제
+LOCATION:경기 포천시 경기도 포천시 이동면 포화로 259
+URL:https://festivalmap.kr/festival/kto-2802702/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2802702/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-3049823@festivalmap.kr
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:제4회 겨울엔 양평
+LOCATION:경기 양평군 경기도 양평군 양평읍 양평시장길 11-
+ 1
+URL:https://festivalmap.kr/festival/kto-3049823/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3049823/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
