@@ -14,8 +14,8 @@
 <style>
 /* 색·모서리·그림자·글꼴 값: build_site.py 의 TOKENS 가 원본이다. 빌드할 때 아래 구간을 그 값으로 덮어쓴다(본문 쪽 site.css 와 같은 값). */
 /*TOKENS*/:root{--bg:#ffffff;--bg-sub:#f6f8fa;--panel:#ffffff;--chip:#f6f8fa;--line:#d0d7de;--line-soft:#e7ebef;--line-control:#8c959f;--ink:#1f2328;--sub:#59636e;--mute:#656d76;--brand:#c23d26;--brand-hover:#a93420;--brand-soft:#fdf0ed;--brand-fg:#b93822;--brand-ink:#ffffff;--focus:#0969da;--live:#116329;--live-bg:#dafbe1;--soon:#9a3e00;--soon-bg:#fff1e5;--tbd:#7d4e00;--tbd-bg:#fff8c5;--r1:6px;--r2:8px;--r3:12px;--shadow-hover:0 3px 12px rgba(31,35,40,.08);--shadow:0 8px 24px rgba(31,35,40,.12);--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#9198a1;--mute:#8b949e;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#9198a1;--mute:#8b949e;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}/*/TOKENS*/
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#b1bac4;--mute:#9ea7b3;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#b1bac4;--mute:#9ea7b3;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}/*/TOKENS*/
 /* 지도 전용 값: 바다·땅 색, 축제 종류 색(자료의 type 값과 이름이 같아야 한다) */
 :root{--sea:#d9e8f2;--land:#fdfdfc;--land-line:#aab4bf;
  --빛:#f2a516;--얼음:#2f80ed;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#8a5a2b;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#6b7280}
@@ -308,6 +308,65 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
  .mleg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}.mleg i{width:10px;height:10px;border-radius:50%;border:1.5px dashed var(--sub);display:inline-block}
  .mstrip [hidden]{display:none}}
 @media (max-width:360px){.rlabel{font-size:10px;padding:0 4px;letter-spacing:-.03em}.rlabel b{font-size:9.5px;min-width:13px;margin-left:2px;padding:0 3px}}
+/* 2026-11-29 읽기 쉬움(대표님 '보기 편하게'): 기능은 그대로, 글자 크기·대비·위계·누르는 영역만. 위 규칙을 덮어쓴다 */
+body{font-size:15px;line-height:1.6}
+.lead{font-size:14.5px;line-height:1.6}
+.search input{font-size:15px}
+.chip{min-height:34px;font-size:14px;padding:0 12px}
+.chips .clab{font-size:13px}
+.chip .dot.gl{font-size:10.5px;min-width:18px;height:18px;border-radius:9px}
+.stat b{font-size:20px}.stat span{font-size:13px;line-height:1.45}
+.ltabs button{font-size:14.5px;min-height:44px}
+.sec{font-size:13.5px;letter-spacing:0;color:var(--sub);padding:18px 8px 8px}
+.item{padding:12px 8px;gap:12px}
+.item h3{font-size:16px;font-weight:700;line-height:1.45}
+.item .meta{font-size:14px;line-height:1.6;margin-top:2px}
+.item .meta.last,.sheet .lasth{font-size:13px}
+.badge{font-size:13px;padding:1px 9px;line-height:1.55}
+.b-end{color:var(--sub)}
+.rhead{font-size:15.5px}.rhead.hint{font-size:13.5px;color:var(--sub)}
+.rhead .clear{min-height:36px;font-size:13.5px}
+.empty{font-size:15px}
+.foot,.foot nav,.foot a{font-size:13px;line-height:1.6}
+.rh-title{font-size:16.5px}.rh-sub{font-size:14px;line-height:1.55}
+.rcard{padding:10px;gap:10px;margin-bottom:10px}
+.rc-body b{font-size:15px;line-height:1.4}
+.rc-body span{font-size:13px;line-height:1.5}
+.rcard .badge{font-size:12px;padding:0 8px}
+.gnav a{font-size:14.5px}
+.langsel{height:36px;font-size:14px}
+/* 지도 위 카드·범례·미리보기 */
+.mcard,.wcard{font-size:13.5px;line-height:1.55}
+.wkcard{max-width:190px}.wkcard b{font-size:24px}
+.legend{max-width:230px}.legend h4{font-size:13px}.legend li{font-size:13px}
+.wcard b{font-size:15px}.wcard nav a{font-size:13px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center}
+.decobtn{height:32px;font-size:13px;color:var(--ink)}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
+.rlabel{font-size:13px}
+.sealabel{opacity:1;color:#3f6585}.sealabel small{font-size:12px;opacity:1}
+.ftip{width:240px;font-size:13.5px;gap:4px;line-height:1.5}.ftip img,.ftip .noimg{width:240px;height:135px}
+.ftip b{font-size:15.5px;font-weight:700;line-height:1.4}.ftip small{font-size:12px}
+.lptip{font-size:13.5px}
+/* 고른 축제 카드(상세) */
+.sheet .type{font-size:12.5px}
+.sheet h2{font-size:20px;line-height:1.4}
+.sheet .when{font-size:16px;font-weight:700}
+.sheet dl{font-size:15px;line-height:1.6;gap:6px 14px}
+.sheet .desc{font-size:15px;line-height:1.65;color:var(--ink)}
+.acts a,.acts button{min-height:44px;font-size:15px}
+.acts small{font-size:12.5px}
+.seg .seg-l{font-size:13px}.seg a,.seg.two>button,.seg.two>a{font-size:14px}
+.fine{font-size:13px;line-height:1.6}
+.sheet .x{width:44px;height:44px;right:2px;top:2px;font-size:17px}
+/* 겨울 꾸밈: 유지하되 글자 뒤로 비치지 않게 */
+.flake{opacity:.35}
+.winter-on .wcard,.winter-on .mcard{background:rgba(255,255,255,.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .winter-on .wcard,:root:not([data-theme=light]) .winter-on .mcard{background:rgba(22,27,34,.96)}:root:not([data-theme=light]) .sealabel{color:#9cbcd6}}
+:root[data-theme=dark] .winter-on .wcard,:root[data-theme=dark] .winter-on .mcard{background:rgba(22,27,34,.96)}
+@media (pointer:coarse){.chip{min-height:44px}.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}.decobtn{height:36px}.rhead .clear{min-height:44px}.wcard nav a{min-height:44px}.langsel{height:44px}}
+@media (max-width:860px){.item h3{font-size:16.5px}.item .meta{font-size:14.5px}.rlabel{font-size:12.5px}.sheet dl,.sheet .desc{font-size:16px}}
+@media (max-width:760px){.stat b{font-size:17px}.stat span{font-size:13px;white-space:normal}.lead{font-size:14.5px}}
+@media (max-width:360px){.rlabel{font-size:11.5px}}
 </style>
 <style>body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans KR","Malgun Gothic",sans-serif}</style></head>
 <body>
