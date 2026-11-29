@@ -223,3 +223,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 G.addEventListener("storage",function(e){if(e.key===K||e.key===null){badge();if(DW&&!DW.hidden&&!DW.contains(document.activeElement))drawList()}});
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){dcss();badge()}):(dcss(),badge());
 })(typeof window!=="undefined"?window:globalThis);
+
+;(function(){function lists(){return [].slice.call(document.querySelectorAll("ul.aw,table.near tbody"))}
+function init(){var bars=document.querySelectorAll("[data-fm-awsort]");if(!bars.length)return;lists().forEach(function(u){[].forEach.call(u.children,function(c,i){c.setAttribute("data-o",i)})});
+[].forEach.call(bars,function(bar){bar.hidden=false;bar.addEventListener("click",function(ev){var b=ev.target.closest("button[data-ord]");if(!b)return;var by=b.getAttribute("data-ord");
+lists().forEach(function(u){var a=[].slice.call(u.children);a.sort(function(x,y){return by==="dist"?(+x.getAttribute("data-dist")||0)-(+y.getAttribute("data-dist")||0):(+x.getAttribute("data-o"))-(+y.getAttribute("data-o"))});a.forEach(function(c){u.appendChild(c)})});
+[].forEach.call(document.querySelectorAll("[data-fm-awsort] button"),function(x){var on=x.getAttribute("data-ord")===by;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})})})}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
