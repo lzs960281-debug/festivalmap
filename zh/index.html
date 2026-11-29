@@ -448,7 +448,7 @@ Promise.all([fetch(I18N.data||"data/festivals.json",{cache:"no-store"}).then(r=>
   labels[nm]=L.tooltip({permanent:true,direction:"center",className:"rlabel",interactive:false}).setLatLng(l.getBounds().getCenter()).setContent(regName(nm));
   if(nm==="경기")labels[nm].setLatLng([37.2,127.45]);if(nm==="충남")labels[nm].setLatLng([36.5,126.8]);if(nm==="경북")labels[nm].setLatLng([36.35,128.75]);if(nm==="전남")labels[nm].setLatLng([34.85,126.95]);if(nm==="인천")labels[nm].setLatLng([37.47,126.6]);
   /* 휴대폰 기본 줌에서 이름표끼리 덜 겹치게 옮김(데스크톱은 위 자리 그대로) */
-  const MPOS={인천:[37.42,126.1],충남:[36.45,126.55],충북:[36.85,127.95],경남:[35.4,128.15]};if(isMobile()&&MPOS[nm])labels[nm].setLatLng(MPOS[nm]);
+  const MPOS={인천:[37.42,125.92],충남:[36.45,126.33],충북:[36.85,127.95],경남:[35.4,128.15]};if(isMobile()&&MPOS[nm])labels[nm].setLatLng(MPOS[nm]);
   labels[nm].addTo(map);l.on("click",()=>pickRegion(nm))}}).addTo(map);
  // 자료 안의 글자는 화면용으로 안전하게 바꾸고, 주소는 https 만 허용
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
