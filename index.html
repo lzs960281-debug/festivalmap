@@ -286,6 +286,17 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .pclu:hover{transform:scale(1.12)}.pclu.tbd{opacity:.7;border-style:dashed}
 .cluk{outline:none;border-radius:50%}.cluk:focus-visible .pclu{outline:3px solid var(--ink);outline-offset:2px}.clu-mix{font-weight:600}
 .leaflet-rlabels-pane .rlabel{pointer-events:none}
+/* 2026-11-29 가상 패널: 목록 종류는 색 점 + 전체 이름(줄임말 없음), 휴대폰 지도 아래 한 줄(이번 주말 링크·점선 범례) */
+.ico.dot{width:10px;height:10px;border-radius:50%;margin:7px 2px 0}.rcard .ico.dot{width:10px;height:10px;margin:0 2px}
+.item.tbd .ico.dot,.rcard.tbd .ico.dot{outline-offset:1px}
+.meta .tname{font-weight:600;color:var(--ink)}.item.tbd .meta .tname{color:var(--sub)}
+.mstrip{display:none}
+@media (max-width:400px){.gin{gap:6px;padding:0 10px}.gnav a{padding:10px 5px}} /* 375px 에서 상단 메뉴 '가이드' 잘림 방지 */
+@media (max-width:860px){.mstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 16px 0;min-height:0}
+ .mstrip a{font-size:14px;font-weight:600;color:var(--focus);text-decoration:none;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}.mstrip a:hover{text-decoration:underline}
+ .mstrip a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+ .mleg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}.mleg i{width:10px;height:10px;border-radius:50%;border:1.5px dashed var(--sub);display:inline-block}
+ .mstrip [hidden]{display:none}}
 @media (max-width:360px){.rlabel{font-size:10px;padding:0 4px;letter-spacing:-.03em}.rlabel b{font-size:9.5px;min-width:13px;margin-left:2px;padding:0 3px}}
 </style>
 </head>
@@ -300,8 +311,9 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
   </div>
   <div class="chips" id="months"></div>
   <div class="chips" id="types"></div>
-  <div class="summary" aria-live="polite"><div class="stat"><b id="sLive">0</b><span>지금 열리는 중</span></div><div class="stat"><b id="sSoon">0</b><span>2주 안에 시작</span></div><div class="stat"><b id="sAll">0</b><span>보이는 축제</span></div></div>
+  <div class="summary" aria-live="polite"><div class="stat"><b id="sLive">–</b><span>지금 열리는 중</span></div><div class="stat"><b id="sSoon">–</b><span>2주 안에 시작</span></div><div class="stat"><b id="sAll">–</b><span>보이는 축제</span></div></div>
   <div class="mapwrap" id="mapwrap-m"></div>
+  <div class="mstrip" id="mstrip"><a id="mwk" href="weekend/" hidden></a><span class="mleg" id="mleg" hidden><i aria-hidden="true"></i><span></span></span></div>
   <div class="ltabs" id="ltabs" role="tablist"><button type="button" role="tab" id="tabList" class="on" aria-selected="true" aria-controls="list"></button><button type="button" role="tab" id="tabHome" aria-selected="false" aria-controls="lhome"></button></div>
   <div class="list" id="list" role="tabpanel" aria-labelledby="tabList"></div>
   <div class="list lhome" id="lhome" role="tabpanel" aria-labelledby="tabHome" hidden></div>
@@ -326,7 +338,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
  </main>
  <aside class="rside" id="rside"><div id="rhome"></div></aside>
 </div>
-<script>window.FX={"tbd": "날짜 미확정", "est": "예정", "last": "지난 개최 {span} (이번 일정 발표 전)", "f_lab": "날짜", "f_all": "전체", "f_ok": "확정", "f_tbd": "미확정", "f_aria": "날짜 확정 여부", "share": "공유", "share_note": "카톡·문자·주소 복사", "copied": "주소를 복사했어요", "copy_fail": "복사가 안 돼요. 이 주소를 직접 복사해 주세요:", "cal": "내 캘린더에 추가", "ics": "캘린더 파일(.ics)", "ics_note": "휴대폰·PC 캘린더", "gcal": "구글 캘린더", "gcal_note": "웹에서 바로 추가", "ics_done": "캘린더 파일을 내려받았어요. 파일을 열면 캘린더에 추가돼요.", "ev_official": "공식 홈페이지", "ev_page": "축제 안내", "ev_note": "가기 전에 공식 공지로 일정을 꼭 확인하세요.", "cal_later": "날짜가 공식 확정되면 캘린더에 추가할 수 있어요.", "legend_tbd": "점선 핀: 날짜 미확정", "clu": "축제 {n}개 · 눌러서 펼치기", "clu_aria": "축제 {n}개, 날짜 미확정 {m}개", "clu_aria0": "축제 {n}개", "clu_open": "누르면 펼쳐져요", "clu_mix": "확정 {a} · 미확정 {b}", "site": "https://festivalmap.kr"};</script><script src="assets/feat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.FX={"tbd": "날짜 미확정", "est": "예정", "last": "지난 개최 {span} (이번 일정 발표 전)", "f_lab": "날짜", "f_all": "전체", "f_ok": "확정", "f_tbd": "미확정", "f_aria": "날짜 확정 여부", "share": "공유", "share_note": "카톡·문자·주소 복사", "copied": "주소를 복사했어요", "copy_fail": "복사가 안 돼요. 이 주소를 직접 복사해 주세요:", "cal": "내 캘린더에 추가", "ics": "캘린더 파일(.ics)", "ics_note": "휴대폰·PC 캘린더", "gcal": "구글 캘린더", "gcal_note": "웹에서 바로 추가", "ics_done": "캘린더 파일을 내려받았어요. 파일을 열면 캘린더에 추가돼요.", "ev_official": "공식 홈페이지", "ev_page": "축제 안내", "ev_note": "가기 전에 공식 공지로 일정을 꼭 확인하세요.", "cal_later": "날짜가 공식 확정되면 캘린더에 추가할 수 있어요.", "legend_tbd": "점선 핀: 날짜 미확정", "clu": "축제 {n}개 · 눌러서 펼치기", "clu_aria": "축제 {n}개, 날짜 미확정 {m}개", "clu_aria0": "축제 {n}개", "clu_open": "누르면 펼쳐져요", "clu_mix": "확정 {a} · 미확정 {b}", "dn": "{n}일 뒤", "dn1": "내일", "wk_link": "이번 주말 축제 {n}개 보기 →", "rg_all": "전체", "rg_aria": "지역으로 거르기", "site": "https://festivalmap.kr"};</script><script src="assets/feat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // 다국어: 언어별 화면은 빌드가 window.I18N(문구 사전)을 먼저 넣는다. 사전에 없으면 한국어 그대로 나온다.
 // 자료의 region·type 값은 지도 경계 이름·색 변수와 맞추는 열쇠라서 한국어 그대로 두고, 화면에 보일 때만 바꾼다.
@@ -352,7 +364,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>{const d=D(s);return `${d.getMonth()+1}.${d.getDate()}(${(I18N.dow||"일월화수목금토")[d.getDay()]})`};
 const span=f=>{if(f.approx){const a=+f.start.slice(5,7),b=+f.end.slice(5,7);return (a===b?`${a}월`:`${a}~${b}월`)+(I18N.approx||" 예정(지난 개최 시기 기준)")}const x=f.start===f.end?fmt(f.start):`${fmt(f.start)} ~ ${fmt(f.end)}`;return f.date_unconfirmed&&FX.est?`${FX.est} ${x}`:x};
-function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end",t("끝남")];if(f.date_unconfirmed)return["tbd",FX.tbd||t("일정 미확정")];if(today>=s)return["live",t("열리는 중")];const n=Math.round((s-today)/864e5);return["soon",n===0?t("오늘 시작"):"D-"+n]}
+function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end",t("끝남")];if(f.date_unconfirmed)return["tbd",FX.tbd||t("일정 미확정")];if(today>=s)return["live",t("열리는 중")];const n=Math.round((s-today)/864e5);return["soon",n===0?t("오늘 시작"):n===1?(FX.dn1||"내일"):(FX.dn||"{n}일 뒤").replace("{n}",n)]} /* 11/29 패널: D-n 대신 풀어 쓰기 */
 let ALL=[],month="all",types=new Set(),q="",sel=null,tab="list",conf="all"; /* conf: all|ok|tbd 날짜 확정 여부 필터 */
 const isMobile=()=>matchMedia("(max-width:860px)").matches;
 const isWide=()=>matchMedia("(min-width:1280px)").matches;
@@ -385,6 +397,9 @@ function seaDecor(){
  const host=document.getElementById("mapwrap-d");if(!host)return;
  const d=today.getDay(),sat=new Date(today);sat.setDate(today.getDate()+(d===0?-1:6-d));const sun=new Date(sat);sun.setDate(sat.getDate()+1);
  const n=ALL.filter(f=>!f.date_unconfirmed&&D(f.start)<=sun&&D(f.end)>=(d===0?today:sat)).length; /* 미확정 제외, 일요일엔 오늘 이후만(네온 검수) */
+ /* 11/29 패널: 휴대폰은 지도 위 카드가 숨으므로 지도 바로 아래 한 줄로 '이번 주말 N개 보기'(같은 숫자), 0개면 숨김 */
+ const mw=document.getElementById("mwk");if(mw&&n){mw.textContent=(FX.wk_link||"이번 주말 축제 {n}개 보기 →").replace("{n}",n);mw.hidden=false}
+ const ml=document.querySelector("#mleg span");if(ml&&FX.legend_tbd)ml.textContent=FX.legend_tbd;syncPins();
  const w=document.createElement("a");w.className="mcard wkcard";w.href="weekend/";
  w.innerHTML=`<span>${t("이번 주말")}(${sat.getMonth()+1}.${sat.getDate()}~${sun.getMonth()+1}.${sun.getDate()})</span><b>${tf("{n}개",{n})}</b><span>${t("열리는 축제 보기 →")}</span>`;host.appendChild(w);
  const g=document.createElement("div");g.className="mcard legend";g.setAttribute("aria-label",t("축제 종류 색 안내"));
@@ -397,7 +412,7 @@ function bindHl(el){const id=el.dataset.id;el.onmouseenter=()=>hl(id,true);el.on
 function drawHome(){const h=document.getElementById("rhome");if(!h)return;
  const L3=ALL.filter(f=>status(f)[0]!=="end").sort((a,b)=>{const sa=status(a)[0]==="live"?0:1,sb=status(b)[0]==="live"?0:1;return sa-sb||a.start.localeCompare(b.start)}).slice(0,8);
  h.innerHTML=`<div class="rh-title">${t("이번 겨울 놓치기 아까운 축제")}</div><p class="rh-sub">${t("지도나 목록에서 축제를 누르면 여기에 자세히 나와요.")}</p>`+
-  L3.map(f=>{const s=status(f);return `<button type="button" class="rcard${f.date_unconfirmed?" tbd":""}" data-id="${f.id}"><span class="ico" style="background:${css(f.type)}">${ico2(f.type)}</span><span class="rc-body"><b>${f.name}</b><span>${span(f)} · ${tReg(f.region)} ${f.city}</span></span><span class="badge b-${s[0]}">${s[1]}</span></button>`}).join("");
+  L3.map(f=>{const s=status(f);return `<button type="button" class="rcard${f.date_unconfirmed?" tbd":""}" data-id="${f.id}"><span class="ico dot" style="background:${css(f.type)}" aria-hidden="true"></span><span class="rc-body"><b>${f.name}</b><span>${tType(f.type)} · ${span(f)} · ${tReg(f.region)} ${f.city}</span></span><span class="badge b-${s[0]}">${s[1]}</span></button>`}).join("");
  h.querySelectorAll(".rcard").forEach(b=>{b.onclick=()=>pick(b.dataset.id,true);bindHl(b)})}
 map.setMinZoom(5.5);map.setMaxZoom(11);map.setMaxBounds([[32,124],[39.6,131.5]]);
 let geo=null,region=null;const labels={};
@@ -411,7 +426,8 @@ const markers={};
 /* 2026-11-29 휴대폰 첫 화면(기본 줌)에서는 핀을 빼고 시·도 숫자 이름표만. 줌을 올리거나 지역·축제·필터·검색을 고르면 핀이 보인다. 데스크톱은 늘 보임 */
 const pinLayer=L.layerGroup().addTo(map);
 function pinsOn(){return !isMobile()||!!region||!!sel||month!=="all"||types.size>0||conf!=="all"||!!q||map.getZoom()>map.getBoundsZoom(KOREA,false,L.point(16,16))+.5}
-function syncPins(){const on=pinsOn(),has=map.hasLayer(pinLayer);if(on&&!has)pinLayer.addTo(map);else if(!on&&has)map.removeLayer(pinLayer)}
+function syncPins(){const on=pinsOn(),has=map.hasLayer(pinLayer);if(on&&!has)pinLayer.addTo(map);else if(!on&&has)map.removeLayer(pinLayer);
+ const lg=document.getElementById("mleg");if(lg)lg.hidden=!(on&&FX.legend_tbd&&ALL.some(f=>f.date_unconfirmed))} /* 휴대폰 점선 범례: 핀이 보일 때만 */
 /* 핀 묶음(외부 라이브러리 없음): 확대 9 미만에서 화면상 34px 안에 모인 보이는 핀을 숫자 하나로. 고른 축제는 늘 따로. 누르면 그 핀들이 보이게 확대 */
 const CLU_Z=9,CLU_PX=34,cluLayer=L.layerGroup().addTo(pinLayer);let visIds=new Set();
 function cluster(){cluLayer.clearLayers();const z=map.getZoom(),G=[];
@@ -452,7 +468,7 @@ function draw(){
  const head=region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)})}<button type="button" class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`;
  if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
  L2.innerHTML=head+groups.map(([k,t])=>{const G=V.filter(f=>status(f)[0]===k).sort((a,b)=>a.start.localeCompare(b.start));if(!G.length)return"";
-  return `<div class="sec">${t} · ${G.length}</div>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}${f.date_unconfirmed?" tbd":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico" style="background:${css(f.type)}">${ico2(f.type)}</div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span></h3><div class="meta">${span(f)} · ${tReg(f.region)} ${f.city}</div>${f.last_held?`<div class="meta last">${f.last_held}</div>`:""}</div></div>`}).join("")}).join("");
+  return `<div class="sec">${t} · ${G.length}</div>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}${f.date_unconfirmed?" tbd":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico dot" style="background:${css(f.type)}" aria-hidden="true"></div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span></h3><div class="meta"><span class="tname">${tType(f.type)}</span> · ${span(f)} · ${tReg(f.region)} ${f.city}</div>${f.last_held?`<div class="meta last">${f.last_held}</div>`:""}</div></div>`}).join("")}).join("");
  const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
  L2.querySelectorAll(".item").forEach(el=>{el.onclick=()=>pick(el.dataset.id,true);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.id,true)}};bindHl(el)});
 }
