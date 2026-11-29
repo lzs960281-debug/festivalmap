@@ -257,8 +257,9 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 /* 2026-11-29 휴대폰 첫 화면: 월·종류 버튼은 옆으로 밀어 보는 한 줄, 숫자 카드·소개 문장은 낮게 → 지도가 화면 위쪽에서 시작 */
 @media (max-width:760px){
  .lead{display:-webkit-box;-webkit-line-clamp:1;line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+ .top{padding-top:10px}
  .search{margin-top:8px}
- .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 16px 4px;min-height:0;overscroll-behavior-x:contain}
+ .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:5px 16px 3px;min-height:0;overscroll-behavior-x:contain}
  .chips::-webkit-scrollbar{display:none}
  .chips.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
  .summary{margin-top:6px}
@@ -311,7 +312,7 @@ const I18N=window.I18N||{},LANG=I18N.lang||"ko";
 // 2026-11-28 리디자인으로 새로 생긴 문구(탭·장식 토글). 사전 파일을 건드리지 않게 여기에 4개 언어를 함께 둔다.
 const XT=({ko:{list:"축제 목록",home:"추천 축제",off:"장식 끄기",on:"장식 켜기",tabs:"목록 보기 방식"},en:{list:"All festivals",home:"Picks",off:"Hide decorations",on:"Show decorations",tabs:"List view"},zh:{list:"全部庆典",home:"推荐",off:"关闭装饰",on:"显示装饰",tabs:"列表视图"},ja:{list:"祭り一覧",home:"おすすめ",off:"装飾をオフ",on:"装飾をオン",tabs:"リスト表示"}})[LANG]||{list:"List",home:"Picks",off:"Hide decorations",on:"Show decorations",tabs:"List view"};
 const REGFULL={경기:"경기도",강원:"강원도",충북:"충청북도",충남:"충청남도",전북:"전북",전남:"전라남도",경북:"경상북도",경남:"경상남도",제주:"제주도"};
-function regName(nm){return LANG==="ko"?(REGFULL[nm]||nm):tReg(nm)}
+function regName(nm){return LANG==="ko"?(isMobile()?nm:(REGFULL[nm]||nm)):tReg(nm)} /* 휴대폰은 짧은 이름(충남·경남)으로 이름표 겹침을 줄인다 */
 const t=s=>(I18N.s&&I18N.s[s])||s;
 const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const tType=x=>(I18N.types&&I18N.types[x])||x;
@@ -347,7 +348,7 @@ function placeMap(){const host=document.getElementById(isMobile()?"mapwrap-m":"m
  if(sh.parentElement!==want){want.id==="rside"?want.prepend(sh):want.appendChild(sh)}
  const rh=document.getElementById("rhome"),hw=document.getElementById(isWide()?"rside":"lhome");if(rh.parentElement!==hw)hw.appendChild(rh);
  setTab(tab);
- setTimeout(()=>{map.invalidateSize();const me=document.getElementById("map"),sz=me.clientWidth+"x"+me.clientHeight;if(!region&&!sel&&(!isMobile()||sz!==lastSz))map.fitBounds(KOREA,{padding:[8,8]});lastSz=sz;syncPins()},60)}
+ setTimeout(()=>{map.invalidateSize();const me=document.getElementById("map"),sz=me.clientWidth+"x"+me.clientHeight;if(!region&&!sel&&(!isMobile()||sz!==lastSz))map.fitBounds(KOREA,{padding:[8,8]});lastSz=sz;syncPins();drawGeo()},60)}
 let lastSz="";
 const map=L.map("map",{zoomSnap:.1,scrollWheelZoom:true,zoomControl:true,attributionControl:false});
 map.fitBounds(KOREA,{padding:[8,8]});
@@ -445,7 +446,7 @@ addEventListener("resize",placeMap);
 Promise.all([fetch(I18N.data||"data/festivals.json",{cache:"no-store"}).then(r=>r.json()),fetch((I18N.root||"")+"data/provinces.json").then(r=>r.json())]).then(([d,gj])=>{
  geo=L.geoJSON(gj,{style:()=>({}),onEachFeature:(ft,l)=>{const nm=ft.properties.name;
   labels[nm]=L.tooltip({permanent:true,direction:"center",className:"rlabel",interactive:false}).setLatLng(l.getBounds().getCenter()).setContent(regName(nm));
-  if(nm==="경기")labels[nm].setLatLng([37.2,127.45]);if(nm==="충남")labels[nm].setLatLng([36.5,126.8]);if(nm==="경북")labels[nm].setLatLng([36.35,128.75]);if(nm==="전남")labels[nm].setLatLng([34.85,126.95]);if(nm==="인천")labels[nm].setLatLng([37.47,126.6]);
+  if(nm==="경기")labels[nm].setLatLng([37.2,127.45]);if(nm==="충남")labels[nm].setLatLng([36.5,126.8]);if(nm==="경북")labels[nm].setLatLng([36.35,128.75]);if(nm==="전남")labels[nm].setLatLng([34.85,126.95]);if(nm==="인천")labels[nm].setLatLng(isMobile()?[37.4,126.25]:[37.47,126.6]);
   labels[nm].addTo(map);l.on("click",()=>pickRegion(nm))}}).addTo(map);
  // 자료 안의 글자는 화면용으로 안전하게 바꾸고, 주소는 https 만 허용
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
