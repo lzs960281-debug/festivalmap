@@ -291,7 +291,17 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .item.tbd .ico.dot,.rcard.tbd .ico.dot{outline-offset:1px}
 .meta .tname{font-weight:600;color:var(--ink)}.item.tbd .meta .tname{color:var(--sub)}
 .mstrip{display:none}
-@media (max-width:400px){.gin{gap:6px;padding:0 10px}.gnav a{padding:10px 5px}} /* 375px 에서 상단 메뉴 '가이드' 잘림 방지 */
+@media (max-width:400px){.gin{gap:6px;padding:0 10px}.gnav a{padding:10px 5px}}
+/* 11/29 남은 화면: 다국어 상단 메뉴는 480px 이하에서 짧은 이름(한 줄 안에) */
+.gnav .ns{display:none}@media (max-width:480px){.gnav .nl{display:none}.gnav .ns{display:inline}}
+/* 11/29 핀 글자=종류 대응: 범례·종류 칩·미리보기에 핀과 같은 색 원 + 같은 글자 */
+.gl{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:9px;color:#fff;font-size:10px;font-weight:700;font-style:normal;line-height:1;flex:none;white-space:nowrap}
+.legend li i.gl{display:inline-grid;width:auto;height:18px;border-radius:9px}.legend ul{gap:5px 12px}
+.chip .dot.gl{display:inline-grid;width:auto;min-width:16px;height:16px;border-radius:8px;font-size:9.5px;margin-right:5px;vertical-align:-3px;padding:0 3px}
+.ftip .ftype{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+.pin{-webkit-touch-callout:none}.pin svg,.gl svg{display:block}
+.lptip{font-size:12.5px;white-space:nowrap}
+.chip.free.on{border-color:var(--live);background:var(--live-bg);color:var(--ink)} /* 375px 에서 상단 메뉴 '가이드' 잘림 방지 */
 @media (max-width:860px){.mstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 16px 0;min-height:0}
  .mstrip a{font-size:14px;font-weight:600;color:var(--focus);text-decoration:none;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}.mstrip a:hover{text-decoration:underline}
  .mstrip a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
@@ -301,7 +311,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 </style>
 <style>body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans KR","Malgun Gothic",sans-serif}</style></head>
 <body>
-<header class="gbar"><div class="gin"><a class="glogo" href="./"><span class="logo" aria-hidden="true">节</span><span class="gname">韩国庆典地图</span></a><nav class="gnav" aria-label="主菜单"><a href="./" aria-current="page">地图</a><a href="./weekend/">本周末</a><a href="./month/2026-11/">11月庆典</a><a href="./region/">按地区</a><a href="./guide/">指南</a></nav></div></header><script>(function(){var g=document.querySelector(".gin");if(!g)return;function u(){g.classList.toggle("ovf",g.scrollLeft+g.clientWidth<g.scrollWidth-2)}u();g.addEventListener("scroll",u,{passive:true});addEventListener("resize",u)})()</script>
+<header class="gbar"><div class="gin"><a class="glogo" href="./"><span class="logo" aria-hidden="true">节</span><span class="gname">韩国庆典地图</span></a><nav class="gnav" aria-label="主菜单"><a href="./" aria-current="page">地图</a><a href="./weekend/"><span class="nl">本周末</span><span class="ns" title="本周末">周末</span></a><a href="./month/2026-11/"><span class="nl">11月庆典</span><span class="ns" title="11月庆典">11月</span></a><a href="./region/"><span class="nl">按地区</span><span class="ns" title="按地区">地区</span></a><a href="./guide/">指南</a></nav></div></header><script>(function(){var g=document.querySelector(".gin");if(!g)return;function u(){g.classList.toggle("ovf",g.scrollLeft+g.clientWidth<g.scrollWidth-2)}u();g.addEventListener("scroll",u,{passive:true});addEventListener("resize",u)})()</script>
 <div class="app">
  <aside class="side">
   <div class="top">
@@ -334,7 +344,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
  </main>
  <aside class="rside" id="rside"><div id="rhome"></div></aside>
 </div>
-<script>window.FX={"tbd": "日期未确定", "est": "预计", "last": "上届举办：{span}（本届日期尚未公布）", "f_lab": "日期", "f_all": "全部", "f_ok": "已确定", "f_tbd": "未确定", "f_aria": "日期是否确定", "share": "分享", "share_note": "应用分享或复制链接", "copied": "链接已复制", "copy_fail": "无法复制，请手动复制此链接：", "cal": "添加到日历", "ics": "日历文件(.ics)", "ics_note": "手机・电脑日历", "gcal": "Google 日历", "gcal_note": "在网页上添加", "ics_done": "日历文件已下载，打开即可添加到日历。", "ev_official": "官方网站", "ev_page": "庆典介绍", "ev_note": "出发前请务必查看官方公告确认日期。", "cal_later": "日期正式确定后即可添加到日历。", "legend_tbd": "虚线标记：日期未确定", "clu": "{n}个庆典 · 点击展开", "clu_aria": "{n}个庆典，其中{m}个日期未确定", "clu_aria0": "{n}个庆典", "clu_open": "按下即可展开", "clu_mix": "已确定 {a} · 未确定 {b}", "dn": "{n}天后", "dn1": "明天", "wk_link": "查看本周末的{n}个庆典 →", "rg_all": "全部", "rg_aria": "按地区筛选", "site": "https://festivalmap.kr"};</script><script src="../assets/feat.js"></script><script>window.I18N={"lang": "zh", "data": "festivals.json", "root": "../", "regions": {"서울": "首尔", "부산": "釜山", "대구": "大邱", "인천": "仁川", "광주": "光州", "대전": "大田", "울산": "蔚山", "세종": "世宗", "경기": "京畿道", "강원": "江原道", "충북": "忠清北道", "충남": "忠清南道", "전북": "全北", "전남": "全罗南道", "경북": "庆尚北道", "경남": "庆尚南道", "제주": "济州"}, "dow": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], "ym": "{yy}年{m}月", "types": {"빛": "灯光", "얼음": "冰上", "눈": "雪", "해맞이": "迎日出", "먹거리": "美食", "크리스마스": "圣诞", "전통": "传统", "기타": "其他"}, "ico": {"빛": "灯光", "얼음": "冰上", "눈": "冰雪", "해맞이": "日出", "먹거리": "美食", "크리스마스": "圣诞", "전통": "传统", "기타": "其他"}, "pin": {"빛": "光", "얼음": "冰", "눈": "雪", "해맞이": "日", "먹거리": "食", "크리스마스": "X", "전통": "传", "기타": "庆"}, "s": {"끝남": "已结束", "일정 미확정": "日期未确定", "열리는 중": "举办中", "오늘 시작": "今天开始", "서 해": "西 海", "동 해": "东 海", "남 해": "南 海", "이번 주말": "本周末", "{n}개": "{n}个", "열리는 축제 보기 →": "查看举办中的庆典 →", "축제 종류 색 안내": "庆典类型颜色说明", "축제 종류": "庆典类型", "이번 겨울 놓치기 아까운 축제": "今冬举办中和即将开始的庆典", "지도나 목록에서 축제를 누르면 여기에 자세히 나와요.": "在地图或列表中点选庆典,这里会显示详细信息。", "지금 열리는 중": "举办中", "곧 열려요": "即将开始", "이미 끝났어요": "已结束", "<b>{r}<\/b> 축제": "<b>{r}<\/b>的庆典", "전체 지역 보기": "查看全部地区", "지도에서 지역을 누르면 그 지역 축제만 보여요": "点击地图上的地区,只显示该地区的庆典", "{r}에는 ": "{r}:", "조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.": "暂时没有符合条件的庆典。<br>日期正式公布后会补充。", "닫기": "关闭", "장소": "地点", "요금": "费用", "미확인": "未确认", "공식 홈페이지": "官方网站", "공식 홈페이지 (확인 중)": "官方网站(确认中)", "주변 숙소<small>네이버 지도<\/small>": "周边住宿<small>Naver 地图<\/small>", "일정 출처": "日期来源", "공식 자료": "官方资料", "날씨에 따라 바뀔 수 있어요": "可能因天气变更", "<br><b>일정 미확정:<\/b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.": "<br><b>日期未确定:<\/b>主办方尚未正式公布,此为预定日期。出发前请务必查看官方公告。", "전체": "全部", "축제 정보를 불러오지 못했습니다.": "无法加载庆典信息。", "일정 미확정 · 공식 발표 전": "日期待定 · 尚未正式公布", "길찾기": "路线", "카카오맵": "Kakao 地图", "네이버 지도": "Naver 地图", "구글 지도": "谷歌地图", "사진: 한국관광공사": "图片：韩国观光公社"}, "hday": {"🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요": "🌅 新年快乐 · 看看迎日出庆典", "💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요": "💝 情人节 · 找一个适合两个人去的庆典", "🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다": "🇰🇷 三一节(法定假日)", "🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기": "🎈 儿童节(法定假日)· 适合亲子的庆典", "🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다": "🇰🇷 显忠日(法定假日)", "🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다": "🇰🇷 光复节(法定假日)", "🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요": "🏞️ 开天节(法定假日)", "ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요": "ㄱㄴ 韩文日(法定假日)", "🎃 할로윈 · 가을 밤 축제 모아 보기": "🎃 万圣节 · 秋夜庆典", "🎄 메리 크리스마스 · 크리스마스 축제 모아 보기": "🎄 圣诞快乐 · 查看圣诞庆典", "🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기": "🧧 春节假期 · 查看迎春节活动", "🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요": "🌕 正月十五 · 烧月亮屋、迎月活动"}, "season": {"weekend": "本周末", "spring": ["🌸 春花庆典季", "樱花、油菜花、郁金香庆典陆续举行。花期会随天气前后相差一两周,请留意开花消息。"], "summer": ["🏖️ 夏季庆典季", "海边、戏水和烟花庆典的季节。请注意正午高温和阵雨,夜间活动请提前确认末班车时间。"], "autumn": ["🍁 秋季庆典季", "红叶、菊花和美食庆典集中的时期。周末道路拥堵,建议乘坐公共交通或提早出发。"]}, "approx": "（预计，参考上届）"};</script>
+<script>window.FX={"tbd": "日期未确定", "est": "预计", "last": "上届举办：{span}（本届日期尚未公布）", "f_lab": "日期", "f_all": "全部", "f_ok": "已确定", "f_tbd": "未确定", "f_aria": "日期是否确定", "share": "分享", "share_note": "应用分享或复制链接", "copied": "链接已复制", "copy_fail": "无法复制，请手动复制此链接：", "cal": "添加到日历", "ics": "日历文件(.ics)", "ics_note": "手机・电脑日历", "gcal": "Google 日历", "gcal_note": "在网页上添加", "ics_done": "日历文件已下载，打开即可添加到日历。", "ev_official": "官方网站", "ev_page": "庆典介绍", "ev_note": "出发前请务必查看官方公告确认日期。", "cal_later": "日期正式确定后即可添加到日历。", "legend_tbd": "虚线标记：日期未确定", "clu": "{n}个庆典 · 点击展开", "clu_aria": "{n}个庆典，其中{m}个日期未确定", "clu_aria0": "{n}个庆典", "clu_open": "按下即可展开", "clu_mix": "已确定 {a} · 未确定 {b}", "dn": "{n}天后", "dn1": "明天", "wk_link": "查看本周末的{n}个庆典 →", "rg_all": "全部", "rg_aria": "按地区筛选", "site": "https://festivalmap.kr", "free": "仅免费", "free_aria": "只看已确认免费的庆典"};</script><script src="../assets/feat.js"></script><script>window.I18N={"lang": "zh", "data": "festivals.json", "root": "../", "regions": {"서울": "首尔", "부산": "釜山", "대구": "大邱", "인천": "仁川", "광주": "光州", "대전": "大田", "울산": "蔚山", "세종": "世宗", "경기": "京畿道", "강원": "江原道", "충북": "忠清北道", "충남": "忠清南道", "전북": "全北", "전남": "全罗南道", "경북": "庆尚北道", "경남": "庆尚南道", "제주": "济州"}, "dow": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], "ym": "{yy}年{m}月", "types": {"빛": "灯光", "얼음": "冰上", "눈": "雪", "해맞이": "迎日出", "먹거리": "美食", "크리스마스": "圣诞", "전통": "传统", "기타": "其他"}, "ico": {"빛": "灯光", "얼음": "冰上", "눈": "冰雪", "해맞이": "日出", "먹거리": "美食", "크리스마스": "圣诞", "전통": "传统", "기타": "其他"}, "pin": {"빛": "光", "얼음": "冰", "눈": "雪", "해맞이": "日", "먹거리": "食", "크리스마스": "TREE", "전통": "传", "기타": "庆"}, "s": {"끝남": "已结束", "일정 미확정": "日期未确定", "열리는 중": "举办中", "오늘 시작": "今天开始", "서 해": "西 海", "동 해": "东 海", "남 해": "南 海", "이번 주말": "本周末", "{n}개": "{n}个", "열리는 축제 보기 →": "查看举办中的庆典 →", "축제 종류 색 안내": "庆典类型颜色说明", "축제 종류": "庆典类型", "이번 겨울 놓치기 아까운 축제": "今冬举办中和即将开始的庆典", "지도나 목록에서 축제를 누르면 여기에 자세히 나와요.": "在地图或列表中点选庆典,这里会显示详细信息。", "지금 열리는 중": "举办中", "곧 열려요": "即将开始", "이미 끝났어요": "已结束", "<b>{r}<\/b> 축제": "<b>{r}<\/b>的庆典", "전체 지역 보기": "查看全部地区", "지도에서 지역을 누르면 그 지역 축제만 보여요": "点击地图上的地区,只显示该地区的庆典", "{r}에는 ": "{r}:", "조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.": "暂时没有符合条件的庆典。<br>日期正式公布后会补充。", "닫기": "关闭", "장소": "地点", "요금": "费用", "미확인": "未确认", "공식 홈페이지": "官方网站", "공식 홈페이지 (확인 중)": "官方网站(确认中)", "주변 숙소<small>네이버 지도<\/small>": "周边住宿<small>Naver 地图<\/small>", "일정 출처": "日期来源", "공식 자료": "官方资料", "날씨에 따라 바뀔 수 있어요": "可能因天气变更", "<br><b>일정 미확정:<\/b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.": "<br><b>日期未确定:<\/b>主办方尚未正式公布,此为预定日期。出发前请务必查看官方公告。", "전체": "全部", "축제 정보를 불러오지 못했습니다.": "无法加载庆典信息。", "일정 미확정 · 공식 발표 전": "日期待定 · 尚未正式公布", "길찾기": "路线", "카카오맵": "Kakao 地图", "네이버 지도": "Naver 地图", "구글 지도": "谷歌地图", "사진: 한국관광공사": "图片：韩国观光公社"}, "hday": {"🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요": "🌅 新年快乐 · 看看迎日出庆典", "💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요": "💝 情人节 · 找一个适合两个人去的庆典", "🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다": "🇰🇷 三一节(法定假日)", "🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기": "🎈 儿童节(法定假日)· 适合亲子的庆典", "🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다": "🇰🇷 显忠日(法定假日)", "🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다": "🇰🇷 光复节(法定假日)", "🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요": "🏞️ 开天节(法定假日)", "ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요": "ㄱㄴ 韩文日(法定假日)", "🎃 할로윈 · 가을 밤 축제 모아 보기": "🎃 万圣节 · 秋夜庆典", "🎄 메리 크리스마스 · 크리스마스 축제 모아 보기": "🎄 圣诞快乐 · 查看圣诞庆典", "🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기": "🧧 春节假期 · 查看迎春节活动", "🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요": "🌕 正月十五 · 烧月亮屋、迎月活动"}, "season": {"weekend": "本周末", "spring": ["🌸 春花庆典季", "樱花、油菜花、郁金香庆典陆续举行。花期会随天气前后相差一两周,请留意开花消息。"], "summer": ["🏖️ 夏季庆典季", "海边、戏水和烟花庆典的季节。请注意正午高温和阵雨,夜间活动请提前确认末班车时间。"], "autumn": ["🍁 秋季庆典季", "红叶、菊花和美食庆典集中的时期。周末道路拥堵,建议乘坐公共交通或提早出发。"]}, "approx": "（预计，参考上届）"};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // 다국어: 언어별 화면은 빌드가 window.I18N(문구 사전)을 먼저 넣는다. 사전에 없으면 한국어 그대로 나온다.
@@ -355,14 +365,18 @@ const ico2=x=>(I18N.ico&&I18N.ico[x])||x.slice(0,2);
 {const qi=document.getElementById("q");qi.setAttribute("aria-label",qi.placeholder)}
 document.getElementById("langsel").onchange=e=>{location.href=e.target.value};
 const TYPES=["빛","얼음","눈","해맞이","먹거리","크리스마스","전통","기타"];
-const SHORT=I18N.pin||{빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"X",전통:"전",기타:"축"};
+const SHORT=I18N.pin||{빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"TREE",전통:"전",기타:"축"};
+/* 11/29: 크리스마스 핀 글자 'X'(뜻이 안 보임) → 트리 그림. 범례·칩·미리보기도 같은 글자를 쓴다 */
+const TREE='<svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path fill="currentColor" d="M6 0 1.5 5.5H4L.5 10H5v4h2v-4h4.5L8 5.5h2.5z"/></svg>';
+const gly=x=>{const s=SHORT[x]||SHORT["기타"]||"축";return s==="TREE"?TREE:s};
+const glyB=x=>`<i class="gl" style="background:${css(x)||css("기타")}" aria-hidden="true">${gly(x)}</i>`;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();
 const today=new Date();today.setHours(0,0,0,0);
 const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>{const d=D(s);return `${d.getMonth()+1}.${d.getDate()}(${(I18N.dow||"일월화수목금토")[d.getDay()]})`};
 const span=f=>{if(f.approx){const a=+f.start.slice(5,7),b=+f.end.slice(5,7);return (a===b?`${a}월`:`${a}~${b}월`)+(I18N.approx||" 예정(지난 개최 시기 기준)")}const x=f.start===f.end?fmt(f.start):`${fmt(f.start)} ~ ${fmt(f.end)}`;return f.date_unconfirmed&&FX.est?`${FX.est} ${x}`:x};
 function status(f){const s=D(f.start),e=D(f.end);if(today>e)return["end",t("끝남")];if(f.date_unconfirmed)return["tbd",FX.tbd||t("일정 미확정")];if(today>=s)return["live",t("열리는 중")];const n=Math.round((s-today)/864e5);return["soon",n===0?t("오늘 시작"):n===1?(FX.dn1||"내일"):(FX.dn||"{n}일 뒤").replace("{n}",n)]} /* 11/29 패널: D-n 대신 풀어 쓰기 */
-let ALL=[],month="all",types=new Set(),q="",sel=null,tab="list",conf="all"; /* conf: all|ok|tbd 날짜 확정 여부 필터 */
+let ALL=[],month="all",types=new Set(),q="",sel=null,tab="list",conf="all",free=false; /* conf: all|ok|tbd 날짜 확정 여부 필터 */
 const isMobile=()=>matchMedia("(max-width:860px)").matches;
 const isWide=()=>matchMedia("(min-width:1280px)").matches;
 const KOREA=[[33.15,125.95],[38.62,129.62]];
@@ -385,7 +399,7 @@ function placeMap(){const host=document.getElementById(isMobile()?"mapwrap-m":"m
  setTimeout(()=>{map.invalidateSize();const me=document.getElementById("map"),sz=me.clientWidth+"x"+me.clientHeight;if(!region&&!sel&&(!isMobile()||sz!==lastSz))map.fitBounds(KOREA,{padding:[8,8]});lastSz=sz;syncPins();drawGeo()},60)}
 let lastSz="";
 const map=L.map("map",{zoomSnap:.1,scrollWheelZoom:true,zoomControl:true,attributionControl:false});
-{const lp=map.createPane("rlabels");lp.style.zIndex=640;lp.style.pointerEvents="none"} /* 시·도 이름표를 핀(600) 위에 */
+{const lp=map.createPane("rlabels");lp.style.zIndex=640;lp.style.pointerEvents="none";map.createPane("clutop").style.zIndex=645} /* 11/29 묶음 원(숫자)은 이름표(640) 위·미리보기 말풍선(650) 아래 층 */ /* 시·도 이름표를 핀(600) 위에 */
 map.fitBounds(KOREA,{padding:[8,8]});
 // 바다 빈 곳: 바다 이름 표시, 이번 주말 축제 수 카드, 종류 범례
 function seaDecor(){
@@ -400,7 +414,7 @@ function seaDecor(){
  const w=document.createElement("a");w.className="mcard wkcard";w.href="weekend/";
  w.innerHTML=`<span>${t("이번 주말")}(${sat.getMonth()+1}.${sat.getDate()}~${sun.getMonth()+1}.${sun.getDate()})</span><b>${tf("{n}개",{n})}</b><span>${t("열리는 축제 보기 →")}</span>`;host.appendChild(w);
  const g=document.createElement("div");g.className="mcard legend";g.setAttribute("aria-label",t("축제 종류 색 안내"));
- g.innerHTML="<h4>"+t("축제 종류")+"</h4><ul>"+TYPES.map(x=>`<li><i style="background:${css(x)}"></i>${tType(x)}</li>`).join("")+(FX.legend_tbd?`<li class="ltbd"><i></i>${FX.legend_tbd}</li>`:"")+"</ul>";host.appendChild(g);
+ g.innerHTML="<h4>"+t("축제 종류")+"</h4><ul>"+TYPES.map(x=>`<li>${glyB(x)}${tType(x)}</li>`).join("")+(FX.legend_tbd?`<li class="ltbd"><i></i>${FX.legend_tbd}</li>`:"")+"</ul>";host.appendChild(g);
 }
 // 목록·추천 카드에 마우스를 올리거나 초점을 주면 지도 핀을 강조한다(지도는 움직이지 않는다)
 function hl(id,on){const mk=markers[id],el=mk&&mk.getElement&&mk.getElement();if(!el)return;const p=el.querySelector(".pin");if(p)p.classList.toggle("hl",on);mk.setZIndexOffset(on?900:(id===sel?1000:0))}
@@ -419,10 +433,10 @@ function drawGeo(){if(!geo)return;geo.eachLayer(l=>{const nm=l.feature.propertie
  const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${regName(nm)}${n?` <b>${n}</b>`:""}`)})}
 function pickRegion(nm){region=region===nm?null:nm;sel=null;document.getElementById("sheet").classList.remove("show");setTab("list");draw();
  if(region&&geo){const l=geo.getLayers().find(x=>x.feature.properties.name===nm);if(l)map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:9,duration:.5})}else map.flyToBounds([[33.1,125.9],[38.6,129.6]],{duration:.5})}
-const markers={};
+const markers={};let lpTip=null,lpT=0;
 /* 2026-11-29 휴대폰 첫 화면(기본 줌)에서는 핀을 빼고 시·도 숫자 이름표만. 줌을 올리거나 지역·축제·필터·검색을 고르면 핀이 보인다. 데스크톱은 늘 보임 */
 const pinLayer=L.layerGroup().addTo(map);
-function pinsOn(){return !isMobile()||!!region||!!sel||month!=="all"||types.size>0||conf!=="all"||!!q||map.getZoom()>map.getBoundsZoom(KOREA,false,L.point(16,16))+.5}
+function pinsOn(){return !isMobile()||!!region||!!sel||month!=="all"||types.size>0||conf!=="all"||free||!!q||map.getZoom()>map.getBoundsZoom(KOREA,false,L.point(16,16))+.5}
 function syncPins(){const on=pinsOn(),has=map.hasLayer(pinLayer);if(on&&!has)pinLayer.addTo(map);else if(!on&&has)map.removeLayer(pinLayer);
  const lg=document.getElementById("mleg");if(lg)lg.hidden=!(on&&FX.legend_tbd&&ALL.some(f=>f.date_unconfirmed))} /* 휴대폰 점선 범례: 핀이 보일 때만 */
 /* 핀 묶음(외부 라이브러리 없음): 확대 9 미만에서 화면상 34px 안에 모인 보이는 핀을 숫자 하나로. 고른 축제는 늘 따로. 누르면 그 핀들이 보이게 확대 */
@@ -438,21 +452,39 @@ function cluster(){cluLayer.clearLayers();const z=map.getZoom(),G=[];
   /* 11/29 묶음 보완: 화면 읽기용 이름('축제 N개, 날짜 미확정 M개'), Tab 으로 닿고 Enter·Space 로 펼치기, 확정·미확정 섞이면 미리보기에 '확정 a · 미확정 b' */
   const m=g.L.filter(f=>f.date_unconfirmed).length,aria=(m?(FX.clu_aria||"{n} / {m}"):(FX.clu_aria0||"{n}")).replace("{n}",n).replace("{m}",m)+", "+(FX.clu_open||"");
   const mix=m&&m<n?(FX.clu_mix||"{a} · {b}").replace("{a}",n-m).replace("{b}",m):"";
-  const cm=L.marker([lat,lng],{icon:L.divIcon({className:"",iconSize:[36,36],iconAnchor:[18,18],html:`<div class="pclu${allT?" tbd":""}" aria-hidden="true">${n}</div>`}),title:lab,alt:lab,zIndexOffset:500,keyboard:true}).addTo(cluLayer);
+  const cm=L.marker([lat,lng],{icon:L.divIcon({className:"",iconSize:[36,36],iconAnchor:[18,18],html:`<div class="pclu${allT?" tbd":""}" aria-hidden="true">${n}</div>`}),title:lab,alt:lab,zIndexOffset:500,keyboard:true,pane:"clutop"}).addTo(cluLayer);
   const ce=cm.getElement();if(ce){ce.setAttribute("role","button");ce.tabIndex=0;ce.setAttribute("aria-label",aria);ce.removeAttribute("title");ce.classList.add("cluk");
    ce.addEventListener("keydown",ev=>{if(ev.key===" "||ev.key==="Spacebar"||ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();cm.fire("click")}})}
   if(matchMedia("(hover:hover)").matches)cm.bindTooltip(`<b>${lab}</b>`+(mix?`<br><span class="clu-mix">${mix}</span>`:"")+"<br>"+g.L.slice(0,5).map(f=>f.name).join("<br>")+(n>5?"<br>…":""),{direction:"top",offset:[0,-18]});
   cm.on("click",()=>{const b=L.latLngBounds(g.L.map(f=>[f.lat,f.lng]));let zz=map.getBoundsZoom(b,false,L.point(80,80));zz=Math.min(Math.max(zz,map.getZoom()+1.5),CLU_Z+.5);
-   matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView(b.getCenter(),zz):map.flyTo(b.getCenter(),zz,{duration:.5})})})}
+   matchMedia("(prefers-reduced-motion: reduce)").matches?map.setView(b.getCenter(),zz):map.flyTo(b.getCenter(),zz,{duration:.5})})});
+ requestAnimationFrame(dodge)}
+/* 11/29: 시·도 이름표가 묶음 원과 겹치면 이름표를 상하좌우 중 어느 묶음과도 안 겹치는 가장 가까운 자리로 비켜 놓는다(최대 60px, 못 비키면 원래 자리 — 묶음 원은 위 층이라 숫자는 보임) */
+function dodge(){const cs=map.hasLayer(pinLayer)?[...document.querySelectorAll(".leaflet-clutop-pane .pclu")].map(x=>x.getBoundingClientRect()):[];
+ const ov=(r,dx,dy,c)=>Math.max(0,Math.min(r.right+dx,c.right)-Math.max(r.left+dx,c.left))*Math.max(0,Math.min(r.bottom+dy,c.bottom)-Math.max(r.top+dy,c.top));
+ const els=Object.values(labels).map(lb=>lb.getElement&&lb.getElement()).filter(Boolean);
+ els.forEach(el=>{el.style.marginTop=el.style.marginLeft=""});if(!cs.length)return;
+ const R=new Map(els.map(el=>[el,el.getBoundingClientRect()]));
+ const bad=els.filter(el=>cs.some(c=>ov(R.get(el),0,0,c)>0));
+ const placed=els.filter(el=>!bad.includes(el)).map(el=>R.get(el)); /* 안 움직이는 이름표도 장애물(이름표끼리 덮지 않게) */
+ bad.forEach(el=>{const r=R.get(el),C=[[0,0]],obs=placed;
+  cs.concat(obs).forEach(c=>{C.push([0,c.top-2-r.bottom],[0,c.bottom+2-r.top],[c.left-2-r.right,0],[c.right+2-r.left,0])});
+  C.slice().forEach(([a,b])=>C.forEach(([c,d])=>{if(!a&&!d&&b&&c)C.push([c,b])})); /* 대각선 자리도 후보 */
+  /* 묶음 원·다른 이름표와 겹치는 넓이 합이 가장 작은 자리, 같으면 덜 움직인 자리 — 완전히 비킬 자리가 없으면 덜 겹치는 자리(서울처럼 묶음이 몰린 곳) */
+  const sc=([dx,dy])=>[cs.reduce((s,c)=>s+ov(r,dx,dy,c),0)+obs.reduce((s,c)=>s+ov(r,dx,dy,c),0),Math.hypot(dx,dy)];
+  const best=C.filter(([dx,dy])=>Math.hypot(dx,dy)<=60).map(p=>[p,sc(p)]).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1])[0][0];
+  if(best[0])el.style.marginLeft=best[0]+"px";if(best[1])el.style.marginTop=best[1]+"px";
+  placed.push({left:r.left+best[0],right:r.right+best[0],top:r.top+best[1],bottom:r.bottom+best[1]})})}
 map.on("zoomend",()=>{syncPins();cluster()});
 function inMonthType(f){
  if(month!=="all"){const [y,m]=month.split("-").map(Number);const a=new Date(y,m-1,1),b=new Date(y,m,0);if(D(f.end)<a||D(f.start)>b)return false}
  if(types.size&&!types.has(f.type))return false;
  if(conf==="ok"&&f.date_unconfirmed||conf==="tbd"&&!f.date_unconfirmed)return false;
+ if(free&&!f.free)return false; /* 11/29 '무료만': 요금이 무료로 확인된 축제만(빌드에서 free 표시) */
  if(q){const hay=(f.name+f.region+f.city+f.place+f.type+f.summary+(f.name_ko||"")+(LANG==="ko"?"":tReg(f.region)+tType(f.type))).replace(/\s/g,"").toLowerCase();if(!hay.includes(q))return false}
  return true}
 function visible(){return ALL.filter(f=>inMonthType(f)&&(!region||f.region===region))}
-function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}${f.date_unconfirmed?" tbd":""}" style="background:${css(f.type)||css("기타")}"><i>${SHORT[f.type]||"축"}</i></div>`})}
+function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}${f.date_unconfirmed?" tbd":""}" style="background:${css(f.type)||css("기타")}"><i>${gly(f.type)}</i></div>`})}
 function draw(){
  const V=visible(),ids=new Set(V.map(f=>f.id));visIds=ids;
  ALL.forEach(f=>{const mk=markers[f.id];const show=ids.has(f.id);mk.setIcon(icon(f,f.id===sel,!show&&!!sel));mk.setOpacity(show?1:0);mk.setZIndexOffset(f.id===sel?1000:0)});
@@ -503,8 +535,11 @@ function chips(){
  M.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{month=b.dataset.k;chips();draw()});
  const used=TYPES.filter(t=>ALL.some(f=>f.type===t));
  const CF=FX.f_all?`<span role="group" aria-label="${FX.f_aria}" style="display:contents"><span class="clab" aria-hidden="true">${FX.f_lab}</span>`+[["all",FX.f_all],["ok",FX.f_ok],["tbd",FX.f_tbd]].map(([k,l])=>`<button type="button" class="chip${conf===k?" on":""}" data-c="${k}" aria-pressed="${conf===k}">${l}</button>`).join("")+`</span><span class="csep" aria-hidden="true"></span>`:"";
- T.innerHTML=CF+used.map(t=>`<button type="button" class="chip${types.has(t)?" on":""}" data-t="${t}" aria-pressed="${types.has(t)}"><span class="dot" style="background:${css(t)}"></span>${tType(t)}</button>`).join("");
+ const nFree=ALL.filter(f=>f.free).length;if(!nFree)free=false; /* 해당 축제 0개면 칩을 숨긴다 */
+ const FR=nFree&&FX.free?`<button type="button" class="chip free${free?" on":""}" data-free="1" aria-pressed="${free}" title="${FX.free_aria||""}">${FX.free}</button><span class="csep" aria-hidden="true"></span>`:"";
+ T.innerHTML=CF+FR+used.map(t=>`<button type="button" class="chip${types.has(t)?" on":""}" data-t="${t}" aria-pressed="${types.has(t)}"><span class="dot gl" style="background:${css(t)}" aria-hidden="true">${gly(t)}</span>${tType(t)}</button>`).join("");
  T.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{conf=b.dataset.c;chips();draw()});
+ T.querySelectorAll(".chip[data-free]").forEach(b=>b.onclick=()=>{free=!free;chips();draw()});
  T.querySelectorAll(".chip[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;types.has(t)?types.delete(t):types.add(t);chips();draw()});
  M.scrollLeft=sl[0];T.scrollLeft=sl[1];chipFade()
 }
@@ -526,11 +561,15 @@ Promise.all([fetch(I18N.data||"data/festivals.json",{cache:"no-store"}).then(r=>
  const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
  ALL=(d.festivals||[]).filter(f=>okDate(f.start)&&okDate(f.end)&&isFinite(f.lat)&&isFinite(f.lng)&&TYPES.includes(f.type)).map(f=>({...f,
   id:String(f.id).replace(/[^\w-]/g,""),name:esc(f.name),name_ko:esc(f.name_ko),region:esc(f.region),city:esc(f.city),place:esc(f.place),fee:esc(f.fee),summary:esc(f.summary),source_note:esc(f.source_note),last_held:esc(f.last_held),
-  official_url:url(f.official_url),source_url:url(f.source_url),img:url(f.img),lat:+f.lat,lng:+f.lng}));
+  official_url:url(f.official_url),source_url:url(f.source_url),img:url(f.img),lat:+f.lat,lng:+f.lng,free:f.free===true}));
  document.getElementById("checked").textContent=d.checked_at||"";
  ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(pinLayer).on("click",()=>pick(f.id,false));
   /* 마우스를 올리면 사진·이름·날짜 미리보기(마우스가 있는 기기만). 사진은 한국관광공사 공공누리 자료 */
-  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span>${span(f)} · ${tReg(f.region)} ${f.city}</span>${f.last_held?`<span>${f.last_held}</span>`:""}<span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1})});
+  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span class="ftype">${glyB(f.type)}${tType(f.type)}</span><span>${span(f)} · ${tReg(f.region)} ${f.city}</span>${f.last_held?`<span>${f.last_held}</span>`:""}<span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1});
+  /* 11/29 터치 기기: 핀을 길게 누르면 종류 전체 이름 + 축제 이름을 잠깐 보여 준다 */
+  else markers[f.id].on("contextmenu",ev=>{ev.originalEvent&&ev.originalEvent.preventDefault&&ev.originalEvent.preventDefault();if(lpTip)map.closeTooltip(lpTip);
+   lpTip=L.tooltip({direction:"top",offset:[0,-30],className:"lptip"}).setLatLng([f.lat,f.lng]).setContent(`<span class="ftype" style="display:inline-flex;align-items:center;gap:6px">${glyB(f.type)}<b>${tType(f.type)}</b></span> · ${f.name}`);
+   map.openTooltip(lpTip);clearTimeout(lpT);lpT=setTimeout(()=>{lpTip&&map.closeTooltip(lpTip);lpTip=null},2500)})});
  document.getElementById("loading").remove();placeMap();chips();draw();drawHome();
  seaDecor();
 }).catch(()=>{document.getElementById("loading").textContent=t("축제 정보를 불러오지 못했습니다.")});
