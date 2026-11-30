@@ -97,7 +97,22 @@ function sync(){badge();var P=get().map(function(x){return x.id});[].forEach.cal
 FM.planSync=sync;
 G.addEventListener("storage",function(e){if(e.key===K||e.key===null){sync();if(document.getElementById("fm-plan")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#fm-plan")))render()}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-plan]");if(!b)return;e.preventDefault();FM.planAdd(fromBtn(b))});
-document.readyState==="loading"?document.addEventListener("DOMContentLoaded",sync):sync();
+/* 11/30 패널 7차: 축제 쪽의 '저장' 단추를 '내 일정에 담기' 하나로 합쳤다. 예전에 저장('fm-saved')해 둔 축제는 한 번만 내 일정으로 옮긴다.
+   옮긴 id 는 'fm-saved-moved' 에 적어 둔다(일정에서 뺀 축제가 새로 고칠 때마다 되살아나지 않게). 'fm-saved' 자체는 지우지 않는다(지도 첫 화면의 저장한 축제 칸이 계속 읽는다).
+   look(id): 그 축제의 일정 항목({n,u,la,lo,s,e})을 돌려주는 함수 — 축제 쪽은 담기 단추, 일정 쪽은 축제 목록에서 찾는다. */
+var KM="fm-saved-moved";
+function moved(){try{var a=JSON.parse(localStorage.getItem(KM)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function markMoved(ids){try{var M=moved();ids.forEach(function(i){if(okid(i)&&M.indexOf(i)<0)M.push(i)});localStorage.setItem(KM,JSON.stringify(M.slice(-200)));return true}catch(e){return false}}
+function absorb(look,say){var S=FM.saved?FM.saved():[],M=moved(),todo=S.filter(function(id){return okid(id)&&M.indexOf(id)<0});if(!todo.length)return;
+  var P=get(),n=0,done=[],now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+  todo.forEach(function(id){var f=look(id);if(!f)return;
+    if(!P.some(function(x){return x.id===id})){if(P.length>=MAX)return;
+      P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s||"",e:f.e||"",d:!f.s?"":f.s>=now?f.s:(f.e&&f.e>=now?now:""),t:"",m:""});n++}
+    done.push(id)});
+  if(!done.length||(n&&!put(P))||!markMoved(done))return;
+  if(n){sync();if(document.getElementById("fm-plan"))render();if(say)toast(T.moved)}}
+function start(){if(!document.getElementById("fm-plan"))absorb(function(id){var b=document.querySelector('[data-fm-plan][data-kind="f"][data-id="'+id+'"]');return b?fromBtn(b):null});sync()}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
 
 /* ── 일정 쪽(#fm-plan 이 있는 쪽에서만) ── */
 function el(t,a,txt){var x=document.createElement(t);if(a)for(var k in a){if(k==="cls")x.className=a[k];else x.setAttribute(k,a[k])}if(txt!=null)x.textContent=txt;return x}
@@ -153,7 +168,8 @@ function moveSaved(){var S=FM.saved?FM.saved():[];if(!S.length){toast(T.nosaved)
   var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   S.forEach(function(id){var f=I[id];if(!f||f.k!=="f"||P.some(function(x){return x.id===id}))return;if(P.length>=MAX){full=true;return}
     P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s,e:f.e,d:!f.s?"":f.s>=now?f.s:(f.e>=now?now:""),t:"",m:""});n++});
-  if(n&&!put(P)){toast(T.blocked);return}toast(full?T.full:n?T.moved:S.some(function(id){return P.some(function(x){return x.id===id})})?T.tdup:T.nosaved);render();sync()})}
+  if(n&&!put(P)){toast(T.blocked);return}if(!full)markMoved(S.filter(function(id){return P.some(function(x){return x.id===id})}));
+  toast(full?T.full:n?T.moved:S.some(function(id){return P.some(function(x){return x.id===id})})?T.tdup:T.nosaved);render();sync()})}
 function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)return;var R=dec(q);if(!R.length)return;var box=document.getElementById("fm-plan-shared");if(!box)return;
   index().then(function(I){box.hidden=false;box.textContent="";box.appendChild(el("p",{cls:"note"},T.shared));var ul=el("ul",{cls:"plist"});
     R.forEach(function(r){var f=I[r.id];ul.appendChild(el("li",{cls:"pitem"},(r.d||T.nodate)+(r.t?" "+r.t:"")+" · "+(f?f.n:T.unknown)))});box.appendChild(ul);
@@ -162,7 +178,8 @@ function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)r
       var sp=new URLSearchParams(location.search);sp.delete("plan");var qs=sp.toString();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}catch(e){}render();sync();var fb=document.querySelector("#fm-plan button,#fm-plan input");if(fb)fb.focus()});
     box.appendChild(b)})}
 function boot(){if(!document.getElementById("fm-plan"))return;tools();render();shared();
-  var sp=new URLSearchParams(location.search);if(sp.get("from")==="saved"){sp.delete("from");var qs=sp.toString();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))}catch(e){}moveSaved()}}
+  var sp=new URLSearchParams(location.search);if(sp.get("from")==="saved"){sp.delete("from");var qs=sp.toString();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))}catch(e){}moveSaved()}
+  else if(FM.saved&&FM.saved().some(function(id){return moved().indexOf(id)<0}))index().then(function(I){absorb(function(id){var f=I[id];return f&&f.k==="f"?f:null},true)})}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
 /* ── 11/30 대표님 '작은 사이드 창': 상단 메뉴 '내 일정'(숫자 배지) → 오른쪽(휴대폰은 아래) 서랍. 페이지를 떠나지 않고 보기·순서 바꾸기·빼기.
    담기 누르면 잠깐 열려 보여 줌(자동으로 닫지 않음). 닫기: 버튼·Esc·바깥 누르기. role=dialog + aria-modal + 포커스 가두기, 닫으면 연 자리로 포커스 되돌림. */
