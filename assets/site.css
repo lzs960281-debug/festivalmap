@@ -57,6 +57,7 @@ ul.pt{padding-left:20px}ul.pt li{margin:4px 0}
 .sum td{padding:10px 16px;border-bottom:1px solid var(--line-soft);white-space:pre-line}
 .sum tr:last-child th,.sum tr:last-child td{border-bottom:0}
 .sum small{display:block;color:var(--mute);font-size:12.5px;white-space:normal}
+.sum.wx th,.sum.wx td{white-space:normal;padding:8px 10px}.sum.wx thead th{width:auto;font-size:13px}
 .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;padding:4px 16px;border:1px solid var(--line-control);border-radius:var(--r1);background:var(--panel);color:var(--ink);font-size:14px;font-weight:600;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
 .btn small{font-size:11.5px;font-weight:400;color:var(--mute)}
 .btn:hover{background:var(--bg-sub);border-color:var(--sub)}
