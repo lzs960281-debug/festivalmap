@@ -55,25 +55,25 @@ var TT={ko:{add:"＋ 내 일정에 담기",added:"일정에 담김",tadd:"내 �
   empty:"아직 담은 곳이 없어요. 축제 쪽이나 '함께 즐길 곳' 카드의 '＋ 내 일정에 담기'를 눌러 보세요.",date:"날짜",time:"시간",memo:"메모",up:"위로",down:"아래로",del:"빼기",route:"길찾기",
   share:"링크로 공유",ics:"캘린더 파일(.ics) 받기",print:"인쇄용 보기",clear:"모두 비우기",cfm:"내 일정을 모두 비울까요? 되돌릴 수 없어요.",nodate:"날짜 미정",
   shared:"받은 일정이에요. 내 일정에 합치면 이 기기에 저장돼요.",merge:"내 일정에 합치기",merged:"내 일정에 합쳤어요",copied:"공유 링크를 복사했어요(메모는 빠져요)",
-  noics:"날짜를 넣은 항목이 없어 캘린더 파일을 만들 수 없어요",saved:"찜한 축제에서 옮기기",nosaved:"찜한 축제가 없어요",moved:"찜한 축제를 일정에 담았어요",
+  noics:"날짜를 넣은 항목이 없어 캘린더 파일을 만들 수 없어요",saved:"예전에 담아 둔 축제 가져오기",nosaved:"가져올 축제가 없어요",moved:"예전에 담아 둔 축제를 내 일정에 넣었어요",
   fest:"축제",place:"장소",over12:"공유 링크에는 앞의 12개만 들어가요",unknown:"(이름을 찾지 못한 항목)"},
  en:{add:"+ Add to my plan",added:"In my plan",tadd:"Added to my plan",tdup:"Already in my plan",full:"Up to 40 items",blocked:"Storage is blocked in this browser",
   empty:"Nothing here yet. Tap '+ Add to my plan' on a festival page.",date:"Date",time:"Time",memo:"Note",up:"Move up",down:"Move down",del:"Remove",route:"Directions",
   share:"Share link",ics:"Download calendar (.ics)",print:"Print view",clear:"Clear all",cfm:"Clear your whole plan? This cannot be undone.",nodate:"No date",
   shared:"This is a shared plan. Merge it to save it on this device.",merge:"Merge into my plan",merged:"Merged into my plan",copied:"Link copied (notes are not included)",
-  noics:"Add a date to at least one item first",saved:"Move from saved festivals",nosaved:"No saved festivals",moved:"Saved festivals added",
+  noics:"Add a date to at least one item first",saved:"Bring in festivals you kept earlier",nosaved:"Nothing to bring in",moved:"Festivals you kept earlier are now in your plan",
   fest:"Festival",place:"Place",over12:"Only the first 12 items go into the link",unknown:"(unknown item)"},
  ja:{add:"＋ マイ日程に追加",added:"日程に追加済み",tadd:"マイ日程に追加しました",tdup:"すでにマイ日程にあります",full:"最大40件まで追加できます",blocked:"このブラウザでは保存できません",
   empty:"まだ何もありません。祭りのページで「＋ マイ日程に追加」を押してください。",date:"日付",time:"時間",memo:"メモ",up:"上へ",down:"下へ",del:"削除",route:"経路",
   share:"リンクで共有",ics:"カレンダー(.ics)を保存",print:"印刷用表示",clear:"すべて消去",cfm:"マイ日程をすべて消去しますか?元に戻せません。",nodate:"日付未定",
   shared:"共有された日程です。統合するとこの端末に保存されます。",merge:"マイ日程に統合",merged:"統合しました",copied:"リンクをコピーしました(メモは含まれません)",
-  noics:"日付のある項目がありません",saved:"保存した祭りから移す",nosaved:"保存した祭りがありません",moved:"保存した祭りを追加しました",
+  noics:"日付のある項目がありません",saved:"以前選んだ祭りを取り込む",nosaved:"取り込む祭りがありません",moved:"以前選んだ祭りをマイ日程に入れました",
   fest:"祭り",place:"場所",over12:"リンクには最初の12件のみ入ります",unknown:"(不明な項目)"},
  zh:{add:"＋ 加入我的行程",added:"已加入行程",tadd:"已加入我的行程",tdup:"已在我的行程中",full:"最多可加入40项",blocked:"此浏览器无法保存",
   empty:"还没有内容。请在庆典页面点击“＋ 加入我的行程”。",date:"日期",time:"时间",memo:"备注",up:"上移",down:"下移",del:"移除",route:"路线",
   share:"通过链接分享",ics:"下载日历(.ics)",print:"打印视图",clear:"全部清空",cfm:"确定清空全部行程吗?无法恢复。",nodate:"日期未定",
   shared:"这是分享的行程。合并后会保存在本设备。",merge:"合并到我的行程",merged:"已合并",copied:"已复制链接(不含备注)",
-  noics:"没有填写日期的项目",saved:"从收藏的庆典移入",nosaved:"没有收藏的庆典",moved:"已加入收藏的庆典",
+  noics:"没有填写日期的项目",saved:"导入以前选好的庆典",nosaved:"没有可导入的庆典",moved:"已把以前选好的庆典加入我的行程",
   fest:"庆典",place:"地点",over12:"链接只包含前12项",unknown:"(未知项目)"}};
 var T=TT[LANG]||TT.ko;
 var K="fm-plan",MAX=40;
@@ -85,7 +85,9 @@ function fold(line){var out=[],cur="",n=0;Array.from(line).forEach(function(ch){
 function okurl(s){return /^(https:\/\/|\.\.?\/|\/(?!\/))[^\s"'<>]*$/.test(s||"")}
 function okt(s){return /^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")}
 function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return x&&okid(x.id)}):[]}catch(e){return []}}
-function put(a){try{localStorage.setItem(K,JSON.stringify(a.slice(0,MAX)));return true}catch(e){return false}}
+/* 11/30 p8: 일정이 바뀌면 'fm-plan' 이벤트를 보낸다(지도 첫 화면의 '내 일정' 칸이 듣는다). sync() 안에서는 보내지 않는다(다시 그리기와 맞물려 돌지 않게) */
+function ping(){try{G.dispatchEvent(new CustomEvent("fm-plan"))}catch(x){}}
+function put(a){try{localStorage.setItem(K,JSON.stringify(a.slice(0,MAX)))}catch(e){return false}ping();return true}
 function toast(m){FM.toast?FM.toast(m):0}
 function fromBtn(b){var d=b.dataset;return {id:clean(d.id,40),k:d.kind==="f"?"f":"p",n:clean(d.name,60),u:okurl(d.href)?d.href:"",
   la:+d.lat||0,lo:+d.lng||0,s:okd(d.start)?d.start:"",e:okd(d.end)?d.end:"",d:"",t:"",m:""}}
@@ -95,10 +97,16 @@ FM.planAdd=function(it){if(!it||!okid(it.id))return;var P=get();if(P.some(functi
 function sync(){badge();var P=get().map(function(x){return x.id});[].forEach.call(document.querySelectorAll("[data-fm-plan]"),function(b){var on=P.indexOf(b.dataset.id)>-1;
   b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on);var l=b.querySelector("[data-fm-plan-l]")||b;l.textContent=on?"\u2713 "+T.added:T.add})}
 FM.planSync=sync;
-G.addEventListener("storage",function(e){if(e.key===K||e.key===null){sync();if(document.getElementById("fm-plan")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#fm-plan")))render()}});
+FM.planIds=function(){return get().map(function(x){return x.id})};
+/* 11/30 p8: 받은 축제 목록(?saved=)을 한 번에 담기 — 이미 있는 것은 건너뛰고 40개까지, 안내는 한 번만 */
+FM.planAddMany=function(items){var P=get(),n=0,full=false,now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+  (items||[]).forEach(function(it){if(!it||!okid(it.id)||P.some(function(x){return x.id===it.id}))return;if(P.length>=MAX){full=true;return}
+    var s=okd(it.s)?it.s:"",e=okd(it.e)?it.e:"";P.push({id:it.id,k:"f",n:clean(it.n,60),u:okurl(it.u)?it.u:"",la:+it.la||0,lo:+it.lo||0,s:s,e:e,d:!s?"":s>=now?s:(e&&e>=now?now:""),t:"",m:""});n++});
+  if(n&&!put(P)){toast(T.blocked);return 0}toast(full?T.full:n?T.tadd:T.tdup);sync();return n};
+G.addEventListener("storage",function(e){if(e.key===K||e.key===null){sync();ping();if(document.getElementById("fm-plan")&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#fm-plan")))render()}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fm-plan]");if(!b)return;e.preventDefault();FM.planAdd(fromBtn(b))});
 /* 11/30 패널 7차: 축제 쪽의 '저장' 단추를 '내 일정에 담기' 하나로 합쳤다. 예전에 저장('fm-saved')해 둔 축제는 한 번만 내 일정으로 옮긴다.
-   옮긴 id 는 'fm-saved-moved' 에 적어 둔다(일정에서 뺀 축제가 새로 고칠 때마다 되살아나지 않게). 'fm-saved' 자체는 지우지 않는다(지도 첫 화면의 저장한 축제 칸이 계속 읽는다).
+   옮긴 id 는 'fm-saved-moved' 에 적어 둔다(일정에서 뺀 축제가 새로 고칠 때마다 되살아나지 않게). 'fm-saved' 자체는 지우지 않는다(읽기만 한다). 11/30 p8: 지도 첫 화면도 '내 일정' 하나만 쓰고, 축제 목록을 받은 뒤 FM.planAbsorb 로 같은 이전을 한다.
    look(id): 그 축제의 일정 항목({n,u,la,lo,s,e})을 돌려주는 함수 — 축제 쪽은 담기 단추, 일정 쪽은 축제 목록에서 찾는다. */
 var KM="fm-saved-moved";
 function moved(){try{var a=JSON.parse(localStorage.getItem(KM)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
@@ -111,6 +119,8 @@ function absorb(look,say){var S=FM.saved?FM.saved():[],M=moved(),todo=S.filter(f
     done.push(id)});
   if(!done.length||(n&&!put(P))||!markMoved(done))return;
   if(n){sync();if(document.getElementById("fm-plan"))render();if(say)toast(T.moved)}}
+FM.planAbsorb=function(look){absorb(look,true)};
+function unmoved(){var M=moved();return (FM.saved?FM.saved():[]).filter(function(id){return okid(id)&&M.indexOf(id)<0})}
 function start(){if(!document.getElementById("fm-plan"))absorb(function(id){var b=document.querySelector('[data-fm-plan][data-kind="f"][data-id="'+id+'"]');return b?fromBtn(b):null});sync()}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
 
@@ -161,15 +171,15 @@ function tools(){var t=document.getElementById("fm-plan-tools");if(!t)return;t.t
   btn(T.share,function(){var P=get();if(!P.length)return;var u=location.href.split(/[?#]/)[0]+"?plan="+enc(P);var done=function(){toast(P.length>12?T.copied+" · "+T.over12:T.copied)};if(P.length>12&&navigator.share)toast(T.over12);if(navigator.share)navigator.share({title:document.title,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt("",u)});else prompt("",u)});
   btn(T.ics,function(){var s=ics(get());if(!s){toast(T.noics);return}var u=URL.createObjectURL(new Blob([s],{type:"text/calendar;charset=utf-8"})),a=el("a",{href:u,download:"my-festival-plan.ics"});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)});
   btn(T.print,function(){G.print()});
-  btn(T.saved,moveSaved);
+  if(unmoved().length)btn(T.saved,moveSaved);   /* 11/30 p8: 아직 못 옮긴 예전 값이 남아 있을 때만(보통은 자동으로 옮겨져 보이지 않는다) */
   btn(T.clear,function(){if(get().length&&confirm(T.cfm)){if(!put([])){toast(T.blocked);return}render();sync()}})}
-/* 찜한 축제 → 일정(이미 있는 것·40개 넘는 것은 건너뜀). 11/30: 지도 첫 화면 찜 칸의 링크(?from=saved)로도 부른다 */
-function moveSaved(){var S=FM.saved?FM.saved():[];if(!S.length){toast(T.nosaved);return}index().then(function(I){var P=get(),n=0,full=false;
+/* 예전 저장값(fm-saved) 가운데 아직 안 옮긴 것 → 일정(이미 있는 것·40개 넘는 것은 건너뜀). 옛 링크 ?from=saved 로도 부른다. 일정에서 뺀 축제는 되살리지 않는다 */
+function moveSaved(){var S=unmoved();if(!S.length){tools();return}index().then(function(I){var P=get(),n=0,full=false;
   var now=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   S.forEach(function(id){var f=I[id];if(!f||f.k!=="f"||P.some(function(x){return x.id===id}))return;if(P.length>=MAX){full=true;return}
     P.push({id:id,k:"f",n:f.n,u:f.u,la:f.la,lo:f.lo,s:f.s,e:f.e,d:!f.s?"":f.s>=now?f.s:(f.e>=now?now:""),t:"",m:""});n++});
-  if(n&&!put(P)){toast(T.blocked);return}if(!full)markMoved(S.filter(function(id){return P.some(function(x){return x.id===id})}));
-  toast(full?T.full:n?T.moved:S.some(function(id){return P.some(function(x){return x.id===id})})?T.tdup:T.nosaved);render();sync()})}
+  if(n&&!put(P)){toast(T.blocked);return}if(!full)markMoved(S.filter(function(id){return !I[id]||P.some(function(x){return x.id===id})}));   /* 자료에 없는(끝났거나 바뀐) 옛 id 도 끝난 것으로 적는다 */
+  toast(full?T.full:n?T.moved:S.some(function(id){return P.some(function(x){return x.id===id})})?T.tdup:T.nosaved);render();sync();tools()})}
 function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)return;var R=dec(q);if(!R.length)return;var box=document.getElementById("fm-plan-shared");if(!box)return;
   index().then(function(I){box.hidden=false;box.textContent="";box.appendChild(el("p",{cls:"note"},T.shared));var ul=el("ul",{cls:"plist"});
     R.forEach(function(r){var f=I[r.id];ul.appendChild(el("li",{cls:"pitem"},(r.d||T.nodate)+(r.t?" "+r.t:"")+" · "+(f?f.n:T.unknown)))});box.appendChild(ul);
@@ -179,7 +189,7 @@ function shared(){var q=new URLSearchParams(location.search).get("plan");if(!q)r
     box.appendChild(b)})}
 function boot(){if(!document.getElementById("fm-plan"))return;tools();render();shared();
   var sp=new URLSearchParams(location.search);if(sp.get("from")==="saved"){sp.delete("from");var qs=sp.toString();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:""))}catch(e){}moveSaved()}
-  else if(FM.saved&&FM.saved().some(function(id){return moved().indexOf(id)<0}))index().then(function(I){absorb(function(id){var f=I[id];return f&&f.k==="f"?f:null},true)})}
+  else if(FM.saved&&FM.saved().some(function(id){return moved().indexOf(id)<0}))index().then(function(I){absorb(function(id){var f=I[id];return f&&f.k==="f"?f:null},true);tools()})}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot):boot();
 /* ── 11/30 대표님 '작은 사이드 창': 상단 메뉴 '내 일정'(숫자 배지) → 오른쪽(휴대폰은 아래) 서랍. 페이지를 떠나지 않고 보기·순서 바꾸기·빼기.
    담기 누르면 잠깐 열려 보여 줌(자동으로 닫지 않음). 닫기: 버튼·Esc·바깥 누르기. role=dialog + aria-modal + 포커스 가두기, 닫으면 연 자리로 포커스 되돌림. */
