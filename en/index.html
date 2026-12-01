@@ -912,5 +912,63 @@ var k="fm_live_id",id;try{id=sessionStorage.getItem(k)}catch(e){}if(!id||!/^[a-z
 var b=document.getElementById("live-badge");function hide(){b.style.display="none"}
 function ping(){if(document.hidden)return;fetch(LIVE_URL+"/ping?id="+id,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(typeof j.online==="number"&&j.online>=5){ /* 11/30 화면 정리: 5명 이상일 때만 */document.getElementById("live-t").textContent=(T[L]||T.ko).replace("{n}",j.online.toLocaleString(LOC[L]||"ko-KR"));b.style.display="block"}else hide()}).catch(hide)}
 ping();setInterval(ping,45000);document.addEventListener("visibilitychange",function(){if(!document.hidden)ping()})})();</script>
+<!-- 2026-12-01 대표님 "처음인 사람들은 어캐 쓰는지 모르니까 사용 가이드 같은 거 뜨게" + 제미나이 회의: 비모달 하단 카드 3장, 첫 방문·1.5초 무조작일 때만 자동, 손댔으면 '사용법' 단추만 강조. 저장은 이 기기 localStorage 만 -->
+<style>
+.fmg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1200;width:min(420px,calc(100vw - 24px));max-height:35vh;max-height:35dvh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow);padding:14px 16px 12px}
+.fmg h2{margin:0 26px 4px 0;font-size:15px;line-height:1.35}
+.fmg p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.55}
+.fmg .fmg-n{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.fmg .fmg-d{font-size:12px;color:var(--mute)}
+.fmg .fmg-b{display:flex;gap:6px}
+.fmg button{border:1px solid var(--line);background:var(--chip);border-radius:var(--r2);padding:6px 12px;cursor:pointer;min-height:36px}
+.fmg button.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.fmg .fmg-x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:18px;line-height:1;min-height:32px;padding:4px 8px;color:var(--mute)}
+.fmg button:focus-visible,.fmg-open:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fmg-hl{outline:2px solid var(--brand)!important;outline-offset:3px;border-radius:var(--r2);scroll-margin-top:72px;scroll-margin-bottom:38vh} /* 위 고정 메뉴(52px)와 아래 안내 카드에 가리지 않게 */
+.fmg-open{margin-left:8px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;color:var(--sub);vertical-align:middle;min-height:26px}
+.fmg-open.on{border-color:var(--brand);color:var(--brand-fg);background:var(--brand-soft)}
+</style>
+<script>(function(){
+var L=(window.I18N&&window.I18N.lang)||"ko",K="fm-guide-v1",RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var T={ko:{open:"사용법",skip:"건너뛰기",next:"다음",done:"시작하기",close:"사용법 닫기",label:"전국 축제 지도 사용법",c:[
+["날짜·종류·지역으로 걸러 보세요","위 단추(오늘·이번 주·빛·먹거리·서울…)를 누르면 지도 핀과 목록이 바로 줄어들어요.","#months"],
+["핀이나 목록을 누르면 자세히 나와요","일정·요금·길찾기·근처 숙소까지. '내 일정에 담기'로 모은 축제는 이 기기에만 저장돼요.","#list"],
+["가까운 축제부터 보려면","'내 주변 순'을 누르고 위치를 허락하세요. 허락하지 않아도 날짜순으로 그대로 볼 수 있어요. 이 안내는 위 '사용법'으로 다시 봐요.","#nearbtn"]]},
+en:{open:"How to use",skip:"Skip",next:"Next",done:"Got it",close:"Close guide",label:"How to use the festival map",c:[
+["Filter by date, type and region","Tap the buttons above (Today, This week, festival types, provinces…) and the map pins and list narrow down instantly.","#months"],
+["Tap a pin or list item for details","Dates, fees, directions and nearby stays. Festivals you save to your plan stay on this device only.","#list"],
+["See what's closest first","Tap 'Nearest first' and allow location. If you don't, the list stays in date order. Reopen this guide with 'How to use' above.","#nearbtn"]]},
+zh:{open:"使用方法",skip:"跳过",next:"下一步",done:"开始",close:"关闭说明",label:"庆典地图使用方法",c:[
+["按日期·类型·地区筛选","点上方按钮（今天·本周·庆典类型·地区…），地图标记和列表会立即筛选。","#months"],
+["点地图标记或列表查看详情","日期、费用、路线和附近住宿一目了然。加入行程的庆典只保存在本设备。","#list"],
+["想先看附近的庆典","点「离我最近」并允许定位即可。不允许也能按日期查看。可随时点上方「使用方法」重看本说明。","#nearbtn"]]},
+ja:{open:"使い方",skip:"スキップ",next:"次へ",done:"はじめる",close:"使い方を閉じる",label:"祭りマップの使い方",c:[
+["日付・種類・地域で絞り込み","上のボタン（今日・今週・祭りの種類・地域…）を押すと、地図のピンと一覧がすぐ絞り込まれます。","#months"],
+["ピンや一覧を押すと詳細","日程・料金・道順・近くの宿まで。予定に追加した祭りはこの端末だけに保存されます。","#list"],
+["近い祭りから見るには","「近い順」を押して位置情報を許可してください。許可しなくても日付順で見られます。この案内は上の「使い方」でもう一度見られます。","#nearbtn"]]}}[L]||null;
+if(!T)return;
+function get(){try{return localStorage.getItem(K)}catch(e){return "1"}}
+function set(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+var box=null,i=0,hl=null,btn=document.createElement("button");
+btn.type="button";btn.className="fmg-open";btn.textContent=T.open;btn.setAttribute("aria-label",T.label);
+var bs=document.querySelector(".brand .bsub");if(bs)bs.insertAdjacentElement("afterend",btn);
+function unhl(){if(hl){hl.classList.remove("fmg-hl");hl=null}}
+function close(){unhl();set();btn.classList.remove("on");if(box){var f=box.contains(document.activeElement);box.remove();box=null;if(f)btn.focus()}}
+function draw(focus){var c=T.c[i],last=i===T.c.length-1;unhl();
+ box.innerHTML='<button type="button" class="fmg-x" aria-label="'+T.close+'">×</button><h2 id="fmg-h"></h2><p></p><div class="fmg-n"><span class="fmg-d">'+(i+1)+' / '+T.c.length+'</span><span class="fmg-b">'+(last?'':'<button type="button" class="fmg-s">'+T.skip+'</button>')+'<button type="button" class="pri fmg-g">'+(last?T.done:T.next)+'</button></span></div>';
+ box.querySelector("h2").textContent=c[0];box.querySelector("p").textContent=c[1];
+ box.querySelector(".fmg-x").onclick=close;var s=box.querySelector(".fmg-s");if(s)s.onclick=close;
+ box.querySelector(".fmg-g").onclick=function(){if(last)close();else{i++;draw(true)}};
+ var t=document.querySelector(c[2]);if(t&&t.offsetParent!==null){hl=t;t.classList.add("fmg-hl");try{t.scrollIntoView({block:"nearest",inline:"nearest",behavior:RM?"auto":"smooth"})}catch(e){}}
+ if(focus)box.querySelector(".fmg-g").focus()}
+function show(focus){if(box)return;i=0;box=document.createElement("div");box.className="fmg";box.setAttribute("role","dialog");box.setAttribute("aria-labelledby","fmg-h");document.body.appendChild(box);draw(focus)}
+btn.onclick=function(){btn.classList.remove("on");box?close():show(true)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box)close()});
+var force=/[?&]guide=1\b/.test(location.search);
+if(get()&&!force)return;
+var touched=false;function mark(){touched=true}
+["pointerdown","keydown","wheel","touchstart"].forEach(function(ev){document.addEventListener(ev,mark,{once:true,passive:true,capture:true})});
+setTimeout(function(){if(box)return;if(touched&&!force){btn.classList.add("on");return}show(false)},1500);
+})();</script>
 </body>
 </html>
