@@ -935,15 +935,15 @@ var T={ko:{more:"자세한 사용법 보기 →",open:"사용법",skip:"건너�
 ["날짜·종류·지역으로 걸러 보세요","위 단추(오늘·이번 주·빛·먹거리·서울…)를 누르면 지도 핀과 목록이 바로 줄어들어요.","#months"],
 ["핀이나 목록을 누르면 자세히 나와요","일정·요금·길찾기·근처 숙소까지. '내 일정에 담기'로 모은 축제는 이 기기에만 저장돼요.","#list"],
 ["가까운 축제부터 보려면","'내 주변 순'을 누르고 위치를 허락하세요. 허락하지 않아도 날짜순으로 그대로 볼 수 있어요. 이 안내는 위 '사용법'으로 다시 봐요.","#nearbtn"]]},
-en:{open:"How to use",skip:"Skip",next:"Next",done:"Got it",close:"Close guide",label:"How to use the festival map",c:[
+en:{more:"Full guide →",open:"How to use",skip:"Skip",next:"Next",done:"Got it",close:"Close guide",label:"How to use the festival map",c:[
 ["Filter by date, type and region","Tap the buttons above (Today, This week, festival types, provinces…) and the map pins and list narrow down instantly.","#months"],
 ["Tap a pin or list item for details","Dates, fees, directions and nearby stays. Festivals you save to your plan stay on this device only.","#list"],
 ["See what's closest first","Tap 'Nearest first' and allow location. If you don't, the list stays in date order. Reopen this guide with 'How to use' above.","#nearbtn"]]},
-zh:{open:"使用方法",skip:"跳过",next:"下一步",done:"开始",close:"关闭说明",label:"庆典地图使用方法",c:[
+zh:{more:"查看详细使用方法 →",open:"使用方法",skip:"跳过",next:"下一步",done:"开始",close:"关闭说明",label:"庆典地图使用方法",c:[
 ["按日期·类型·地区筛选","点上方按钮（今天·本周·庆典类型·地区…），地图标记和列表会立即筛选。","#months"],
 ["点地图标记或列表查看详情","日期、费用、路线和附近住宿一目了然。加入行程的庆典只保存在本设备。","#list"],
 ["想先看附近的庆典","点「离我最近」并允许定位即可。不允许也能按日期查看。可随时点上方「使用方法」重看本说明。","#nearbtn"]]},
-ja:{open:"使い方",skip:"スキップ",next:"次へ",done:"はじめる",close:"使い方を閉じる",label:"祭りマップの使い方",c:[
+ja:{more:"詳しい使い方を見る →",open:"使い方",skip:"スキップ",next:"次へ",done:"はじめる",close:"使い方を閉じる",label:"祭りマップの使い方",c:[
 ["日付・種類・地域で絞り込み","上のボタン（今日・今週・祭りの種類・地域…）を押すと、地図のピンと一覧がすぐ絞り込まれます。","#months"],
 ["ピンや一覧を押すと詳細","日程・料金・道順・近くの宿まで。予定に追加した祭りはこの端末だけに保存されます。","#list"],
 ["近い祭りから見るには","「近い順」を押して位置情報を許可してください。許可しなくても日付順で見られます。この案内は上の「使い方」でもう一度見られます。","#nearbtn"]]}}[L]||null;
@@ -958,7 +958,7 @@ function close(){unhl();set();btn.classList.remove("on");if(box){var f=box.conta
 function draw(focus){var c=T.c[i],last=i===T.c.length-1;unhl();
  box.innerHTML='<button type="button" class="fmg-x" aria-label="'+T.close+'">×</button><h2 id="fmg-h"></h2><p></p><div class="fmg-n"><span class="fmg-d">'+(i+1)+' / '+T.c.length+'</span><span class="fmg-b">'+(last?'':'<button type="button" class="fmg-s">'+T.skip+'</button>')+'<button type="button" class="pri fmg-g">'+(last?T.done:T.next)+'</button></span></div>';
  box.querySelector("h2").textContent=c[0];box.querySelector("p").textContent=c[1];
- if(last&&T.more){var a=document.createElement("a"),hu=(L==="ko"?"./":"../")+"how-to/";a.href=hu;a.target="_blank";a.rel="noopener";a.textContent=T.more;a.className="fmg-more";box.querySelector("p").appendChild(document.createTextNode(" "));box.querySelector("p").appendChild(a)} /* 12/1 자세한 사용법 쪽(한국어만, 새 탭 — 지도 상태 유지) */
+ if(last&&T.more){var a=document.createElement("a"),hu="./how-to/";a.href=hu;a.target="_blank";a.rel="noopener";a.textContent=T.more;a.className="fmg-more";box.querySelector("p").appendChild(document.createTextNode(" "));box.querySelector("p").appendChild(a)} /* 12/1 자세한 사용법 쪽(한국어만, 새 탭 — 지도 상태 유지) */
  box.querySelector(".fmg-x").onclick=close;var s=box.querySelector(".fmg-s");if(s)s.onclick=close;
  box.querySelector(".fmg-g").onclick=function(){if(last)close();else{i++;draw(true)}};
  var t=document.querySelector(c[2]);if(t&&t.offsetParent!==null){hl=t;t.classList.add("fmg-hl");try{t.scrollIntoView({block:"nearest",inline:"nearest",behavior:RM?"auto":"smooth"})}catch(e){}}
