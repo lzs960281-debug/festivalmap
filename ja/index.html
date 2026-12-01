@@ -385,9 +385,10 @@ h2.sec{margin:0}
 /* 넓은 화면: 버튼 줄(여러 줄로 감김)이 자료를 받은 뒤 채워지므로, 그 아래 칸(숫자·목록·바닥 안내)은 자료가 온 뒤에 한꺼번에 보인다(나중에 나타나는 칸은 밀림으로 세지 않음). 스크립트가 꺼져 있으면 그대로 보임 */
 @media (min-width:861px){.js .side:not(.ready)>.summary,.js .side:not(.ready)>.ltabs,.js .side:not(.ready)>.list,.js .side:not(.ready)>.foot,.js .side:not(.ready)>.nearrow{display:none}}
 /* 11/30 화면 정리(대표님 "난잡해 보인다"): 겨울 장식은 테두리(전구 줄·눈 둔덕)만, 범례·요약 카드는 접기, 전국 화면의 날짜 미확정은 작은 회색 점 */
-.snow,.wdeco .flake,.wdeco .deco{display:none!important}
-/* 11/30 패널 7차: 남은 겨울 장식(전구 줄·눈 둔덕)은 더 옅게 */
-.winter-on .wdeco{opacity:.5}
+/* 12/2 대표님 "꾸미기는 왜 없어짐" + 제미나이 회의(tmp\meeting-1201-winter-deco.md): 떨어지는 눈은 계속 끄고, 바다 쪽 소품(눈사람·트리·선물·펭귄·썰매)과 큰 눈송이 1개만 되살림. 휴대폰은 소품 2개만 */
+.snow,.wdeco .f2,.wdeco .f3{display:none!important}
+.winter-on .wdeco{opacity:.85}
+@media (max-width:860px){.wdeco .gift,.wdeco .penguin,.wdeco .sleigh{display:none!important}}
 .pdot{width:9px;height:9px;border-radius:50%;background:#8b949e;border:1.5px solid #fff;opacity:.5;box-sizing:border-box}
 .wcard .wkrow{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13.5px;padding-right:30px;margin-bottom:5px}
 .wcard .wkrow span{color:var(--ink)}.wcard .wkrow b{display:inline;font-size:17px;margin:0;font-variant-numeric:tabular-nums}
