@@ -56,25 +56,25 @@ var TT={ko:{add:"＋ 내 일정에 담기",added:"일정에 담김",tadd:"내 �
   share:"링크로 공유",ics:"캘린더 파일(.ics) 받기",print:"인쇄용 보기",clear:"모두 비우기",cfm:"내 일정을 모두 비울까요? 되돌릴 수 없어요.",nodate:"날짜 미정",
   shared:"받은 일정이에요. 내 일정에 합치면 이 기기에 저장돼요.",merge:"내 일정에 합치기",merged:"내 일정에 합쳤어요",copied:"공유 링크를 복사했어요(메모는 빠져요)",
   noics:"날짜를 넣은 항목이 없어 캘린더 파일을 만들 수 없어요",saved:"예전에 담아 둔 축제 가져오기",nosaved:"가져올 축제가 없어요",moved:"예전에 담아 둔 축제를 내 일정에 넣었어요",
-  fest:"축제",place:"장소",over12:"공유 링크에는 앞의 12개만 들어가요",unknown:"(이름을 찾지 못한 항목)"},
+  fest:"축제",place:"장소",over12:"공유 링크에는 앞의 12개만 들어가요",unknown:"(이름을 찾지 못한 항목)",grab:"끌어서 순서 바꾸기",reord:"순서를 바꿨어요"},
  en:{add:"+ Add to my plan",added:"In my plan",tadd:"Added to my plan",tdup:"Already in my plan",full:"Up to 40 items",blocked:"Storage is blocked in this browser",
   empty:"Nothing here yet. Tap '+ Add to my plan' on a festival page.",date:"Date",time:"Time",memo:"Note",up:"Move up",down:"Move down",del:"Remove",route:"Directions",
   share:"Share link",ics:"Download calendar (.ics)",print:"Print view",clear:"Clear all",cfm:"Clear your whole plan? This cannot be undone.",nodate:"No date",
   shared:"This is a shared plan. Merge it to save it on this device.",merge:"Merge into my plan",merged:"Merged into my plan",copied:"Link copied (notes are not included)",
   noics:"Add a date to at least one item first",saved:"Bring in festivals you kept earlier",nosaved:"Nothing to bring in",moved:"Festivals you kept earlier are now in your plan",
-  fest:"Festival",place:"Place",over12:"Only the first 12 items go into the link",unknown:"(unknown item)"},
+  fest:"Festival",place:"Place",over12:"Only the first 12 items go into the link",unknown:"(unknown item)",grab:"Drag to reorder",reord:"Order changed"},
  ja:{add:"＋ マイ日程に追加",added:"日程に追加済み",tadd:"マイ日程に追加しました",tdup:"すでにマイ日程にあります",full:"最大40件まで追加できます",blocked:"このブラウザでは保存できません",
   empty:"まだ何もありません。祭りのページで「＋ マイ日程に追加」を押してください。",date:"日付",time:"時間",memo:"メモ",up:"上へ",down:"下へ",del:"削除",route:"経路",
   share:"リンクで共有",ics:"カレンダー(.ics)を保存",print:"印刷用表示",clear:"すべて消去",cfm:"マイ日程をすべて消去しますか?元に戻せません。",nodate:"日付未定",
   shared:"共有された日程です。統合するとこの端末に保存されます。",merge:"マイ日程に統合",merged:"統合しました",copied:"リンクをコピーしました(メモは含まれません)",
   noics:"日付のある項目がありません",saved:"以前選んだ祭りを取り込む",nosaved:"取り込む祭りがありません",moved:"以前選んだ祭りをマイ日程に入れました",
-  fest:"祭り",place:"場所",over12:"リンクには最初の12件のみ入ります",unknown:"(不明な項目)"},
+  fest:"祭り",place:"場所",over12:"リンクには最初の12件のみ入ります",unknown:"(不明な項目)",grab:"ドラッグで並べ替え",reord:"順番を変えました"},
  zh:{add:"＋ 加入我的行程",added:"已加入行程",tadd:"已加入我的行程",tdup:"已在我的行程中",full:"最多可加入40项",blocked:"此浏览器无法保存",
   empty:"还没有内容。请在庆典页面点击“＋ 加入我的行程”。",date:"日期",time:"时间",memo:"备注",up:"上移",down:"下移",del:"移除",route:"路线",
   share:"通过链接分享",ics:"下载日历(.ics)",print:"打印视图",clear:"全部清空",cfm:"确定清空全部行程吗?无法恢复。",nodate:"日期未定",
   shared:"这是分享的行程。合并后会保存在本设备。",merge:"合并到我的行程",merged:"已合并",copied:"已复制链接(不含备注)",
   noics:"没有填写日期的项目",saved:"导入以前选好的庆典",nosaved:"没有可导入的庆典",moved:"已把以前选好的庆典加入我的行程",
-  fest:"庆典",place:"地点",over12:"链接只包含前12项",unknown:"(未知项目)"}};
+  fest:"庆典",place:"地点",over12:"链接只包含前12项",unknown:"(未知项目)",grab:"拖动调整顺序",reord:"已调整顺序"}};
 var T=TT[LANG]||TT.ko;
 var K="fm-plan",MAX=40;
 function clean(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f\u007f<>]/g,"").slice(0,n||80)}
@@ -147,6 +147,35 @@ function ics(P){var rows=P.filter(function(x){return okd(x.d)});if(!rows.length)
       L.push("DTSTART:"+z(s0),"DTEND:"+z(s0+36e5))}else L.push("DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+nx);
     L.push("SUMMARY:"+esc(x.n));if(x.m)L.push("DESCRIPTION:"+esc(x.m));L.push("TRANSP:TRANSPARENT","END:VEVENT")});
   L.push("END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
+/* 12/1 대표님 '마우스로 끌어서 순서 바꾸기': 손잡이(⠿)만 끈다(입력칸·링크는 그대로). Pointer Events 로 마우스·터치·펜 하나로.
+   6px 넘게 움직여야 시작, 놓으면 저장. Esc·pointercancel·창 blur 는 취소. 목록·화면 끝에서 자동 스크롤. 키보드·화면 읽기는 ↑↓ 단추. */
+function reord(from,to){var Q=get();if(from===to||from<0||from>=Q.length||to<0||to>=Q.length)return false;Q.splice(to,0,Q.splice(from,1)[0]);if(!put(Q)){toast(T.blocked);return false}toast(T.reord);return true}
+function dragSort(ol,done){var items=[].slice.call(ol.children),D=null;if(items.length<2)return;
+  items.forEach(function(li,i){li.classList.add("dg-on");var h=el("span",{cls:"dgh","aria-hidden":"true",title:T.grab},"⠿");li.insertBefore(h,li.firstChild);
+    h.addEventListener("pointerdown",function(e){if(D||(e.pointerType==="mouse"&&e.button!==0))return;e.preventDefault();begin(e,h,li,i)})});
+  function otop(){return ol.getBoundingClientRect().top}
+  function begin(e,h,li,f){var t0=otop(),R=items.map(function(x){var r=x.getBoundingClientRect();return {t:r.top-t0,h:r.height}}),gp=Math.max(0,R[1].t-R[0].t-R[0].h);
+    D={h:h,li:li,f:f,to:f,id:e.pointerId,y0:e.clientY-t0,y:e.clientY,on:false,R:R,st:R[f].h+gp,v:0,tm:0,sc:ol.closest(".fmd-body")};
+    try{h.setPointerCapture(e.pointerId)}catch(x){}
+    h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",cancel);G.addEventListener("blur",cancel);document.addEventListener("keydown",key,true)}
+  function mv(e){if(!D||e.pointerId!==D.id)return;D.y=e.clientY;
+    if(!D.on){if(Math.abs(D.y-otop()-D.y0)<6)return;D.on=true;document.documentElement.classList.add("dg-busy");D.li.classList.add("dg-cur");items.forEach(function(x){if(x!==D.li)x.classList.add("dg-sib")})}
+    paint();auto()}
+  function paint(){var R=D.R,f=D.f,last=R[R.length-1],dy=Math.max(-R[f].t,Math.min(last.t+last.h-R[f].t-R[f].h,D.y-otop()-D.y0)),tp=R[f].t+dy,bt=tp+R[f].h,to=f,k;   /* 위로 갈 땐 끄는 항목 윗변, 아래로 갈 땐 아랫변이 이웃 가운데를 넘으면 자리 바꿈(끝까지 끌면 맨 위·맨 아래가 확실히 됨) */
+    for(k=f+1;k<R.length;k++)if(bt>R[k].t+R[k].h/2)to=k;
+    for(k=f-1;k>=0;k--)if(tp<R[k].t+R[k].h/2)to=k;
+    D.to=to;D.li.style.transform="translateY("+dy+"px)";
+    items.forEach(function(x,k){if(x===D.li)return;var s=k>f&&k<=to?-D.st:k<f&&k>=to?D.st:0;x.style.transform=s?"translateY("+s+"px)":""})}
+  function auto(){var a=0,b=G.innerHeight,y=D.y,v=0;if(D.sc){var r=D.sc.getBoundingClientRect();a=r.top;b=r.bottom}
+    if(y<a+48)v=-Math.min(16,(a+48-y)/3);else if(y>b-48)v=Math.min(16,(y-b+48)/3);D.v=v;
+    if(v&&!D.tm)D.tm=setInterval(function(){if(!D||!D.v){if(D){clearInterval(D.tm);D.tm=0}return}if(D.sc)D.sc.scrollTop+=D.v;else G.scrollBy(0,D.v);paint()},16)}
+  function stop(ok){if(!D)return;var d=D;D=null;clearInterval(d.tm);d.h.removeEventListener("pointermove",mv);d.h.removeEventListener("pointerup",up);d.h.removeEventListener("pointercancel",cancel);
+    G.removeEventListener("blur",cancel);document.removeEventListener("keydown",key,true);try{d.h.releasePointerCapture(d.id)}catch(x){}
+    document.documentElement.classList.remove("dg-busy");items.forEach(function(x){x.style.transform="";x.classList.remove("dg-sib","dg-cur")});
+    if(ok&&d.on&&d.to!==d.f)done(d.f,d.to)}
+  function up(e){if(D&&e.pointerId===D.id)stop(true)}
+  function cancel(){stop(false)}
+  function key(e){if(D&&e.key==="Escape"){e.preventDefault();e.stopPropagation();stop(false)}}}
 function render(){var box=document.getElementById("fm-plan");if(!box)return;var P=get();box.textContent="";
   if(!P.length){box.appendChild(el("p",{cls:"note"},T.empty));return}
   var ol=el("ol",{cls:"plist"});P.forEach(function(x,i){var li=el("li",{cls:"pitem"}),top=el("div",{cls:"ptop"});
@@ -163,7 +192,7 @@ function render(){var box=document.getElementById("fm-plan");if(!box)return;var 
     var mu=mapUrl(x);if(mu){var a=el("a",{cls:"btn",href:mu,target:"_blank",rel:"noopener"},T.route);act.appendChild(a)}
     btn(T.del,function(){var Q=get().filter(function(y){return y.id!==x.id});if(!put(Q)){toast(T.blocked);return}render();sync()}).setAttribute("aria-label",(x.n||"")+" "+T.del);
     li.appendChild(act);ol.appendChild(li)});
-  box.appendChild(ol)}
+  box.appendChild(ol);dragSort(ol,function(f,t){if(reord(f,t)){render();sync()}})}
 function move(i,dlt){var Q=get(),j=i+dlt;if(i<0||i>=Q.length||j<0||j>=Q.length)return;var t=Q[i];Q[i]=Q[j];Q[j]=t;if(!put(Q)){toast(T.blocked);return}render();
   var bs=document.querySelectorAll("#fm-plan .pitem")[j];if(bs){var b=bs.querySelectorAll(".pact button")[dlt<0?0:1];if(b&&!b.disabled)b.focus();else if(bs.querySelector("button:not([disabled])"))bs.querySelector("button:not([disabled])").focus()}}
 function tools(){var t=document.getElementById("fm-plan-tools");if(!t)return;t.textContent="";
@@ -209,6 +238,8 @@ function dcss(){if(document.getElementById("fmd-css")||!document.head)return;var
   ".fmd button[disabled]{opacity:.4;cursor:default}.fmd .fx{font-size:22px;border:0}.fmd-body{overflow:auto;flex:1}.fmd-l{list-style:none;margin:0;padding:8px 12px}.fmd-l li{border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 10px;margin:0 0 8px}.fmd-l li.nw{outline:2px solid var(--accent,#c2410c)}"+
   ".fmd-l b,.fmd-l .nm{display:block;font-size:15px;word-break:keep-all}.fmd-l small{display:block;color:var(--sub,#555);font-size:13px;margin:2px 0 6px}.fmd-r{display:flex;gap:6px;flex-wrap:wrap}"+
   ".fmd-ft{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line,#ddd)}.fmd-ft .pri{background:var(--ink,#111);color:var(--panel,#fff);border-color:var(--ink,#111)}.fmd-note{width:100%;margin:0;color:var(--sub,#555);font-size:12px}.fmd-e{padding:16px;margin:0;color:var(--sub,#555)}"+
+  ".dg-on{position:relative;padding-left:40px!important}.dgh{position:absolute;left:0;top:0;bottom:0;width:32px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--sub,#777);font-size:20px;line-height:1;border-radius:10px 0 0 10px;border-right:1px dashed var(--line,#ddd)}.dgh:hover{background:rgba(127,127,127,.12);color:var(--ink,#111)}"+
+  ".dg-sib{transition:transform .15s ease}.dg-cur{z-index:5;box-shadow:0 10px 28px rgba(0,0,0,.25);outline:2px solid var(--accent,#c2410c);background:var(--panel,#fff)}html.dg-busy,html.dg-busy *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}"+
   "@media (max-width:640px){.fmd{top:auto;left:0;width:100%;max-height:72vh;border-left:0;border-top:1px solid var(--line,#ddd);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18)}}";
   document.head.appendChild(s)}
 var DW=null,DBG=null,OPENER=null,NEWID="";
@@ -236,7 +267,7 @@ function drawList(focusSel){if(!DW)return;var box=DW.querySelector(".fmd-body"),
     function b(lab,aria,fn,dis,key){var k=el("button",{type:"button","aria-label":aria,"data-k":key+i},lab);if(dis)k.disabled=true;k.addEventListener("click",fn);r.appendChild(k)}
     b("↑",(x.n||"")+" "+T.up,function(){dmove(i,-1)},i===0,"u");b("↓",(x.n||"")+" "+T.down,function(){dmove(i,1)},i===P.length-1,"d");
     b(T.del,(x.n||"")+" "+T.del,function(){var Q=get().filter(function(y){return y.id!==x.id});if(!put(Q)){toast(T.blocked);return}after('[data-k="x'+Math.min(i,Q.length-1)+'"]')},false,"x");
-    li.appendChild(r);ol.appendChild(li)});box.appendChild(ol)}
+    li.appendChild(r);ol.appendChild(li)});box.appendChild(ol);dragSort(ol,function(f,t){if(reord(f,t))after(null)})}
   if(focusSel){var f=DW.querySelector(focusSel);if(f&&!f.disabled)f.focus();else DW.querySelector(".fx").focus()}}
 function dmove(i,d){var Q=get(),j=i+d;if(i<0||i>=Q.length||j<0||j>=Q.length)return;var t=Q[i];Q[i]=Q[j];Q[j]=t;if(!put(Q)){toast(T.blocked);return}
   after('[data-k="'+(d<0?"u":"d")+j+'"]:not([disabled]),[data-k="'+(d<0?"d":"u")+j+'"]')}
