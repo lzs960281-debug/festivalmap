@@ -241,6 +241,32 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828029/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-3576410@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270201
+SUMMARY:광복로 겨울빛 트리축제
+LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
+ )
+URL:https://festivalmap.kr/festival/kto-3576410/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3576410/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-2915307@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261207
+SUMMARY:유성온천 크리스마스축제
+LOCATION:대전 유성구 대전광역시 유성구 어은로 27 (봉명동
+ )
+URL:https://festivalmap.kr/festival/kto-2915307/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2915307/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-07@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261205
@@ -275,19 +301,6 @@ LOCATION:경기 의정부시 행복로 동부치안센터 앞 광장·민
 URL:https://festivalmap.kr/festival/nv-08/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-08/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:kto-4088149@festivalmap.kr
-DTSTAMP:20261203T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:발코니 뮤직쇼 앤 스트릿 페스타
-LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
- )
-URL:https://festivalmap.kr/festival/kto-4088149/
-DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4088149/\n
- 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -378,6 +391,45 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2515174/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-2930662@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:부안 설(雪)숭어축제
+LOCATION:전북 부안군 전북특별자치도 부안군 부안읍 서외
+ 리
+URL:https://festivalmap.kr/festival/kto-2930662/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2930662/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-4181939@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:춤춤5：Together
+LOCATION:서울 중구 서울특별시 중구 퇴계로34길 28 (필동2가
+ )
+URL:https://festivalmap.kr/festival/kto-4181939/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4181939/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-4088149@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:발코니 뮤직쇼 앤 스트릿 페스타
+LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
+ )
+URL:https://festivalmap.kr/festival/kto-4088149/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4088149/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-3352452@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261212
@@ -454,6 +506,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4181749/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-2828431@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261228
+SUMMARY:한강페스티벌
+LOCATION:서울 영등포구 서울시 영등포구 여의도동 8
+URL:https://festivalmap.kr/festival/kto-2828431/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-2641128@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -488,6 +552,18 @@ SUMMARY:포천백운계곡 동장군축제
 LOCATION:경기 포천시 경기도 포천시 이동면 포화로 259
 URL:https://festivalmap.kr/festival/kto-2802702/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2802702/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-3067459@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:대천겨울바다사랑축제
+LOCATION:충남 보령시 충청남도 보령시 고잠2길 55 (신흑동)
+URL:https://festivalmap.kr/festival/kto-3067459/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3067459/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT

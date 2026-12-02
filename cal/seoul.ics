@@ -95,6 +95,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2515174/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-4181939@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:춤춤5：Together
+LOCATION:서울 중구 서울특별시 중구 퇴계로34길 28 (필동2가
+ )
+URL:https://festivalmap.kr/festival/kto-4181939/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4181939/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-39@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -104,6 +117,18 @@ LOCATION:서울 용산구 국립중앙박물관
 URL:https://festivalmap.kr/festival/sm3-39/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-39/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-2828431@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261228
+SUMMARY:한강페스티벌
+LOCATION:서울 영등포구 서울시 영등포구 여의도동 8
+URL:https://festivalmap.kr/festival/kto-2828431/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

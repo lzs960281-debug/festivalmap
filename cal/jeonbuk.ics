@@ -33,6 +33,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-03/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-2930662@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:부안 설(雪)숭어축제
+LOCATION:전북 부안군 전북특별자치도 부안군 부안읍 서외
+ 리
+URL:https://festivalmap.kr/festival/kto-2930662/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2930662/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-4178087@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261218

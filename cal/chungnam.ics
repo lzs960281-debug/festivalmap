@@ -20,6 +20,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1139979/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-3067459@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:대천겨울바다사랑축제
+LOCATION:충남 보령시 충청남도 보령시 고잠2길 55 (신흑동)
+URL:https://festivalmap.kr/festival/kto-3067459/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3067459/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nv-19@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261231

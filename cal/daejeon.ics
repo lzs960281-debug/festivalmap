@@ -32,6 +32,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-06/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-2915307@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261207
+SUMMARY:유성온천 크리스마스축제
+LOCATION:대전 유성구 대전광역시 유성구 어은로 27 (봉명동
+ )
+URL:https://festivalmap.kr/festival/kto-2915307/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2915307/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-07@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261205

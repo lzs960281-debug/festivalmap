@@ -33,10 +33,23 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/haeundae-light/\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-3576410@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270201
+SUMMARY:광복로 겨울빛 트리축제
+LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
+ )
+URL:https://festivalmap.kr/festival/kto-3576410/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3576410/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-4088149@festivalmap.kr
 DTSTAMP:20261203T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:발코니 뮤직쇼 앤 스트릿 페스타
 LOCATION:부산 중구 부산광역시 중구 광복로 72-1 (광복동2가
  )
