@@ -49,6 +49,7 @@ a{color:var(--focus)}
 h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.3}
 .langsel{flex:none;height:32px;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line-control);border-radius:var(--r1);padding:0 6px;cursor:pointer}
 .lead{margin:8px 0 0;color:var(--sub);font-size:13.5px;line-height:1.55;word-break:keep-all}
+.srcline{margin:3px 0 0;color:var(--mute);font-size:11.5px;line-height:1.45;word-break:keep-all}
 .search{display:block;margin-top:12px;position:relative}
 .search input{width:100%;height:40px;border:1px solid var(--line-control);background:var(--panel);color:var(--ink);border-radius:var(--r1);padding:0 12px 0 36px;font-size:14.5px}
 .search input::placeholder{color:var(--mute)}
@@ -444,7 +445,7 @@ h2.sec{margin:0}
  <aside class="side">
   <div class="top">
    <div class="brand"><h1 class="vh">전국 축제 지도</h1><span class="bsub">축제 찾기</span><select class="langsel" id="langsel" aria-label="언어 선택 (Language)"><option value="./" selected>한국어</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option></select></div>
-   <p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p>
+   <p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p><p class="srcline" id="srcline">정보 출처: 한국관광공사·각 지자체·축제 공식 안내 · 마지막 갱신 2026-12-03</p>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="축제·지역 검색 (예: 강원, 해맞이)"></label>
   </div>
   <div class="chips" id="months"></div>
