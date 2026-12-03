@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://festivalmap.kr/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/haeundae-light/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/festival/sm-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/festival/sm2-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/festival/sm2-29/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/festival/sm2-31/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/sm3-01/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/sm3-02/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/sm3-03/</loc><lastmod>2026-12-01</lastmod></url>
@@ -40,6 +44,7 @@
 <url><loc>https://festivalmap.kr/festival/kto-3049823/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/kto-2785797/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/kto-3437916/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://festivalmap.kr/festival/kto-386053/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/kto-2802702/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/kto-3545306/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://festivalmap.kr/festival/kto-3432658/</loc><lastmod>2026-12-01</lastmod></url>
@@ -171,6 +176,18 @@
 <url><loc>https://festivalmap.kr/en/festival/nv-17/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/ja/festival/nv-17/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/zh/festival/nv-17/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/en/festival/sm-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/ja/festival/sm-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/zh/festival/sm-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/en/festival/sm2-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/ja/festival/sm2-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/zh/festival/sm2-28/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/en/festival/sm2-29/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/ja/festival/sm2-29/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/zh/festival/sm2-29/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/en/festival/sm2-31/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/ja/festival/sm2-31/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://festivalmap.kr/zh/festival/sm2-31/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/en/festival/sm3-01/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/ja/festival/sm3-01/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://festivalmap.kr/zh/festival/sm3-01/</loc><lastmod>2026-12-03</lastmod></url>
