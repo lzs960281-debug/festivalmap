@@ -33,4 +33,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-674023/\n가
  기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:kto-386053@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270201
+SUMMARY:평창송어축제
+LOCATION:강원 평창군 강원특별자치도 평창군 진부면 경강
+ 로 3562
+URL:https://festivalmap.kr/festival/kto-386053/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-386053/\n가
+ 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

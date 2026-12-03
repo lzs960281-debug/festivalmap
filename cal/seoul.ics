@@ -58,6 +58,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4178037/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm2-28@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270111
+SUMMARY:서울라이트 광화문
+LOCATION:서울 종로구 광화문 및 광화문광장 북측
+URL:https://festivalmap.kr/festival/sm2-28/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-28/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-3035607@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -67,6 +79,18 @@ LOCATION:서울 종로구 서울특별시 종로구 세종대로 지하172
  (세종로)
 URL:https://festivalmap.kr/festival/kto-3035607/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3035607/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-1095732@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270201
+SUMMARY:서울빛초롱축제
+LOCATION:서울 중구 청계천 일대(청계광장 분수대~삼일교)
+URL:https://festivalmap.kr/festival/kto-1095732/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1095732/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -108,6 +132,31 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4181939/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm2-29@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270101
+SUMMARY:서울라이트 DDP 겨울
+LOCATION:서울 중구 동대문디자인플라자(DDP) 전면부 및 일
+ 대
+URL:https://festivalmap.kr/festival/sm2-29/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-29/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-28@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270210
+SUMMARY:서울광장 스케이트장
+LOCATION:서울 중구 서울광장 일대
+URL:https://festivalmap.kr/festival/sm-28/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-28/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-39@festivalmap.kr
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -129,6 +178,19 @@ LOCATION:서울 영등포구 서울시 영등포구 여의도동 8
 URL:https://festivalmap.kr/festival/kto-2828431/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm2-31@festivalmap.kr
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:로맨틱 한강 크리스마스 마켓
+LOCATION:서울 광진구 뚝섬한강공원 한강플플(자벌레) 및 
+ 청담대교 하부
+URL:https://festivalmap.kr/festival/sm2-31/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-31/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
