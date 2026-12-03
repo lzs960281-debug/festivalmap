@@ -44,6 +44,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-19/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-140682@festivalmap.kr
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:서천 마량진항 해넘이 해돋이 행사
+LOCATION:충남 서천군 충청남도 서천군 서면 서인로 58
+URL:https://festivalmap.kr/festival/kto-140682/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-140682/\n가
+ 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-2531702@festivalmap.kr
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270120

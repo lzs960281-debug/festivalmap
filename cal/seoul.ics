@@ -181,6 +181,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-4185183@festivalmap.kr
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261224
+SUMMARY:2026 소공인 페스타
+LOCATION:서울 강남구 서울특별시 강남구 남부순환로 3104 (
+ 대치동)
+URL:https://festivalmap.kr/festival/kto-4185183/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4185183/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm2-31@festivalmap.kr
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261224

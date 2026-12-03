@@ -215,6 +215,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4153641/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-4185155@festivalmap.kr
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 강릉 로컬 푸드 팝업스토어
+LOCATION:강원 강릉시 강원특별자치도 강릉시 성남동 109-1
+URL:https://festivalmap.kr/festival/kto-4185155/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4185155/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-3522322@festivalmap.kr
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261204
@@ -567,6 +579,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-4185183@festivalmap.kr
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261224
+SUMMARY:2026 소공인 페스타
+LOCATION:서울 강남구 서울특별시 강남구 남부순환로 3104 (
+ 대치동)
+URL:https://festivalmap.kr/festival/kto-4185183/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4185183/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm2-31@festivalmap.kr
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -676,6 +701,18 @@ SUMMARY:간절곶 해맞이
 LOCATION:울산 울주군 울산광역시 울주군 서생면 대송리
 URL:https://festivalmap.kr/festival/kto-141375/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-141375/\n가
+ 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-140682@festivalmap.kr
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:서천 마량진항 해넘이 해돋이 행사
+LOCATION:충남 서천군 충청남도 서천군 서면 서인로 58
+URL:https://festivalmap.kr/festival/kto-140682/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-140682/\n가
  기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
