@@ -707,7 +707,7 @@ function inMonthType(f){
  if(conf==="ok"&&f.date_unconfirmed||conf==="tbd"&&!f.date_unconfirmed)return false;
  if(free&&!f.free)return false;
  if(savedOnly&&!SAVED.has(f.id))return false;if(sharedOnly&&SHARED&&!SHARED.has(f.id))return false; /* 11/29 '무료만': 요금이 무료로 확인된 축제만(빌드에서 free 표시) */
- if(q){/* 12/4 패널: 낱말마다 따로 찾기('부산 빛'), 칸 사이를 이어 붙이지 않음('정동진'+'해맞이'→'진해' 오탐 방지) */const hay=[f.name,f.region,f.city,f.place,f.type,f.summary,f.name_ko,LANG==="ko"?"":tReg(f.region),LANG==="ko"?"":tType(f.type)].map(x=>(x||"").replace(/\s/g,"").toLowerCase()).join("|");if(!q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false}
+ if(q){/* 12/4 패널: 낱말마다 따로 찾기('부산 빛'), 칸 사이를 이어 붙이지 않음('정동진'+'해맞이'→'진해' 오탐 방지) */const hay=[f.name,f.region,f.city,f.place,f.type,f.summary,f.name_ko,LANG==="ko"?"":tReg(f.region),LANG==="ko"?"":tType(f.type)].map(x=>(x||"").toLowerCase()).join("|"),hayN=hay.replace(/\s/g,"");/* 띄어쓰기 없이 붙여 쓴 검색어(해운대빛축제)는 3글자 이상일 때만 붙인 본문과 맞춰 봄('진해' 같은 두 글자 오탐 방지) */if(!q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w)||(w.length>=3&&hayN.includes(w))))return false}
  return true}
 function visible(){return ALL.filter(f=>inMonthType(f)&&(!region||f.region===region)&&(!gu||f.city===gu))}
 function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}${f.date_unconfirmed?" tbd":""}" style="background:${css(f.type)||css("기타")}"><i style="color:${ink(f.type)}">${gly(f.type)}</i></div>`})}
