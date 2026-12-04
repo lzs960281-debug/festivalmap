@@ -707,7 +707,7 @@ function inMonthType(f){
  if(conf==="ok"&&f.date_unconfirmed||conf==="tbd"&&!f.date_unconfirmed)return false;
  if(free&&!f.free)return false;
  if(savedOnly&&!SAVED.has(f.id))return false;if(sharedOnly&&SHARED&&!SHARED.has(f.id))return false; /* 11/29 '무료만': 요금이 무료로 확인된 축제만(빌드에서 free 표시) */
- if(q){const hay=(f.name+f.region+f.city+f.place+f.type+f.summary+(f.name_ko||"")+(LANG==="ko"?"":tReg(f.region)+tType(f.type))).replace(/\s/g,"").toLowerCase();if(!hay.includes(q))return false}
+ if(q){/* 12/4 패널: 낱말마다 따로 찾기('부산 빛'), 칸 사이를 이어 붙이지 않음('정동진'+'해맞이'→'진해' 오탐 방지) */const hay=[f.name,f.region,f.city,f.place,f.type,f.summary,f.name_ko,LANG==="ko"?"":tReg(f.region),LANG==="ko"?"":tType(f.type)].map(x=>(x||"").replace(/\s/g,"").toLowerCase()).join("|");if(!q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false}
  return true}
 function visible(){return ALL.filter(f=>inMonthType(f)&&(!region||f.region===region)&&(!gu||f.city===gu))}
 function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}${f.date_unconfirmed?" tbd":""}" style="background:${css(f.type)||css("기타")}"><i style="color:${ink(f.type)}">${gly(f.type)}</i></div>`})}
@@ -722,7 +722,7 @@ function draw(){
  let yn="";if(/^y\d{4}$/.test(month)){const m0=month;month="all";const nU=ALL.filter(f=>f.date_unconfirmed&&inMonthType(f)&&(!region||f.region===region)&&(!gu||f.city===gu)).length;month=m0; /* 미확정 수는 다른 조건(종류·무료·검색·지역)은 그대로 둔 채 센다 */
   yn=`<p class="yrnote">${(XT.yr_note||"").replace(/\{y\}/g,month.slice(1))}${nU?((nU===1&&XT.yr_more1)||XT.yr_more||"").replace("{n}",nU):""}</p>`}
  const head=yn+(region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)+(gu?" "+gu:"")})}<button type="button" class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`);
- if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
+ if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${q?t("검색어에 맞는 축제가 없어요.<br>오타·띄어쓰기를 확인하거나 시·도 이름으로 찾아보세요. 이 지도는 이번 겨울 축제를 모아서, 이미 끝난 축제나 다른 계절 축제는 없을 수 있어요.")+`<br><button type=\"button\" class=\"clear\" id=\"clearQ\">${t("검색어 지우기")}</button>`:t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const cq=document.getElementById("clearQ");cq&&(cq.onclick=()=>{const qi=document.getElementById("q");qi.value="";q="";draw();qi.focus()});const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
  L2.innerHTML=head+groups.map(([k,t])=>{const G=V.filter(f=>status(f)[0]===k).sort((a,b)=>me?kmOf(a)-kmOf(b):a.start.localeCompare(b.start));if(!G.length)return"";
   return `<h2 class="sec">${t} · ${G.length}</h2>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}${f.date_unconfirmed?" tbd":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico dot" style="background:${css(f.type)}" aria-hidden="true"></div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span></h3><div class="meta"><span class="tname">${tType(f.type)}</span> · ${span(f)} · ${tReg(f.region)} ${f.city}${me?` · <span class="km">${(d=>d<1?"<1km":d<10?d.toFixed(1)+"km":Math.round(d)+"km")(kmOf(f))}</span>`:""}</div>${f.last_held?`<div class="meta last">${f.last_held}</div>`:""}</div></div>`}).join("")}).join("");
  const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
@@ -822,7 +822,7 @@ function rgChips(){const R=document.getElementById("rgns"),G=document.getElement
 /* 옆으로 밀리는 버튼 줄: 오른쪽에 더 있으면 끝을 흐리게 */
 function chipFade(){["months","types","rgns","gus"].forEach(id=>{const e=document.getElementById(id);e&&e.classList.toggle("ovf",e.scrollLeft+e.clientWidth<e.scrollWidth-2)})}
 ["months","types","rgns","gus"].forEach(id=>document.getElementById(id).addEventListener("scroll",chipFade,{passive:true}));addEventListener("resize",chipFade);
-document.getElementById("q").oninput=e=>{q=e.target.value.replace(/\s/g,"").toLowerCase();setTab("list");draw()};
+document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();setTab("list");draw()};
 addEventListener("resize",placeMap);
 {const nb=document.getElementById("nearbtn"),nm=document.getElementById("nearmsg");
  nb.onclick=()=>{if(me){me=null;if(meMk){map.removeLayer(meMk);meMk=null}nb.classList.remove("on");nb.setAttribute("aria-pressed","false");nm.textContent="";draw();return}
