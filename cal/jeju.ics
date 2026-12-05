@@ -7,4 +7,16 @@ X-WR-CALNAME:전국 축제 지도 · 제주
 X-WR-TIMEZONE:Asia/Seoul
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:sm3-30@festivalmap.kr
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 제주 북케이션 위크
+LOCATION:제주 서귀포시 제주국제컨벤션센터 2센터
+URL:https://festivalmap.kr/festival/sm3-30/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-30/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
