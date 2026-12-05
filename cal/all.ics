@@ -618,6 +618,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-31/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm3-15@festivalmap.kr
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261226
+SUMMARY:담양 산타축제
+LOCATION:전남 담양군 메타세쿼이아랜드 일원
+URL:https://festivalmap.kr/festival/sm3-15/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-15/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-2641128@festivalmap.kr
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261224
