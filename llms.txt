@@ -1,0 +1,26 @@
+# 전국 축제 지도 (festivalmap.kr)
+
+> 대한민국 전국의 지역 축제를 지도와 날짜로 찾는 사이트. 지금 열리고 있거나 날짜가 정해진 축제의 기간·장소·요금·운영 시간·공식 출처를 정리한다. 한국어가 기본이고 영어·일본어·중국어 쪽이 있다.
+
+## 자료 출처
+- 축제 일정: 한국관광공사 TourAPI에 등록된 정보, 주최 측·지방자치단체 공식 발표. 쪽마다 출처와 확인한 날짜를 적는다.
+- 날씨: 기상청 예보.
+- 날짜가 공식 발표되지 않은 축제는 '미확정'으로 표시하고 검색 색인에서 뺀다.
+
+## 갱신
+- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다.
+
+## 주요 목록 쪽
+- [지도(첫 화면)](https://festivalmap.kr/)
+- [이번 주말 축제](https://festivalmap.kr/weekend/)
+- [2026년 12월 축제](https://festivalmap.kr/month/2026-12/)
+- [2027년 1월 축제](https://festivalmap.kr/month/2027-01/)
+- [지역별 축제](https://festivalmap.kr/region/)
+- [주제별 축제](https://festivalmap.kr/theme/)
+- [축제 가이드](https://festivalmap.kr/guide/)
+- [사이트 소개](https://festivalmap.kr/about/)
+- [편집 원칙·정정 정책](https://festivalmap.kr/editorial/)
+- [English](https://festivalmap.kr/en/) · [日本語](https://festivalmap.kr/ja/) · [中文](https://festivalmap.kr/zh/)
+
+## 전체 주소
+- 사이트맵: https://festivalmap.kr/sitemap.xml
