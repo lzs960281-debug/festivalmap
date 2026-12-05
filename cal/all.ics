@@ -131,6 +131,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3437916/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm2-33@festivalmap.kr
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20270213
+SUMMARY:양천 비체나라 페스티벌
+LOCATION:서울 양천구 오목공원·가로공원·해누리 분수광
+ 장
+URL:https://festivalmap.kr/festival/sm2-33/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-33/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-06@festivalmap.kr
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261127
@@ -212,6 +225,18 @@ LOCATION:강원 강릉시 강원특별자치도 강릉시 성남동 109-1
 URL:https://festivalmap.kr/festival/kto-4185155/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4185155/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm2-32@festivalmap.kr
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261228
+SUMMARY:강남 미디어 윈터페스타
+LOCATION:서울 강남구 삼성역(무역센터) 5번 출구 일대
+URL:https://festivalmap.kr/festival/sm2-32/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-32/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
