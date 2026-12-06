@@ -436,6 +436,16 @@ h2.sec{margin:0}
 .chip{min-width:44px;justify-content:center}
 }
 @media (max-width:480px){.gnav a{padding-left:10px;padding-right:10px;margin:0 -5px}}
+/* 12/6 총괄 ④ '곧 끝나요' 카드 한 단계 더(사실만): 종류 그림을 크게 깐 띠, 마감 하루 안은 빨간 알약, 아래에 종류 이름 */
+.srow .scard2 .sc-top{height:72px;overflow:hidden;background:var(--c);background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.18))}
+.srow .scard2 .sc-wm{position:absolute;right:-6px;bottom:-22px;font-size:76px;line-height:1;font-weight:900;color:rgba(255,255,255,.22);pointer-events:none}
+.srow .scard2 .sc-wm svg{width:78px;height:78px;opacity:.28}
+.srow .scard2 .sc-ico,.srow .scard2 .sc-dd{position:relative;z-index:1}
+.srow .scard2 .sc-ico{width:42px;height:42px;background:rgba(255,255,255,.94);box-shadow:0 2px 6px rgba(0,0,0,.18);color:var(--c)!important;filter:saturate(1.2) brightness(.85)}
+.srow .scard2.sc-hot .sc-dd{background:#c62828;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.25)}
+.srow .scard2 .sc-b{flex:1;grid-template-rows:auto auto auto 1fr}
+.srow .scard2 .sc-ty{align-self:end;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sub);padding-top:6px;border-top:1px dashed var(--line);margin-top:2px}
+.srow .scard2 .sc-ty i{width:8px;height:8px;border-radius:50%;flex:none}
 /* 12/5 대표님 "이쁘게·눈길 끌게"(회의 tmp/meeting-1205-fm-hook 1·2차): 겨울 밤 띠 카드·D-n/무료 배지·곧 끝나요 카드 */
 .hook{position:relative;overflow:hidden;margin:10px 0 0;padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,#13264a 0%,#1d3d70 58%,#2a5a92 100%);color:#fff;box-shadow:0 6px 18px rgba(19,38,74,.28);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
 .hook::after{content:"\2744";position:absolute;right:-8px;bottom:-22px;font-size:84px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
@@ -753,7 +763,7 @@ function draw(){
  if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${q?t("검색어에 맞는 축제가 없어요.<br>오타·띄어쓰기를 확인하거나 시·도 이름으로 찾아보세요. 이 지도는 이번 겨울 축제를 모아서, 이미 끝난 축제나 다른 계절 축제는 없을 수 있어요.")+`<br><button type=\"button\" class=\"clear\" id=\"clearQ\">${t("검색어 지우기")}</button>`:t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const cq=document.getElementById("clearQ");cq&&(cq.onclick=()=>{const qi=document.getElementById("q");qi.value="";q="";draw();qi.focus()});const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
  const plain=month==="all"&&!types.size&&conf==="all"&&!free&&!ddOnly&&!q&&!region&&!savedOnly&&!sharedOnly&&!me;
  const SE=plain?ALL.filter(f=>ddOf(f)!=null).sort((a,b)=>a.end.localeCompare(b.end)||a.start.localeCompare(b.start)).slice(0,8):[];
- const soon=SE.length?`<div class="soonrow"><h2 class="sec">${HK.row} · ${SE.length}</h2><div class="srow">`+SE.map(f=>{const n=ddOf(f);return `<button type="button" class="scard2" data-id="${f.id}" style="--c:${css(f.type)||css("기타")}"><span class="sc-top"><span class="sc-ico" style="color:${ink(f.type)}" aria-hidden="true">${gly(f.type)}</span><span class="sc-dd">${n===0?HK.dd0:(HK.dd||"D-{n}").replace("{n}",n)}</span></span><span class="sc-b"><b>${f.name}</b><small>${span(f)} · ${tReg(f.region)} ${f.city}</small>${frB(f)}</span></button>`}).join("")+`</div></div>`:"";
+ const soon=SE.length?`<div class="soonrow"><h2 class="sec">${HK.row} · ${SE.length}</h2><div class="srow">`+SE.map(f=>{const n=ddOf(f);return `<button type="button" class="scard2${n<=1?" sc-hot":""}" data-id="${f.id}" style="--c:${css(f.type)||css("기타")}"><span class="sc-top"><span class="sc-wm" aria-hidden="true">${gly(f.type)}</span><span class="sc-ico" style="color:${ink(f.type)}" aria-hidden="true">${gly(f.type)}</span><span class="sc-dd">${n===0?HK.dd0:(HK.dd||"D-{n}").replace("{n}",n)}</span></span><span class="sc-b"><b>${f.name}</b><small>${span(f)} · ${tReg(f.region)} ${f.city}</small>${frB(f)}<span class="sc-ty"><i style="background:${css(f.type)||css("기타")}"></i>${tType(f.type)}</span></span></button>`}).join("")+`</div></div>`:"";
  L2.innerHTML=head+soon+groups.map(([k,t])=>{const G=V.filter(f=>status(f)[0]===k).sort((a,b)=>me?kmOf(a)-kmOf(b):a.start.localeCompare(b.start));if(!G.length)return"";
   return `<h2 class="sec">${t} · ${G.length}</h2>`+G.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}${f.date_unconfirmed?" tbd":""}" data-id="${f.id}" role="button" tabindex="0"><div class="ico dot" style="background:${css(f.type)}" aria-hidden="true"></div><div><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span>${ddB(f)}${frB(f)}</h3><div class="meta"><span class="tname">${tType(f.type)}</span> · ${span(f)} · ${tReg(f.region)} ${f.city}${me?` · <span class="km">${(d=>d<1?"<1km":d<10?d.toFixed(1)+"km":Math.round(d)+"km")(kmOf(f))}</span>`:""}</div>${f.last_held?`<div class="meta last">${f.last_held}</div>`:""}</div></div>`}).join("")}).join("");
  const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
