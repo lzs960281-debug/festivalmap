@@ -9,38 +9,13 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:sm3-06@festivalmap.kr
-DTSTAMP:20261206T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270131
 SUMMARY:대전시청 성탄트리 점등
 LOCATION:대전 서구 대전시청 남문광장
 URL:https://festivalmap.kr/festival/sm3-06/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-06/\n가기 
- 전에 주최 측 공지로 일정을 꼭 확인하세요.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:kto-2915307@festivalmap.kr
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261207
-SUMMARY:유성온천 크리스마스축제
-LOCATION:대전 유성구 대전광역시 유성구 어은로 27 (봉명동
- )
-URL:https://festivalmap.kr/festival/kto-2915307/
-DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2915307/\n
- 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:sm3-07@festivalmap.kr
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261207
-SUMMARY:국립중앙과학관 2026 첨단기술 원정대
-LOCATION:대전 유성구 국립중앙과학관
-URL:https://festivalmap.kr/festival/sm3-07/
-DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-07/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
