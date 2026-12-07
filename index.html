@@ -423,6 +423,16 @@ h2.sec{margin:0}
 .chips .chip.dmore{border-style:dashed;color:var(--sub)}.chips .chip.dmore[aria-expanded=true]{border-style:solid;color:var(--ink)}
 .chips.ovf{-webkit-mask-image:none!important;mask-image:none!important}
 .chips.ovf::after{content:"\203A";position:sticky;right:-16px;flex:none;align-self:stretch;width:40px;margin-left:-40px;margin-right:-16px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:22px;font-weight:700;line-height:1;color:var(--sub);background:linear-gradient(90deg,rgba(255,255,255,0),var(--panel) 55%);pointer-events:none;z-index:1}
+/* 2026-12-08 대표님 UX 개선: 지역(#rgns)·시군구(#gus) 칩 줄의 좌·우 화살표를 독립 flex 버튼 칸으로 완전 분리(칩 겹침 0%) */
+.rowx-wrap{display:flex;align-items:center;gap:6px;padding:6px 12px 0;min-height:0}
+.rowx-wrap[hidden]{display:none}
+.rowx-wrap .chips.rowx{flex:1;min-width:0;padding:0 2px 3px}
+.chips.rowx.ovf::after{display:none!important}
+.rowx-btn{flex:none;width:36px;min-height:34px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1;cursor:pointer;padding:0;transition:background .12s,border-color .12s}
+.rowx-btn[hidden]{display:none}
+.rowx-btn:hover{background:var(--bg-sub);border-color:var(--line-control)}
+.rowx-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:860px),(pointer:coarse){.rowx-btn{width:44px;min-height:44px;font-size:22px}}
 @media (max-width:760px){#months.open{flex-wrap:wrap;overflow-x:visible}#months.open::after{display:none}.chips .chip.tmore{display:none}}
 /* 11/30 패널 6차: 컴퓨터 화면 종류 줄 두 줄 접기(foldTypes) */
 @media (min-width:761px){.chips .fhide{display:none!important}}.chips .chip.tmore[hidden]{display:none}
@@ -484,8 +494,8 @@ h2.sec{margin:0}
   </div>
   <div class="chips" id="months"></div>
   <div class="chips" id="types"></div>
-  <div class="chips rowx" id="rgns" role="group"></div>
-  <div class="chips rowx" id="gus" role="group" hidden></div>
+  <div class="rowx-wrap" id="rgns-wrap"><button type="button" class="rowx-btn prev" data-for="rgns" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="rgns" role="group"></div><button type="button" class="rowx-btn next" data-for="rgns" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
+  <div class="rowx-wrap" id="gus-wrap" hidden><button type="button" class="rowx-btn prev" data-for="gus" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="gus" role="group" hidden></div><button type="button" class="rowx-btn next" data-for="gus" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
   <p class="summary" aria-live="polite"><span class="stat">지금 열리는 중 <b id="sLive">23</b>곳</span><span class="stat">2주 안 시작 <b id="sSoon">20</b>곳</span></p>
   <div class="nearrow"><button type="button" class="chip" id="nearbtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="nearlab">내 주변 순</span></button><span class="nearmsg" id="nearmsg" role="status"></span></div>
   <div class="mapwrap" id="mapwrap-m"></div>
@@ -517,7 +527,7 @@ h2.sec{margin:0}
 var I18N0=window.I18N||{};
 setTimeout(function(){var s=document.querySelector(".side");if(s)s.classList.add("ready")},4000); /* 제미나이 11/29: 본 스크립트가 못 돌아도(옛 브라우저·자료 실패) 4초 뒤 목록·바닥 안내는 보이게 */
 // 2026-11-28 리디자인으로 새로 생긴 문구(탭·장식 토글). 사전 파일을 건드리지 않게 여기에 4개 언어를 함께 둔다.
-var XT=({ko:{list:"축제 목록",home:"추천 축제",tabs:"목록 보기 방식",today:"오늘",week:"이번 주",lh:"축제 목록",near:"내 주변 순",near_wait:"위치 확인 중…",near_fail:"위치를 쓸 수 없어요. 지도에서 시·도를 눌러 찾아 주세요.",near_on:"가까운 순으로 보는 중 · 다시 누르면 꺼져요",yr:"{y}년",yr_note:"{y}년 날짜가 공식 발표된 축제만 보여요.",yr_more:" 날짜가 아직 발표되지 않은 축제 {n}개는 제외했어요.",rg_lab:"시·도",g_lab:"시·군·구",g_all:"전체",this_m:"이번 달",next_m:"다음 달",more_d:"날짜 더",more_aria:"연도·달 단추 더 보기",more_t:"더 보기",less_t:"접기",more_t_aria:"종류·날짜 확정 단추 더 보기"},en:{list:"All festivals",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable. Tap a province on the map instead.",near_on:"Sorted by distance · tap again to turn off",yr:"{y}",yr_note:"Showing only festivals with officially announced {y} dates.",yr_more:" {n} festivals without announced dates yet are hidden.",yr_more1:" 1 festival without announced dates yet is hidden.",rg_lab:"Province",g_lab:"City/County",g_all:"All",this_m:"This month",next_m:"Next month",more_d:"More dates",more_aria:"Show year and month buttons",more_t:"More",less_t:"Less",more_t_aria:"Show more type and date-status buttons"},zh:{list:"全部庆典",home:"推荐",tabs:"列表视图",today:"今天",week:"本周",lh:"庆典列表",near:"离我最近",near_wait:"正在定位…",near_fail:"无法获取位置。请在地图上点选地区。",near_on:"按距离排序中 · 再点一次关闭",yr:"{y}年",yr_note:"仅显示已正式公布{y}年日期的庆典。",yr_more:"另有{n}个庆典尚未公布日期，未显示。",rg_lab:"省市",g_lab:"市郡区",g_all:"全部",this_m:"本月",next_m:"下个月",more_d:"更多日期",more_aria:"显示年份和月份按钮",more_t:"更多",less_t:"收起",more_t_aria:"显示更多类型和日期状态按钮"},ja:{list:"祭り一覧",home:"おすすめ",tabs:"リスト表示",today:"今日",week:"今週",lh:"祭り一覧",near:"近い順",near_wait:"位置を確認中…",near_fail:"位置情報を使えません。地図で地域を選んでください。",near_on:"近い順に表示中 · もう一度押すとオフ",yr:"{y}年",yr_note:"{y}年の日程が公式発表された祭りだけを表示しています。",yr_more:"日程が未発表の{n}件は表示していません。",rg_lab:"地域",g_lab:"市郡区",g_all:"すべて",this_m:"今月",next_m:"来月",more_d:"日付をもっと",more_aria:"年・月のボタンをもっと表示",more_t:"もっと見る",less_t:"閉じる",more_t_aria:"種類・日程確定のボタンをもっと表示"}})[I18N0.lang||"ko"]||{list:"List",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable.",near_on:"Sorted by distance"};
+var XT=({ko:{list:"축제 목록",home:"추천 축제",tabs:"목록 보기 방식",today:"오늘",week:"이번 주",lh:"축제 목록",near:"내 주변 순",near_wait:"위치 확인 중…",near_fail:"위치를 쓸 수 없어요. 지도에서 시·도를 눌러 찾아 주세요.",near_on:"가까운 순으로 보는 중 · 다시 누르면 꺼져요",yr:"{y}년",yr_note:"{y}년 날짜가 공식 발표된 축제만 보여요.",yr_more:" 날짜가 아직 발표되지 않은 축제 {n}개는 제외했어요.",rg_lab:"시·도",g_lab:"시·군·구",g_all:"전체",this_m:"이번 달",next_m:"다음 달",more_d:"날짜 더",more_aria:"연도·달 단추 더 보기",more_t:"더 보기",less_t:"접기",more_t_aria:"종류·날짜 확정 단추 더 보기",sc_prev:"이전 지역 보기",sc_next:"다음 지역 보기"},en:{list:"All festivals",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable. Tap a province on the map instead.",near_on:"Sorted by distance · tap again to turn off",yr:"{y}",yr_note:"Showing only festivals with officially announced {y} dates.",yr_more:" {n} festivals without announced dates yet are hidden.",yr_more1:" 1 festival without announced dates yet is hidden.",rg_lab:"Province",g_lab:"City/County",g_all:"All",this_m:"This month",next_m:"Next month",more_d:"More dates",more_aria:"Show year and month buttons",more_t:"More",less_t:"Less",more_t_aria:"Show more type and date-status buttons",sc_prev:"Scroll regions left",sc_next:"Scroll regions right"},zh:{list:"全部庆典",home:"推荐",tabs:"列表视图",today:"今天",week:"本周",lh:"庆典列表",near:"离我最近",near_wait:"正在定位…",near_fail:"无法获取位置。请在地图上点选地区。",near_on:"按距离排序中 · 再点一次关闭",yr:"{y}年",yr_note:"仅显示已正式公布{y}年日期的庆典。",yr_more:"另有{n}个庆典尚未公布日期，未显示。",rg_lab:"省市",g_lab:"市郡区",g_all:"全部",this_m:"本月",next_m:"下个月",more_d:"更多日期",more_aria:"显示年份和月份按钮",more_t:"更多",less_t:"收起",more_t_aria:"显示更多类型和日期状态按钮",sc_prev:"向左滚动地区",sc_next:"向右滚动地区"},ja:{list:"祭り一覧",home:"おすすめ",tabs:"リスト表示",today:"今日",week:"今週",lh:"祭り一覧",near:"近い順",near_wait:"位置を確認中…",near_fail:"位置情報を使えません。地図で地域を選んでください。",near_on:"近い順に表示中 · もう一度押すとオフ",yr:"{y}年",yr_note:"{y}年の日程が公式発表された祭りだけを表示しています。",yr_more:"日程が未発表の{n}件は表示していません。",rg_lab:"地域",g_lab:"市郡区",g_all:"すべて",this_m:"今月",next_m:"来月",more_d:"日付をもっと",more_aria:"年・月のボタンをもっと表示",more_t:"もっと見る",less_t:"閉じる",more_t_aria:"種類・日程確定のボタンをもっと表示",sc_prev:"前の地域を見る",sc_next:"次の地域を見る"}})[I18N0.lang||"ko"]||{list:"List",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable.",near_on:"Sorted by distance",sc_prev:"Scroll regions left",sc_next:"Scroll regions right"};
 var HK=({ko:{dd_chip:"D-7 마감",dd_aria:"7일 안에 끝나는 열리는 중 축제만",dd0:"오늘까지",dd:"D-{n}",free:"무료",row:"곧 끝나요"},en:{dd_chip:"Ends within 7 days",dd_aria:"Only festivals now on that end within 7 days",dd0:"Last day",dd:"{n} days left",free:"Free",row:"Ending soon"},zh:{dd_chip:"7天内结束",dd_aria:"只看7天内结束的进行中庆典",dd0:"今天结束",dd:"还剩{n}天",free:"免费",row:"即将结束"},ja:{dd_chip:"7日以内に終了",dd_aria:"開催中で7日以内に終わるお祭りだけ",dd0:"本日まで",dd:"あと{n}日",free:"無料",row:"まもなく終了"}})[I18N0.lang||"ko"]||{dd_chip:"Ends within 7 days",dd0:"Last day",free:"Free",row:"Ending soon"};
 (function(){var l=document.getElementById("nearlab");if(l)l.textContent=XT.near})();
 </script>
@@ -853,7 +863,7 @@ function foldTypes(){const T=document.getElementById("types"),mb=T&&T.querySelec
 addEventListener("resize",()=>{clearTimeout(foldTypes.t);foldTypes.t=setTimeout(()=>{foldTypes();chipFade()},120)});
 /* 11/29 시군구 탐색: 시·도 칩(축제 있는 곳만·개수) → 고르면 그 안 시·군·구 칩. 개수는 지금 고른 날짜·종류 조건 기준 */
 const RORD=["서울","부산","대구","인천","광주","대전","울산","세종","경기","강원","충북","충남","전북","전남","경북","경남","제주"];
-function rgChips(){const R=document.getElementById("rgns"),G=document.getElementById("gus");if(!R||!G)return;
+function rgChips(){const R=document.getElementById("rgns"),G=document.getElementById("gus"),GW=document.getElementById("gus-wrap");if(!R||!G)return;
  if(region&&!ALL.some(f=>f.region===region)){region=null;gu=null;syncURL()}
  if(gu&&!ALL.some(f=>f.region===region&&f.city===gu)){gu=null;syncURL()}
  const V=ALL.filter(inMonthType),cnt=r=>V.filter(f=>f.region===r).length,sr=[R.scrollLeft,G.scrollLeft];
@@ -861,14 +871,16 @@ function rgChips(){const R=document.getElementById("rgns"),G=document.getElement
  R.innerHTML=`<span class="clab" aria-hidden="true">${XT.rg_lab||""}</span>`+RORD.filter(r=>cnt(r)||r===region).map(r=>`<button type="button" class="chip${r===region?" on":""}" data-rg="${r}" aria-pressed="${r===region}">${tReg(r)}<small>${cnt(r)}</small></button>`).join("");
  R.querySelectorAll(".chip[data-rg]").forEach(b=>b.onclick=()=>pickRegion(b.dataset.rg));
  if(region){const C=[];V.forEach(f=>{if(f.region===region&&f.city&&!C.includes(f.city))C.push(f.city)});if(gu&&!C.includes(gu))C.push(gu);C.sort((a,b)=>a.localeCompare(b));
-  G.hidden=false;G.innerHTML=`<span class="clab" aria-hidden="true">${XT.g_lab||""}</span><button type="button" class="chip${gu?"":" on"}" data-gu="" aria-pressed="${!gu}">${XT.g_all||""}<small>${cnt(region)}</small></button>`
+  if(GW)GW.hidden=false;G.hidden=false;G.innerHTML=`<span class="clab" aria-hidden="true">${XT.g_lab||""}</span><button type="button" class="chip${gu?"":" on"}" data-gu="" aria-pressed="${!gu}">${XT.g_all||""}<small>${cnt(region)}</small></button>`
    +C.map(c=>`<button type="button" class="chip${c===gu?" on":""}" data-gu="${c}" aria-pressed="${c===gu}">${c}<small>${V.filter(f=>f.region===region&&f.city===c).length}</small></button>`).join("");
   G.querySelectorAll(".chip[data-gu]").forEach(b=>b.onclick=()=>{const g=b.dataset.gu;gu=g&&g!==gu?g:null;syncURL();sel=null;setTab("list");chips();draw();if(gu)flyGu();else{const l=geo&&geo.getLayers().find(x=>x.feature.properties.name===region);l&&map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:RG_MAXZ,duration:.5})}})}
- else{G.hidden=true;G.innerHTML=""}
+ else{if(GW)GW.hidden=true;G.hidden=true;G.innerHTML=""}
  R.scrollLeft=sr[0];G.scrollLeft=sr[1];
- const on=R.querySelector(".chip.on");if(on&&!sr[0])on.scrollIntoView({block:"nearest",inline:"nearest"})}
-/* 옆으로 밀리는 버튼 줄: 오른쪽에 더 있으면 끝을 흐리게 */
-function chipFade(){["months","types","rgns","gus"].forEach(id=>{const e=document.getElementById(id);e&&e.classList.toggle("ovf",e.scrollLeft+e.clientWidth<e.scrollWidth-2)})}
+ const on=R.querySelector(".chip.on");if(on&&!sr[0])on.scrollIntoView({block:"nearest",inline:"nearest"});
+ chipFade()}
+/* 옆으로 밀리는 버튼 줄: 지역(#rgns)·시군구(#gus)는 독립 좌·우 버튼으로, 그 외는 끝 흐림 */
+function chipFade(){["months","types","rgns","gus"].forEach(id=>{const e=document.getElementById(id);if(!e)return;const ov=e.scrollLeft+e.clientWidth<e.scrollWidth-2;e.classList.toggle("ovf",ov);if(id==="rgns"||id==="gus"){const w=document.getElementById(id+"-wrap");if(!w||w.hidden)return;const pb=w.querySelector(".rowx-btn.prev"),nb=w.querySelector(".rowx-btn.next");if(pb){pb.hidden=e.scrollLeft<=2;if(XT.sc_prev)pb.setAttribute("aria-label",XT.sc_prev)}if(nb){nb.hidden=e.scrollLeft+e.clientWidth>=e.scrollWidth-2;if(XT.sc_next)nb.setAttribute("aria-label",XT.sc_next)}}})}
+document.querySelectorAll(".rowx-btn").forEach(b=>b.addEventListener("click",()=>{const e=document.getElementById(b.dataset.for);if(!e)return;const d=Number(b.dataset.dir)||1,step=Math.max(160,Math.round(e.clientWidth*.72)),rm=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;e.scrollBy({left:d*step,behavior:rm?"auto":"smooth"})}));
 ["months","types","rgns","gus"].forEach(id=>document.getElementById(id).addEventListener("scroll",chipFade,{passive:true}));addEventListener("resize",chipFade);
 document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();setTab("list");draw()};
 addEventListener("resize",placeMap);
