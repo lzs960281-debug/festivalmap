@@ -56,6 +56,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-140682/\n가
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cheongyang-ice@festivalmap.kr
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270215
+SUMMARY:칠갑산 얼음분수축제(청양 알프스마을)
+LOCATION:충남 청양군 충남 청양군 정산면 알프스마을 일원
+URL:https://festivalmap.kr/festival/cheongyang-ice/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/cheongyang-ice/\
+ n가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-2531702@festivalmap.kr
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270120
