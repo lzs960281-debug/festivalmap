@@ -1,0 +1,155 @@
+name: Taesik Cloud Patrol (FestivalMap)
+
+on:
+  schedule:
+    # 매일 한국시간 08:10 (UTC 23:10) 및 20:10 (UTC 11:10) 무인 순찰
+    - cron: '10 23 * * *'
+    - cron: '10 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: taesik-patrol-festivalmap
+  cancel-in-progress: true
+
+jobs:
+  patrol:
+    name: FestivalMap 4-Lang, Data & Weather Patrol
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Wait briefly after push for GitHub Pages propagation
+        if: github.event_name == 'push'
+        run: sleep 25
+
+      - name: Run zero-dependency 4-lang & Open-Meteo patrol (13 checks)
+        shell: python3 {0}
+        run: |
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          KST = timezone(timedelta(hours=9))
+          UA = "TaesikCloudPatrol/2.4 (+https://festivalmap.kr/)"
+
+          HTML_TARGETS = [
+              ("한국어 메인", "https://festivalmap.kr/", "전국 축제 지도"),
+              ("영어 메인 (/en/)", "https://festivalmap.kr/en/", "Korea Festival Map"),
+              ("중국어 메인 (/zh/)", "https://festivalmap.kr/zh/", "韩国庆典地图"),
+              ("일본어 메인 (/ja/)", "https://festivalmap.kr/ja/", "韓国お祭りマップ"),
+              ("채널 모음 (/links/)", "https://festivalmap.kr/links/", "AI태식이네"),
+              ("광고 인증 ads.txt", "https://festivalmap.kr/ads.txt", "google.com"),
+              ("사이트맵 XML", "https://festivalmap.kr/sitemap.xml", "<urlset"),
+              ("서울빛초롱축제 상세", "https://festivalmap.kr/festival/kto-1095732/", "서울빛초롱축제"),
+              ("화천 산천어축제 상세", "https://festivalmap.kr/festival/kto-507599/", "산천어"),
+              ("철원 한탄강 얼음트레킹 상세", "https://festivalmap.kr/festival/kto-1882134/", "한탄강"),
+              ("봉화 분천 산타마을 상세", "https://festivalmap.kr/festival/sm-20/", "산타마을"),
+          ]
+
+          rows = []
+          failures = []
+
+          def fetch_text(url):
+              last_err = ""
+              status = 0
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          return resp.status, resp.read().decode("utf-8", errors="ignore"), ""
+                  except urllib.error.HTTPError as e:
+                      status = e.code
+                      last_err = f"HTTP {e.code}"
+                  except Exception as e:
+                      last_err = type(e).__name__
+                  if attempt == 0:
+                      time.sleep(2)
+              return status, "", last_err
+
+          for label, url, needle in HTML_TARGETS:
+              t0 = time.perf_counter()
+              status, body, err = fetch_text(url)
+              ok = (status == 200 and needle in body)
+              note = "OK" if ok else (err or f"HTTP {status} (시그니처 미검출)")
+              ms = round((time.perf_counter() - t0) * 1000.0, 1)
+              rows.append((label, url, status, ms, ok, note))
+              if not ok:
+                  failures.append(f"{label} ({url}): {note}")
+              print(f"[{'OK' if ok else 'FAIL'}] {label:22s} | HTTP {status} | {ms:6.1f}ms | {note}")
+
+          # JSON 데이터 무결성 점검 (festivals.json)
+          f_url = "https://festivalmap.kr/data/festivals.json"
+          t0 = time.perf_counter()
+          status, body, err = fetch_text(f_url)
+          ms = round((time.perf_counter() - t0) * 1000.0, 1)
+          ok = False
+          note = err
+          if status == 200 and body:
+              try:
+                  j = json.loads(body)
+                  fests = j.get("festivals") or []
+                  conf = sum(1 for f in fests if not f.get("date_unconfirmed"))
+                  ok = len(fests) >= 100 and conf >= 70
+                  note = f"전체 {len(fests)} · 확정 {conf}" if ok else f"개수 이상({len(fests)}/{conf})"
+              except Exception as e:
+                  note = f"JSON 오류({type(e).__name__})"
+          rows.append(("축제 데이터 JSON", f_url, status, ms, ok, note))
+          if not ok:
+              failures.append(f"축제 데이터 JSON ({f_url}): {note}")
+          print(f"[{'OK' if ok else 'FAIL'}] {'축제 데이터 JSON':22s} | HTTP {status} | {ms:6.1f}ms | {note}")
+
+          # 무료 Open-Meteo 실시간 날씨 엔드포인트 점검 (서울 기준, 무인증 무료)
+          w_url = "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,weather_code&timezone=Asia%2FSeoul"
+          t0 = time.perf_counter()
+          status, body, err = fetch_text(w_url)
+          ms = round((time.perf_counter() - t0) * 1000.0, 1)
+          ok = False
+          note = err
+          if status == 200 and body:
+              try:
+                  wj = json.loads(body)
+                  cur = wj.get("current") or {}
+                  temp = cur.get("temperature_2m")
+                  ok = temp is not None
+                  note = f"서울 현재 {temp}°C" if ok else "온도 필드 누락"
+              except Exception as e:
+                  note = f"JSON 오류({type(e).__name__})"
+          rows.append(("Open-Meteo 실시간 날씨", w_url, status, ms, ok, note))
+          if not ok:
+              failures.append(f"Open-Meteo 실시간 날씨: {note}")
+          print(f"[{'OK' if ok else 'FAIL'}] {'Open-Meteo 실시간 날씨':22s} | HTTP {status} | {ms:6.1f}ms | {note}")
+
+          now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
+          ok_cnt = sum(1 for r in rows if r[4])
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              lines = [
+                  f"## 전국 축제 지도 클라우드 무인 순찰 리포트 ({now_kst})",
+                  f"- 결과: **{ok_cnt}/{len(rows)} 정상** · 실패 **{len(failures)}건**",
+                  "",
+                  "| 대상 | HTTP | 응답속도 | 상태 |",
+                  "|---|---:|---:|---|",
+              ]
+              for label, url, status, ms, ok, note in rows:
+                  badge = f"PASS ({note})" if ok else f"FAIL ({note})"
+                  lines.append(f"| [{label}]({url}) | {status} | {ms}ms | {badge} |")
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("\n".join(lines) + "\n")
+
+          if failures:
+              print("\n[ALERT] 순찰 실패 항목:")
+              for f in failures:
+                  print(" -", f)
+              sys.exit(1)
+
+          print(f"\nFESTIVALMAP_PATROL=OK ({ok_cnt}/{len(rows)}, {now_kst})")
