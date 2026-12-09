@@ -226,6 +226,13 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .sheet dt{color:var(--sub)}
 .sheet dd{margin:0}
 .sheet .desc{margin:12px 0 0;font-size:13.5px;color:var(--sub)}
+.sheet .sh-img{margin:10px 0 0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--line-soft);background:var(--bg-sub)}
+.sheet .sh-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sheet .sh-img figcaption{padding:5px 10px;font-size:11px;color:var(--mute);line-height:1.4}
+.sheet .sh-wx{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;color:#0b4f8a}
+.sheet .sh-wx small{font-weight:400;font-size:11.5px;color:var(--mute)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet .sh-wx{color:#79c0ff}}
+:root[data-theme=dark] .sheet .sh-wx{color:#79c0ff}
 .acts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
 .acts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;padding:4px 8px;border-radius:var(--r1);border:1px solid transparent;font-weight:600;font-size:13.5px;line-height:1.25;text-align:center;text-decoration:none}
 .a1{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.a1:hover{background:var(--brand-hover)}
@@ -415,7 +422,7 @@ h2.sec{margin:0}
 .wxsrc{position:absolute;right:84px;bottom:14px;z-index:800;font-size:10.5px;line-height:1.5;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 8px;pointer-events:none;white-space:nowrap;opacity:.94}
 .wxsrc[hidden]{display:none}
 @media (max-width:1099px){.wxsrc{right:6px;bottom:6px}}
-@media (max-width:860px){.slab{font-size:10px}.slab.g{font-size:9.5px}.wxsrc{font-size:10px}}
+@media (max-width:860px){.slab{font-size:10px}.slab.g{font-size:9.5px}.rlabel .wx{font-size:10.5px;margin-left:3px}.wxsrc{font-size:10px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .slab{color:#c9d1d9;text-shadow:0 0 2px #0d1117,0 0 2px #0d1117,0 0 3px #0d1117,0 0 3px #0d1117}:root:not([data-theme=light]) .slab.f{color:#f0f6fc}:root:not([data-theme=light]) .slab .wx,:root:not([data-theme=light]) .rlabel .wx{color:#79c0ff}:root:not([data-theme=light]) .pdot{border-color:#30363d}}
 :root[data-theme=dark] .slab{color:#c9d1d9;text-shadow:0 0 2px #0d1117,0 0 2px #0d1117,0 0 3px #0d1117,0 0 3px #0d1117}:root[data-theme=dark] .slab.f{color:#f0f6fc}:root[data-theme=dark] .slab .wx,:root[data-theme=dark] .rlabel .wx{color:#79c0ff}:root[data-theme=dark] .pdot{border-color:#30363d}
 /* 11/30 패널 5차 필터 정리: 날짜 줄은 자주 쓰는 것(전체·오늘·이번 주·이번 달·다음 달)만 보이고 연·월은 '날짜 더'로 접는다(기능은 그대로, 단추 크기 그대로).
@@ -694,7 +701,7 @@ function flyGu(){const P=ALL.filter(f=>f.region===region&&f.city===gu).map(f=>[f
 function regionStyle(name){const n=ALL.filter(f=>f.region===name&&inMonthType(f)).length;const on=name===region;
  return {color:on?css("focus"):"#7d6f62",weight:on?3:1.6,opacity:.9,fillColor:on?css("focus"):(n?css("brand"):css("land")),fillOpacity:on?.35:(n?Math.min(.1+.025*n,.32):1)}}
 function drawGeo(){if(!geo)return;geo.eachLayer(l=>{const nm=l.feature.properties.name;l.setStyle(regionStyle(nm));
- const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${regName(nm)}${n?` <b>${n}</b>`:""}${wxShow()?wxChip(nm):""}`)});requestAnimationFrame(dodge)}
+ const n=ALL.filter(f=>f.region===nm&&inMonthType(f)).length;labels[nm]&&labels[nm].setContent(`${regName(nm)}${n?` <b>${n}</b>`:""}${wxShowReg()?wxChip(nm):""}`)});requestAnimationFrame(dodge)}
 function pickRegion(nm){region=region===nm?null:nm;gu=null;syncURL();ALL.length&&chips();sel=null;document.getElementById("sheet").classList.remove("show");setTab("list");draw();
  if(region&&geo){const l=geo.getLayers().find(x=>x.feature.properties.name===nm);if(l)map.flyToBounds(l.getBounds(),{padding:[30,30],maxZoom:RG_MAXZ,duration:.5})}else map.flyToBounds([[33.1,125.9],[38.6,129.6]],{duration:.5})}
 const markers={};let lpTip=null,lpT=0;
@@ -758,23 +765,57 @@ map.on("zoomend",()=>{syncPins();cluster();syncWx()});
    겹치면 축제 있는 시·군 > 일반 시·군 > 축제 있는 구 > 구 순으로 남기고 나머지는 숨긴다. 시·도 이름표·묶음 원은 늘 피한다.
    날씨: data/wx_map.json(기상청 단기예보, fetch_wx_map.py). 파일이 없거나 status 가 ok 가 아니거나 발표 뒤 12시간이 넘으면 통째로 숨긴다(추정값 없음). 휴대폰은 더 확대했을 때만 */
 const SG_TRY=[[0,0],[0,14],[0,-14],[28,0],[-28,0],[0,26],[0,-26],[28,14],[-28,14],[28,-14],[-28,-14]]; /* 이름표를 비켜 볼 자리(px): 제자리 → 위아래 → 좌우 → 대각선 */
-const SG_D=.6,GU_Z=9.5,WX_MD=1.9,SL=map.getPane("slabels"),UIBOX=".leaflet-control-zoom,.mapwrap>.wcard:not([hidden]),.legbtn,.legend:not([hidden]),.wxsrc:not([hidden])"; /* UIBOX: 지도 위 단추·카드(이름표가 밑에 깔리지 않게 피할 것) */let SGG=[],WX=null,wxWas=false;
+const SG_D=.6,GU_Z=9.5,WX_MD=.8,SL=map.getPane("slabels"),UIBOX=".leaflet-control-zoom,.mapwrap>.wcard:not([hidden]),.legbtn,.legend:not([hidden]),.wxsrc:not([hidden])"; /* UIBOX: 지도 위 단추·카드(이름표가 밑에 깔리지 않게 피할 것) */let SGG=[],WX=null,wxWas=false,wxRegWas=false;
 const WXI={clear:"☀️",mcloudy:"⛅",cloudy:"☁️",rain:"🌧️",rainsnow:"🌨️",snow:"❄️",shower:"🌦️"};
 const WXS=({ko:"날씨: 기상청 단기예보 · 발표 {d} {h}시",en:"Weather: KMA short-term forecast · issued {d} {h}:00 KST",zh:"天气：韩国气象厅短期预报 · {d} {h}时发布",ja:"天気：韓国気象庁の短期予報 · {d} {h}時発表"})[LANG]||"";
+const WXS_OM=({ko:"실시간 날씨: Open-Meteo · 지금 기준",en:"Live weather: Open-Meteo · now",zh:"实时天气：Open-Meteo · 当前",ja:"リアルタイム天気：Open-Meteo · 現在"})[LANG]||"Live weather: Open-Meteo";
+const WXL_H=({ko:"지금 날씨",en:"Live weather",zh:"实时天气",ja:"現在の天気"})[LANG]||"Live weather";
+const WXL_WAIT=({ko:"날씨 확인 중…",en:"Checking weather…",zh:"正在获取天气…",ja:"天気を確認中…"})[LANG]||"…";
+const WXL_LIVE=({ko:"실시간 · Open-Meteo",en:"Live · Open-Meteo",zh:"实时 · Open-Meteo",ja:"リアルタイム · Open-Meteo"})[LANG]||"Open-Meteo";
+const WXL_AI=({ko:"AI 생성 예시 이미지 (실제 사진 아님)",en:"AI-generated preview (not actual photo)",zh:"AI生成示例图（非实景照片）",ja:"AI生成イメージ（実際の写真ではありません）"})[LANG]||"AI preview";
+const WXL_S=({
+ ko:{clear:"맑음",mcloudy:"구름 조금",cloudy:"흐림",rain:"비",rainsnow:"비/눈",snow:"눈",shower:"소나기"},
+ en:{clear:"Clear",mcloudy:"Partly cloudy",cloudy:"Cloudy",rain:"Rain",rainsnow:"Sleet",snow:"Snow",shower:"Showers"},
+ zh:{clear:"晴",mcloudy:"多云",cloudy:"阴",rain:"雨",rainsnow:"雨夹雪",snow:"雪",shower:"阵雨"},
+ ja:{clear:"晴れ",mcloudy:"晴れ時々曇り",cloudy:"曇り",rain:"雨",rainsnow:"みぞれ",snow:"雪",shower:"にわか雨"}
+})[LANG]||{clear:"Clear",mcloudy:"Partly cloudy",cloudy:"Cloudy",rain:"Rain",rainsnow:"Sleet",snow:"Snow",shower:"Showers"};
+const REG_XY=[["서울",37.5665,126.978],["부산",35.1796,129.0756],["대구",35.8714,128.6014],["인천",37.4563,126.7052],["광주",35.1595,126.8526],["대전",36.3504,127.3845],["울산",35.5384,129.3114],["세종",36.4801,127.289],["경기",37.2636,127.0286],["강원",37.8813,127.7298],["충북",36.6424,127.489],["충남",36.6588,126.6728],["전북",35.8242,127.148],["전남",34.8118,126.4629],["경북",36.576,128.5056],["경남",35.2383,128.6924],["제주",33.4996,126.5312]];
+function wmoSky(c){if(c===0)return"clear";if(c===1||c===2)return"mcloudy";if(c===3||c===45||c===48)return"cloudy";if((c>=71&&c<=77)||c===85||c===86)return"snow";if(c>=80&&c<=82||c>=95)return"shower";if(c>=51&&c<=67)return"rain";return"cloudy"}
 function sggLevel(){const z=map.getZoom();return z-zKorea()<(region?.2:SG_D)?0:(z>=GU_Z?2:1)} /* 시·도를 골랐으면 조금만 커져도(휴대폰 경북 = 전국+0.4) 시·군 이름을 보인다 */
-function wxOk(w){if(!w||w.status!=="ok"||typeof w.issued!=="string"||!w.pts)return false;const a=Date.now()-Date.parse(w.issued);return a>-36e5&&a<12*36e5}
+function wxOk(w){if(!w||w.status!=="ok"||!w.pts)return false;if(w.live)return true;if(typeof w.issued!=="string")return false;const a=Date.now()-Date.parse(w.issued);return a>-36e5&&a<12*36e5}
+function wxShowReg(){return !!WX&&wxOk(WX)}
 function wxShow(){return !!WX&&wxOk(WX)&&sggLevel()>0&&(!isMobile()||map.getZoom()-zKorea()>=WX_MD)}
-function wxChip(key){const p=WX&&WX.pts[key];if(!p||!p.d)return"";const k=new Date(Date.now()+9*36e5),d=p.d[k.toISOString().slice(0,10)];if(!d)return"";
+function wxChip(key){const p=WX&&WX.pts[key];if(!p)return"";
+ if(typeof p.t==="number"&&isFinite(p.t)){const sky=WXI[p.s]?p.s:"";return `<span class="wx">${sky?WXI[sky]:""}${sky?" ":""}${Math.round(p.t)}°</span>`}
+ if(!p.d)return"";const k=new Date(Date.now()+9*36e5),d=p.d[k.toISOString().slice(0,10)];if(!d)return"";
  const H=Array.isArray(d.h)?d.h:[],s=H.find(x=>x[0]>=k.getUTCHours())||H[H.length-1]; /* 지금 이후 가장 가까운 예보 시각(한국 시간) */
  const sky=WXI[s&&s[2]]?s[2]:(WXI[d.sky]?d.sky:""),tp=s&&typeof s[1]==="number"&&isFinite(s[1])?s[1]:(!d.part&&typeof d.tmax==="number"?d.tmax:null);
  if(!sky&&tp===null)return"";return `<span class="wx">${sky?WXI[sky]:""}${tp===null?"":(sky?" ":"")+Math.round(tp)+"°"}</span>`}
 function setWx(j){WX=wxOk(j)?j:null;let el=document.getElementById("wxsrc");
  if(WX&&!el){el=document.createElement("div");el.id="wxsrc";el.className="wxsrc";el.hidden=true;map.getContainer().appendChild(el)}
- if(el){const m=WX&&/^\d{4}-(\d\d)-(\d\d)T(\d\d)/.exec(WX.issued);el.textContent=m?WXS.replace("{d}",+m[1]+"."+ +m[2]).replace("{h}",+m[3]):""}
- wxWas=wxShow();drawGeo()}
-function syncWx(){const on=wxShow();if(on!==wxWas){wxWas=on;drawGeo()}}
+ if(el){if(WX&&WX.live){el.textContent=WXS_OM}else{const m=WX&&/^\d{4}-(\d\d)-(\d\d)T(\d\d)/.exec(WX.issued||"");el.textContent=m?WXS.replace("{d}",+m[1]+"."+ +m[2]).replace("{h}",+m[3]):""}}
+ wxWas=wxShow();wxRegWas=wxShowReg();drawGeo()}
+function syncWx(){const on=wxShow(),ron=wxShowReg();if(on!==wxWas||ron!==wxRegWas){wxWas=on;wxRegWas=ron;drawGeo()}}
+function loadLiveRegWx(){
+ const lats=REG_XY.map(x=>x[1]).join(","),lngs=REG_XY.map(x=>x[2]).join(",");
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`)
+  .then(r=>r.ok?r.json():null).then(arr=>{
+   if(!Array.isArray(arr)||arr.length!==REG_XY.length)return;
+   const pts={};arr.forEach((o,i)=>{const cur=o&&o.current;if(cur&&typeof cur.temperature_2m==="number")pts[REG_XY[i][0]]={t:cur.temperature_2m,s:wmoSky(cur.weather_code)}});
+   if(Object.keys(pts).length)setWx({status:"ok",live:true,pts});
+  }).catch(()=>{});
+}
+const WX_FC={};
+function fetchFestWx(f){
+ const el=document.getElementById("shWx");if(!el)return;
+ const key=f.lat.toFixed(2)+","+f.lng.toFixed(2),hit=WX_FC[key];
+ const render=d=>{const curEl=document.getElementById("shWx");if(!curEl||sel!==f.id)return;const sky=wmoSky(d.code);curEl.innerHTML=`<span>${WXI[sky]||""} ${Math.round(d.temp)}° · ${WXL_S[sky]||""}</span><small>(${WXL_LIVE})</small>`};
+ if(hit&&Date.now()-hit.at<6e5){render(hit);return}
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${f.lat}&longitude=${f.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`)
+  .then(r=>r.ok?r.json():null).then(j=>{const cur=j&&j.current;if(!cur||typeof cur.temperature_2m!=="number")return;const d={temp:cur.temperature_2m,code:cur.weather_code,at:Date.now()};WX_FC[key]=d;render(d)}).catch(()=>{});
+}
 map.on("zoomstart",()=>{SL.style.visibility="hidden"});
-function drawSgg(){SL.innerHTML="";SL.style.visibility="";const lv=sggLevel(),won=wxShow(),src=document.getElementById("wxsrc");if(src){src.hidden=!won||!src.textContent;const lb=document.querySelector(".legbtn");src.style.right=lb&&lb.offsetParent?(lb.offsetWidth+22)+"px":""} /* 출처 줄은 종류 단추(언어마다 폭이 다름) 왼쪽에 */
+function drawSgg(){SL.innerHTML="";SL.style.visibility="";const lv=sggLevel(),won=wxShow(),ron=wxShowReg(),src=document.getElementById("wxsrc");if(src){src.hidden=!(won||ron)||!src.textContent;const lb=document.querySelector(".legbtn");src.style.right=lb&&lb.offsetParent?(lb.offsetWidth+22)+"px":""} /* 출처 줄은 종류 단추(언어마다 폭이 다름) 왼쪽에 */
  {const sc=["wcard","scard"].map(i=>document.getElementById(i)).find(c=>c&&!c.hidden);sc&&sc.classList.toggle("zmin",!natView())} /* 확대했을 때는 요약 카드를 한 줄로 줄여 지도를 덜 가린다 */
  SL.dataset.shown=SL.dataset.hidden=0;if(!lv||!SGG.length)return;
  const b=map.getBounds(),FC=new Set(ALL.map(f=>f.region+"|"+f.city)),key=it=>it.r+"|"+it.n,pr=it=>(region&&it.r!==region?4:0)+(it.k==="gu"?2:0)+(FC.has(key(it))?0:1); /* 고른 시·도의 이름이 먼저 */
@@ -788,7 +829,7 @@ function drawSgg(){SL.innerHTML="";SL.style.visibility="";const lv=sggLevel(),wo
   if(!q){el.style.display="none";hid++;return}if(dy)el.style.marginTop=dy+"px";if(dx)el.style.marginLeft=dx+"px";hard.push(q)});
  SL.dataset.shown=els.length-hid;SL.dataset.hidden=hid}
 fetch((I18N.root||"")+"data/sigungu.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.items)){SGG=j.items.filter(it=>it&&typeof it.n==="string"&&typeof it.r==="string"&&isFinite(it.lat)&&isFinite(it.lng));requestAnimationFrame(dodge)}}).catch(()=>{});
-fetch((I18N.root||"")+"data/wx_map.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j)setWx(j)}).catch(()=>{});
+fetch((I18N.root||"")+"data/wx_map.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&wxOk(j))setWx(j);else loadLiveRegWx()}).catch(()=>{loadLiveRegWx()});
 if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))window.fmDbg={map,setWx,zKorea,sggLevel,natView,pickRegion}; /* 로컬 점검용(줌 값 재기, 시험 날씨 넣어 보기). 실제 사이트에서는 붙지 않는다 */
 /* 11/29 rest2: 첫 맞춤(fitKorea 두 번)·글꼴 뒤 이름표 크기가 바뀌어 1px 겹침이 남던 것 — 이동이 끝날 때·불러오기 끝난 뒤에도 다시 비킨다 */
 map.on("moveend",()=>requestAnimationFrame(dodge));addEventListener("load",()=>setTimeout(()=>requestAnimationFrame(dodge),900));
@@ -886,12 +927,15 @@ function pick(id,fly){sel=id;const f=ALL.find(x=>x.id===id);draw();
   const desc=[f.official_url?`${FX.ev_official}: ${f.official_url}`:"",`${FX.ev_page}: ${pageU}`,FX.ev_note].filter(Boolean).join("\n");
   const gc=FM.gcal({name:un(nm2),start:f.start,end:f.end,loc:un(loc),desc:desc});
   cal=`<div class="seg two" role="group" aria-label="${FX.cal}" data-fm-cal-end="${f.end}"><span class="seg-l" aria-hidden="true">${FX.cal}</span><button type="button" data-fm-ics data-id="${f.id}" data-name="${nm2}" data-start="${f.start}" data-end="${f.end}" data-loc="${loc}" data-url="${f.official_url||pageU}" data-desc="${desc}" data-done="${FX.ics_done}">${FX.ics}<small>${FX.ics_note}</small></button><a class="a2" href="${gc}" target="_blank" rel="noopener">${FX.gcal}<small>${FX.gcal_note}</small></a></div>`}
+ const shWx0=wxChip(f.region+"|"+f.city)||wxChip(f.region)||WXL_WAIT;
+ const shImg=f.img?`<figure class="sh-img"><img src="${f.img}" alt="${f.name}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${f.img_ai?WXL_AI:t("사진: 한국관광공사")}</figcaption></figure>`:"";
  sh.innerHTML=`<button type="button" class="x" aria-label="${t("닫기")}">✕</button><span class="type" style="background:${css(f.type)};color:${ink(f.type)}">${tType(f.type)}</span> <span class="badge b-${s[0]}">${s[1]}</span>
- <h2>${f.name}</h2>${f.name_ko?`<div class="fine" lang="ko" style="margin-top:0">${f.name_ko}</div>`:""}<div class="when">${span(f)}</div>${f.last_held?`<div class="lasth">${f.last_held}</div>`:""}
- <dl><dt>${t("장소")}</dt><dd>${tReg(f.region)} ${f.city} · ${LANG==="ko"?f.place:`<span lang="ko">${f.place}</span>`}</dd><dt>${t("요금")}</dt><dd>${f.fee||t("미확인")}</dd></dl>
+ <h2>${f.name}</h2>${f.name_ko?`<div class="fine" lang="ko" style="margin-top:0">${f.name_ko}</div>`:""}<div class="when">${span(f)}</div>${f.last_held?`<div class="lasth">${f.last_held}</div>`:""}${shImg}
+ <dl><dt>${t("장소")}</dt><dd>${tReg(f.region)} ${f.city} · ${LANG==="ko"?f.place:`<span lang="ko">${f.place}</span>`}</dd><dt>${WXL_H}</dt><dd id="shWx" class="sh-wx">${shWx0}</dd><dt>${t("요금")}</dt><dd>${f.fee||t("미확인")}</dd></dl>
  ${f.summary?`<p class="desc">${f.summary}</p>`:""}
  <div class="acts"><a class="a1${f.official_url?"":" off"}" href="${f.official_url||"#"}" target="_blank" rel="noopener"${f.official_url?"":` aria-disabled="true" tabindex="-1"`}>${f.official_url?t("공식 홈페이지"):t("공식 홈페이지 (확인 중)")}</a><div class="seg" role="group" aria-label="${t("길찾기")}"><span class="seg-l" aria-hidden="true">${t("길찾기")}</span><a class="a2" href="${kakao}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("카카오맵")}">${t("카카오맵")}</a><a class="a2" href="${naver}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("네이버 지도")}">${t("네이버 지도")}</a><a class="a2" href="${gmap}" target="_blank" rel="noopener" aria-label="${t("길찾기")} · ${t("구글 지도")}">${t("구글 지도")}</a></div><a class="a2" href="${stay}" target="_blank" rel="noopener">${t("주변 숙소<small>네이버 지도</small>")}</a>${share}${FX.plan_add&&FM&&FM.planAddMany?`<button type="button" data-fm-plan data-kind="f" data-id="${f.id}" data-name="${f.name}" data-lat="${f.lat}" data-lng="${f.lng}" data-href="${LANG==="ko"?"":"/"+LANG}/festival/${f.id}/"${f.date_unconfirmed?"":` data-start="${f.start}"`} data-end="${f.end}" aria-pressed="false"><span data-fm-plan-l>${FX.plan_add}</span><small>${FX.plan_note}</small></button>`:""}${cal}<a class="a3 wide" href="festival/${f.id}/">축제 안내 자세히 보기</a></div>
  <div class="fine">${t("일정 출처")}: <a href="${f.source_url}" target="_blank" rel="noopener">${f.source_note||t("공식 자료")}</a> · ${t("날씨에 따라 바뀔 수 있어요")}${f.date_unconfirmed?t("<br><b>일정 미확정:</b> 주최 측 공식 발표 전 예정 일정이에요. 가기 전에 공식 공지로 꼭 확인하세요.")+(FX.cal_later?"<br>"+FX.cal_later:""):""}</div>`;
+ fetchFestWx(f);
  FM&&FM.hideEnded&&FM.hideEnded();FM&&FM.planSync&&FM.planSync();sh.classList.add("show");sh.querySelector(".x").onclick=()=>{sh.classList.remove("show");sel=null;draw()};
  if(!isMobile()&&tab==="list"){const it=document.querySelector(`.item[data-id="${id}"]`);it&&it.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 }
@@ -988,17 +1032,18 @@ Promise.all([fetch(I18N.data||"data/festivals.json").then(r=>r.json()),fetch((I1
  // 자료 안의 글자는 화면용으로 안전하게 바꾸고, 주소는 https 만 허용
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const url=s=>/^https:\/\/[^\s"'<>]+$/.test(s||"")?s:"";
+ const imgUrl=s=>/^https:\/\/[^\s"'<>]+$/.test(s||"")?s:(/^img\/ai\/[\w.-]+\.(webp|png|jpg)$/.test(s||"")?(I18N.root||"")+s:"");
  const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
  ALL=(d.festivals||[]).filter(f=>okDate(f.start)&&okDate(f.end)&&isFinite(f.lat)&&isFinite(f.lng)&&TYPES.includes(f.type)).map(f=>({...f,
   id:String(f.id).replace(/[^\w-]/g,""),name:esc(f.name),name_ko:esc(f.name_ko),region:esc(f.region),city:esc(f.city),place:esc(f.place),fee:esc(f.fee),summary:esc(f.summary),source_note:esc(f.source_note),last_held:esc(f.last_held),
-  official_url:url(f.official_url),source_url:url(f.source_url),img:url(f.img),lat:+f.lat,lng:+f.lng,free:f.free===true}));
+  official_url:url(f.official_url),source_url:url(f.source_url),img:imgUrl(f.img),img_ai:f.img_ai===true,lat:+f.lat,lng:+f.lng,free:f.free===true}));
  document.getElementById("checked").textContent=d.checked_at||"";checkedDate=d.checked_at||"";
  /* 11/30 p8: 예전 '저장'(fm-saved) 값은 한 번만 내 일정으로 옮긴다(값은 지우지 않고, 옮긴 id 는 fm-saved-moved 에 적힌다) */
  try{if(FM&&FM.planAbsorb){const by=new Map(ALL.map(f=>[f.id,f]));FM.planAbsorb(id=>by.has(id)?planItem(by.get(id)):null);SAVED=planIds()}}catch(e){}
  await yieldT();
  ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(pinLayer).on("click",()=>pick(f.id,false));
-  /* 마우스를 올리면 사진·이름·날짜 미리보기(마우스가 있는 기기만). 사진은 한국관광공사 공공누리 자료 */
-  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)};color:${ink(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span class="ftype">${glyB(f.type)}${tType(f.type)}</span><span>${span(f)} · ${tReg(f.region)} ${f.city}</span>${f.last_held?`<span>${f.last_held}</span>`:""}<span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1});
+  /* 마우스를 올리면 사진·이름·날짜 미리보기(마우스가 있는 기기만). 사진은 한국관광공사 공공누리 자료 또는 지정된 AI 예시 이미지 */
+  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);const wxc=wxChip(f.region+"|"+f.city)||wxChip(f.region);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)};color:${ink(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span class="ftype">${glyB(f.type)}${tType(f.type)}${wxc?" · "+wxc:""}</span><span>${span(f)} · ${tReg(f.region)} ${f.city}</span>${f.last_held?`<span>${f.last_held}</span>`:""}<span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${f.img_ai?WXL_AI:t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1});
   /* 11/29 터치 기기: 핀을 길게 누르면 종류 전체 이름 + 축제 이름을 잠깐 보여 준다 */
   else markers[f.id].on("contextmenu",ev=>{ev.originalEvent&&ev.originalEvent.preventDefault&&ev.originalEvent.preventDefault();if(lpTip)map.closeTooltip(lpTip);
    lpTip=L.tooltip({direction:"top",offset:[0,-30],className:"lptip"}).setLatLng([f.lat,f.lng]).setContent(`<span class="ftype" style="display:inline-flex;align-items:center;gap:6px">${glyB(f.type)}<b>${tType(f.type)}</b></span> · ${f.name}`);
