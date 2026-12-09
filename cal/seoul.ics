@@ -20,6 +20,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-32/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm3-38@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261110
+DTEND;VALUE=DATE:20270101
+SUMMARY:더현대 서울 크리스마스 빌리지
+LOCATION:서울 영등포구 더현대 서울 5층
+URL:https://festivalmap.kr/festival/sm3-38/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-38/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nv-09@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261119
@@ -153,6 +165,19 @@ LOCATION:서울 중구 동대문디자인플라자(DDP) 전면부 및 일
  대
 URL:https://festivalmap.kr/festival/sm2-29/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-29/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-27@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270215
+SUMMARY:서울 한강 눈썰매장
+LOCATION:서울 송파·강남·영등포 뚝섬·잠원·여의도 한강
+ 공원
+URL:https://festivalmap.kr/festival/sm-27/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-27/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT

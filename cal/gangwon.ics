@@ -71,4 +71,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-507599/\n가
  기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:kto-1882134@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270215
+SUMMARY:철원 한탄강 얼음트레킹 축제
+LOCATION:강원 철원군 강원특별자치도 철원군 동송읍 장흥
+ 리 725
+URL:https://festivalmap.kr/festival/kto-1882134/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1882134/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

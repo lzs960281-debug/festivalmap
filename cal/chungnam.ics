@@ -79,4 +79,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2531702/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:sm-10@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270322
+SUMMARY:논산 세계딸기산업엑스포
+LOCATION:충남 논산시 논산시민가족공원·딸기향농촌테마
+ 공원
+URL:https://festivalmap.kr/festival/sm-10/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-10/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

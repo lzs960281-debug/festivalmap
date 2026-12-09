@@ -20,6 +20,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4153641/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm-20@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20270215
+SUMMARY:봉화 분천 산타마을
+LOCATION:경북 봉화군 소천면 분천역 일원
+URL:https://festivalmap.kr/festival/sm-20/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-20/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nv-17@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -29,6 +41,18 @@ LOCATION:경북 안동시 도산면 안동국제컨벤션센터 옥상정
  원
 URL:https://festivalmap.kr/festival/nv-17/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-17/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-18@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:상주 곶감축제
+LOCATION:경북 상주시 경상감영공원 일원
+URL:https://festivalmap.kr/festival/sm-18/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-18/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT

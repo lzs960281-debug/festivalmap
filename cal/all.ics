@@ -32,6 +32,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2789700/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm3-38@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261110
+DTEND;VALUE=DATE:20270101
+SUMMARY:더현대 서울 크리스마스 빌리지
+LOCATION:서울 영등포구 더현대 서울 5층
+URL:https://festivalmap.kr/festival/sm3-38/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-38/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nv-09@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261119
@@ -41,6 +53,18 @@ LOCATION:서울 송파구 잠실 롯데월드타워 월드파크 잔디광
  장
 URL:https://festivalmap.kr/festival/nv-09/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-09/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-26@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270201
+SUMMARY:제주 휴애리 동백축제
+LOCATION:제주 서귀포시 남원읍 휴애리자연생활공원
+URL:https://festivalmap.kr/festival/sm-26/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-26/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -440,6 +464,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-29/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm-27@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270215
+SUMMARY:서울 한강 눈썰매장
+LOCATION:서울 송파·강남·영등포 뚝섬·잠원·여의도 한강
+ 공원
+URL:https://festivalmap.kr/festival/sm-27/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-27/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm-28@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -500,6 +537,18 @@ LOCATION:강원 횡성군 강원특별자치도 횡성군 횡성읍 문예
 URL:https://festivalmap.kr/festival/kto-4181749/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4181749/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-20@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20270215
+SUMMARY:봉화 분천 산타마을
+LOCATION:경북 봉화군 소천면 분천역 일원
+URL:https://festivalmap.kr/festival/sm-20/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-20/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -716,6 +765,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-507599/\n가
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-1882134@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270215
+SUMMARY:철원 한탄강 얼음트레킹 축제
+LOCATION:강원 철원군 강원특별자치도 철원군 동송읍 장흥
+ 리 725
+URL:https://festivalmap.kr/festival/kto-1882134/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1882134/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-2531702@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270120
@@ -728,6 +790,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2531702/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm-18@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:상주 곶감축제
+LOCATION:경북 상주시 경상감영공원 일원
+URL:https://festivalmap.kr/festival/sm-18/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-18/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:nv-28@festivalmap.kr
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270122
@@ -736,6 +810,19 @@ SUMMARY:영동곶감축제(2027)
 LOCATION:충북 영동군 영동천 하상주차장 일원
 URL:https://festivalmap.kr/festival/nv-28/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-28/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm-10@festivalmap.kr
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270322
+SUMMARY:논산 세계딸기산업엑스포
+LOCATION:충남 논산시 논산시민가족공원·딸기향농촌테마
+ 공원
+URL:https://festivalmap.kr/festival/sm-10/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-10/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
