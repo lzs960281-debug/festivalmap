@@ -380,8 +380,8 @@ DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261213
 SUMMARY:부안 설(雪)숭어축제
-LOCATION:전북 부안군 전북특별자치도 부안군 부안읍 서외
- 리
+LOCATION:전북 부안군 전북 부안군 부안상설시장 공영주차
+ 장 일원
 URL:https://festivalmap.kr/festival/kto-2930662/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2930662/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
@@ -489,6 +489,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-28/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm2-35@festivalmap.kr
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270211
+SUMMARY:부산 온천천 빛 축제
+LOCATION:부산 동래구 온천천 산책로(동래역 4번 출구 하부~
+ 수안초 앞)
+URL:https://festivalmap.kr/festival/sm2-35/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-35/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm3-39@festivalmap.kr
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -560,6 +573,19 @@ SUMMARY:한강페스티벌
 LOCATION:서울 영등포구 서울시 영등포구 여의도동 8
 URL:https://festivalmap.kr/festival/kto-2828431/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2828431/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-3315407@festivalmap.kr
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 제5차 제물포웨이브마켓
+LOCATION:인천 제물포구 인천 상상플랫폼 웨이브홀·웨이브
+ 데크(월미로 33)
+URL:https://festivalmap.kr/festival/kto-3315407/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3315407/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT

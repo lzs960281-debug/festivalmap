@@ -57,4 +57,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3522322/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:kto-3315407@festivalmap.kr
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 제5차 제물포웨이브마켓
+LOCATION:인천 제물포구 인천 상상플랫폼 웨이브홀·웨이브
+ 데크(월미로 33)
+URL:https://festivalmap.kr/festival/kto-3315407/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-3315407/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

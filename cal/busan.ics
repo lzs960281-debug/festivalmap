@@ -58,4 +58,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4088149/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:sm2-35@festivalmap.kr
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270211
+SUMMARY:부산 온천천 빛 축제
+LOCATION:부산 동래구 온천천 산책로(동래역 4번 출구 하부~
+ 수안초 앞)
+URL:https://festivalmap.kr/festival/sm2-35/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-35/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
