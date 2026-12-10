@@ -6,7 +6,16 @@
 (function () {
   "use strict";
 
-  var SVG_ATTR = 'viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"';
+  var SVG_ATTR = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"';
+  function makeSvgNode(markup) {
+    try {
+      var doc = new DOMParser().parseFromString(markup, "image/svg+xml");
+      if (doc && doc.documentElement && doc.documentElement.tagName.toLowerCase() === "svg") {
+        return document.importNode(doc.documentElement, true);
+      }
+    } catch (e) {}
+    return null;
+  }
   var ICONS = {
     winter: '<svg ' + SVG_ATTR + '><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.6 4.8L12 7l2.4-2.2M9.6 19.2L12 17l2.4 2.2"/></g></svg>',
     spring: '<svg ' + SVG_ATTR + '><g fill="currentColor"><circle cx="12" cy="6.2" r="3.2"/><circle cx="17.5" cy="10.2" r="3.2"/><circle cx="15.4" cy="16.6" r="3.2"/><circle cx="8.6" cy="16.6" r="3.2"/><circle cx="6.5" cy="10.2" r="3.2"/></g><circle cx="12" cy="12" r="2.2" fill="#ffe066"/></svg>',
@@ -232,7 +241,9 @@
   var labelTxt = dd ? (dd.text[lang] || dd.text.ko) : (sn.badge[lang] || sn.badge.ko);
   var logos = document.querySelectorAll(".glogo .logo, .top .logo i");
   for (var li = 0; li < logos.length; li++) {
-    logos[li].innerHTML = svgHtml;
+    logos[li].textContent = "";
+    var lgSvg = makeSvgNode(svgHtml);
+    if (lgSvg) logos[li].appendChild(lgSvg);
     logos[li].classList.add("fm-dlogo");
     logos[li].setAttribute("title", labelTxt);
   }
@@ -244,8 +255,16 @@
     var hday = document.getElementById("hday");
     if (dd && hday) {
       hday.className = "hday fm-dd fm-dd-m-" + dd.mood + " dd-" + dkey;
-      hday.innerHTML = '<span class="fm-dd-ico" aria-hidden="true">' + svgHtml + '</span><span></span>';
-      hday.lastChild.textContent = labelTxt;
+      hday.textContent = "";
+      var hIco = document.createElement("span");
+      hIco.className = "fm-dd-ico";
+      hIco.setAttribute("aria-hidden", "true");
+      var hSvg = makeSvgNode(svgHtml);
+      if (hSvg) hIco.appendChild(hSvg);
+      var hTxt = document.createElement("span");
+      hTxt.textContent = labelTxt;
+      hday.appendChild(hIco);
+      hday.appendChild(hTxt);
       hday.hidden = false;
     }
 
@@ -334,8 +353,18 @@
       bar.id = "fm-dbar";
       bar.className = "fm-dbar fm-dd-m-" + dd.mood + " dd-" + dkey;
       bar.setAttribute("role", "note");
-      bar.innerHTML = '<div class="fm-dbar-in"><span class="fm-dd-ico" aria-hidden="true">' + svgHtml + '</span><span></span></div>';
-      bar.querySelector(".fm-dbar-in").lastChild.textContent = labelTxt;
+      var bIn = document.createElement("div");
+      bIn.className = "fm-dbar-in";
+      var bIco = document.createElement("span");
+      bIco.className = "fm-dd-ico";
+      bIco.setAttribute("aria-hidden", "true");
+      var bSvg = makeSvgNode(svgHtml);
+      if (bSvg) bIco.appendChild(bSvg);
+      var bTxt = document.createElement("span");
+      bTxt.textContent = labelTxt;
+      bIn.appendChild(bIco);
+      bIn.appendChild(bTxt);
+      bar.appendChild(bIn);
       hdr.insertAdjacentElement("afterend", bar);
     }
   }
