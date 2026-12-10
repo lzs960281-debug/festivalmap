@@ -32,7 +32,10 @@ button,select,input{font:inherit;color:inherit}
 a{color:var(--focus)}
 /* 3단: 왼쪽 목록 360px | 지도(남는 폭 전부) | 오른쪽 추천·상세 290px. 1280px 미만은 오른쪽 칸을 숨기고 그 내용을 왼쪽 패널의 '추천 축제' 탭으로 옮긴다 */
 .app{display:grid;grid-template-columns:360px minmax(0,1fr);height:calc(100vh - 52px);height:calc(100dvh - 52px)}
-.gbar{position:sticky;top:0;z-index:1100;height:52px;background:var(--panel);border-bottom:1px solid var(--line)}.gin{height:52px;display:flex;align-items:center;gap:20px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.gin::-webkit-scrollbar{display:none}.gin.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}@media(max-width:480px){.gin{gap:8px;padding:0 12px}.gname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gnav{gap:0}.gnav a{font-size:13px;padding:10px 7px}}.glogo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px;white-space:nowrap;flex:none}.glogo .logo{width:28px;height:28px;font-size:14px}.gnav{display:flex;gap:2px;flex:none}.gnav a{font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}.gnav a:hover{background:var(--bg-sub);color:var(--ink)}.gnav a[aria-current]{color:var(--ink);background:var(--bg-sub)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.bsub{font-size:14px;font-weight:700;color:var(--sub);flex:1}
+.gbar{position:sticky;top:0;z-index:1100;height:52px;background:var(--panel);border-bottom:1px solid var(--line)}
+.gbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--dd-a,var(--brand)),var(--dd-b,var(--brand)));pointer-events:none;z-index:2}
+.fm-dlogo{background:linear-gradient(135deg,var(--dd-a,var(--brand)),var(--dd-b,var(--brand)))!important;color:#fff!important;box-shadow:0 2px 6px rgba(31,35,40,.16)}
+.fm-dlogo svg{width:18px;height:18px;display:block}.gin{height:52px;display:flex;align-items:center;gap:20px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.gin::-webkit-scrollbar{display:none}.gin.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}@media(max-width:480px){.gin{gap:8px;padding:0 12px}.gname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gnav{gap:0}.gnav a{font-size:13px;padding:10px 7px}}.glogo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px;white-space:nowrap;flex:none}.glogo .logo{width:28px;height:28px;font-size:14px}.gnav{display:flex;gap:2px;flex:none}.gnav a{font-size:14px;font-weight:600;color:var(--sub);text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap}.gnav a:hover{background:var(--bg-sub);color:var(--ink)}.gnav a[aria-current]{color:var(--ink);background:var(--bg-sub)}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.bsub{font-size:14px;font-weight:700;color:var(--sub);flex:1}
 .rside{display:none}
 @media (min-width:1280px){
  .app{grid-template-columns:360px minmax(0,1fr) 290px}
@@ -206,10 +209,15 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .season-autumn .ground{background:linear-gradient(transparent,rgba(214,150,80,.35))}
 .season-spring .scard{border-top:2px solid #f4a7c0}.season-summer .scard{border-top:2px solid #4db3e6}.season-autumn .scard{border-top:2px solid #e08a3c}
 @media (max-width:1099px){.sdeco .ch.opt{display:none}}
-/* 기념일·공휴일 리본: 날짜가 맞을 때만 지도 위 가운데(클릭 통과) */
-.hday{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:660;pointer-events:none;padding:4px 14px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(200,60,60,.3);color:#a4262c;box-shadow:0 2px 8px rgba(31,35,40,.1)}
-.hday.newyear{border-color:rgba(200,150,40,.4);color:#7d5600}.hday.calm{border-color:rgba(60,80,110,.3);color:#2c3e57}.hday.fest{border-color:rgba(220,90,120,.3);color:#a4235a}.hday.xmas{border-color:rgba(200,60,60,.3);color:#a4262c}
-@media (max-width:1099px){.hday{top:10px;font-size:12px}}
+/* 기념일·공휴일 리본: 날짜가 맞을 때만 지도 위 가운데(클릭 통과 · 좌측 줌/우측 주말카드 회피) */
+.hday{position:absolute;left:56px;right:214px;top:16px;width:fit-content;margin:0 auto;z-index:660;pointer-events:none;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 270px);padding:5px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--dd-bg,rgba(255,255,255,.94));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--dd-bd,rgba(200,60,60,.3));color:var(--dd-ink,#a4262c);box-shadow:0 3px 12px rgba(31,35,40,.12)}
+.winter-on .hday{right:56px;top:24px;max-width:calc(100% - 112px)}
+.hday .fm-dd-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--dd-a,var(--brand));color:#fff}
+.hday .fm-dd-ico svg{width:13px;height:13px;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hday.fm-dd{background:var(--dd-dbg,#161b22);color:var(--dd-dink,#e6edf3);border-color:var(--dd-dbd,#30363d)}}
+:root[data-theme=dark] .hday.fm-dd{background:var(--dd-dbg,#161b22);color:var(--dd-dink,#e6edf3);border-color:var(--dd-dbd,#30363d)}
+.solemn-on .snow,.solemn-on .wdeco,.solemn-on .sdeco{display:none!important}
+@media (max-width:1099px){.hday,.winter-on .hday{left:52px;right:12px;top:10px;max-width:calc(100% - 64px);font-size:12px;padding:4px 11px}}
 /* 움직임 줄이기를 켠 기기: 장식은 멈춘 그림으로만 */
 @media (prefers-reduced-motion:reduce){.snow,.snow2,.garland,.garland::after,.flake,.deco,.tree::after,.sdeco .ch,.sheet.show{animation:none!important}.sleigh,.sdeco .pc{display:none!important}.pin,.rcard{transition:none}}
 /* 고른 축제 카드: 넓은 화면은 오른쪽 칸, 중간 화면은 지도 위, 휴대폰은 아래에서 올라오는 판 */
@@ -535,14 +543,14 @@ h2.sec{margin:0}
  <aside class="side">
   <div class="top">
    <div class="brand"><h1 class="vh">韓国お祭りマップ</h1><span class="bsub"></span><select class="langsel" id="langsel" aria-label="言語"><option value="../">한국어</option><option value="../en/">English</option><option value="../zh/">简体中文</option><option value="../ja/" selected>日本語</option></select></div>
-   <div class="hook" id="hook"><p class="hk1"><b>今冬の韓国のお祭り、終わる前に</b><span class="hkm">終了間近から無料まで、地図でひと目で</span></p><p class="hkw" id="hkW"><b><span id="hWk">7</span><small>件</small></b><span>今週末に終了</span></p><a class="hklink" href="theme/winter-picks/"><span aria-hidden="true">❄</span> 韓国の冬祭り10選 →</a></div><p class="lead">この冬、韓国のどこでどんなお祭りが開かれる?日程は韓国観光公社の登録情報と主催者の公式発表をもとにしています。</p><p class="srcline" id="srcline">情報出典:韓国観光公社・各自治体・祭り公式案内 · 最終更新 2026-12-09</p>
+   <div class="hook" id="hook"><p class="hk1"><b>今冬の韓国のお祭り、終わる前に</b><span class="hkm">終了間近から無料まで、地図でひと目で</span></p><p class="hkw" id="hkW"><b><span id="hWk">7</span><small>件</small></b><span>今週末に終了</span></p><a class="hklink" href="theme/winter-picks/"><span aria-hidden="true">❄</span> 韓国の冬祭り10選 →</a></div><p class="lead">この冬、韓国のどこでどんなお祭りが開かれる?日程は韓国観光公社の登録情報と主催者の公式発表をもとにしています。</p><p class="srcline" id="srcline">情報出典:韓国観光公社・各自治体・祭り公式案内 · 最終更新 2026-12-10</p>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="お祭り・地域を検索(例:江原道、初日の出)"></label>
   </div>
   <div class="chips" id="months"></div>
   <div class="chips" id="types"></div>
   <div class="rowx-wrap" id="rgns-wrap"><button type="button" class="rowx-btn prev" data-for="rgns" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="rgns" role="group"></div><button type="button" class="rowx-btn next" data-for="rgns" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
   <div class="rowx-wrap" id="gus-wrap" hidden><button type="button" class="rowx-btn prev" data-for="gus" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="gus" role="group" hidden></div><button type="button" class="rowx-btn next" data-for="gus" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
-  <p class="summary" aria-live="polite"><span class="stat">開催中 <b id="sLive">24</b>件</span><span class="stat">2週間以内に開始 <b id="sSoon">22</b>件</span></p>
+  <p class="summary" aria-live="polite"><span class="stat">開催中 <b id="sLive">24</b>件</span><span class="stat">2週間以内に開始 <b id="sSoon">28</b>件</span></p>
   <div class="nearrow"><button type="button" class="chip" id="nearbtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="nearlab">近い順</span></button><span class="nearmsg" id="nearmsg" role="status"></span></div>
   <div class="qbar" id="qbar" hidden></div>
   <div class="mapwrap" id="mapwrap-m"></div>
@@ -1054,46 +1062,7 @@ Promise.all([fetch(I18N.data||"data/festivals.json").then(r=>r.json()),fetch((I1
 }).catch(()=>{document.querySelector(".side").classList.add("ready");document.getElementById("loading").textContent=t("축제 정보를 불러오지 못했습니다.")});
 placeMap();
 </script>
-<script>/* 기념일·공휴일 장식: 양력 고정일은 아래 표, 음력(설·부처님오신날·추석)은 공식 월력요항으로 날짜를 확인한 해만 LUNAR 에 넣는다 */(function(){
-var t=new Date();t.setHours(0,0,0,0);var Y=t.getFullYear();
-/* [월,일,며칠 전부터,종류,문구] — 종류: fest(축하)·calm(차분)·newyear */
-var FIXED=[[1,1,0,"newyear","🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요"],[2,14,0,"fest","💝 발렌타인데이 · 둘이 가기 좋은 축제 찾아보세요"],
-[3,1,0,"calm","🇰🇷 3·1절 · 독립을 외친 그날을 기억합니다"],[3,14,0,"fest","🍬 화이트데이 · 데이트 코스로 축제 어때요?"],
-[4,5,1,"fest","🌱 식목일 · 나무 심는 날, 봄꽃 축제도 함께"],[5,5,1,"fest","🎈 어린이날 · 아이와 가기 좋은 축제 모아 보기"],
-[5,8,1,"fest","💐 어버이날 · 부모님과 함께 가는 축제"],[5,15,0,"fest","🍎 스승의 날 · 감사한 마음을 전하는 날"],
-[6,6,0,"calm","🇰🇷 현충일 · 나라를 위해 희생하신 분들을 기억합니다"],[7,17,0,"calm","📜 제헌절 · 헌법을 만든 날"],
-[8,15,1,"calm","🇰🇷 광복절 · 빛을 되찾은 날을 기억합니다"],[10,1,0,"calm","🎖️ 국군의 날 · 고마운 마음을 전합니다"],
-[10,3,1,"fest","🏞️ 개천절 · 연휴 축제 나들이 계획해 보세요"],[10,9,1,"fest","ㄱㄴ 한글날 · 우리 글의 날, 한글 축제도 찾아보세요"],
-[10,31,1,"fest","🎃 할로윈 · 가을 밤 축제 모아 보기"],[11,11,0,"fest","🥢 빼빼로데이 · 오늘 같이 갈 축제 어때요?"]];
-/* 음력 공휴일: [YYYY-MM-DD 시작, YYYY-MM-DD 끝, 종류, 문구] — 확인된 해만 추가 */
-var LUNAR=[["2027-02-05","2027-02-09","fest","🧧 설 연휴 · 새해 복 많이 받으세요! 설맞이 행사 모아 보기"],["2027-02-20","2027-02-21","fest","🌕 정월대보름 · 달집태우기·달맞이 행사 찾아보세요"],
-["2027-05-12","2027-05-13","fest","🪷 부처님오신날 · 연등 행사 찾아보세요"],["2027-09-13","2027-09-16","fest","🌕 추석 연휴 · 풍성한 한가위 보내세요! 한가위 행사 모아 보기"]]; /* 2027 월력요항(우주항공청 2026-06-29 발표, korea.kr·KASI 자료표 대조 12/1): 설날 2/7, 연휴 2/6~8+대체 2/9, 대보름 2/21, 부처님오신날 5/13(KASI 자료표), 추석 9/15, 연휴 9/14~16 */
-var x=null;function D(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
-var m=t.getMonth()+1,d=t.getDate();
-if(m===12&&d>=18&&d<=25)x=["fest xmas","🎄 메리 크리스마스 · 크리스마스 축제 모아 보기"];
-else if(m===12&&d>=29||m===1&&d<=3)x=["newyear","🌅 새해 복 많이 받으세요 · 해맞이 축제 확인하세요"];
-for(var k=0;!x&&k<LUNAR.length;k++){if(t>=D(LUNAR[k][0])&&t<=D(LUNAR[k][1]))x=[LUNAR[k][2],LUNAR[k][3]]}
-for(var k=0;!x&&k<FIXED.length;k++){var f=FIXED[k],day=new Date(Y,f[0]-1,f[1]),from=new Date(day);from.setDate(day.getDate()-f[2]);if(t>=from&&t<=day)x=[f[3],f[4]]}
-var tr=window.I18N&&window.I18N.hday;if(x&&tr){x=tr[x[1]]?[x[0],tr[x[1]]]:null}
-var h=document.getElementById("hday");if(x&&h){h.className="hday "+x[0];h.textContent=x[1];h.hidden=false}})();</script>
-<script>/* 봄(3~5)·여름(6~8)·가을(9~10) 테마. 겨울(11~2)은 아래 스크립트. ?season=spring 처럼 미리보기 가능 */(function(){
-var q=(location.search.match(/season=(\w+)/)||[])[1],m=new Date().getMonth()+1;
-var S=q||({3:"spring",4:"spring",5:"spring",6:"summer",7:"summer",8:"summer",9:"autumn",10:"autumn"})[m];
-if(!S||S==="winter")return;var w=document.getElementById("mapwrap-d"),box=document.getElementById("sdeco"),card=document.getElementById("scard");if(!w||!box)return;
-var T={spring:{p:["🌸","🌸","💮","🌼"],ch:[["🌷",24,"l","250px","s"],["🌳",58,"r","240px",""],["🐝",28,"t","30%","b"],["🦋",30,"t","62%","b opt"],["🌱",30,"l","292px","s opt"],["🐣",30,"r","306px","b opt"]],
- card:["🌸 봄꽃 축제 시즌","벚꽃·유채·튤립 축제가 이어지는 때예요. 꽃 피는 시기는 날씨에 따라 1~2주 달라지니 개화 소식을 꼭 확인하세요."]},
- summer:{p:["💧","🫧","💧"],ch:[["⛱️",50,"l","250px","s"],["🏖️",54,"r","240px",""],["🐚",26,"l","300px","b opt"],["🍉",30,"r","304px","b opt"],["🐬",34,"t","40%","b opt"],["🌞",0,"","",""]],
- card:["🏖️ 여름 축제 시즌","바다·물놀이·불꽃 축제의 계절이에요. 한낮 더위와 소나기에 대비하고, 야간 행사는 막차 시간을 미리 확인하세요."]},
- autumn:{p:["🍁","🍂","🍁","🍃"],ch:[["🌾",48,"l","250px","s"],["🍁",56,"r","240px","s"],["🐿️",30,"l","298px","b opt"],["🌰",26,"r","300px","b opt"],["🎑",34,"t","45%","opt"]],
- card:["🍁 가을 축제 시즌","단풍·국화·먹거리 축제가 몰리는 때예요. 주말 정체가 심하니 대중교통이나 이른 출발을 추천해요."]}}[S];
-if(!T)return;w.classList.add("season-"+S);
-var g=document.createElement("div");g.className="ground";box.appendChild(g);
-for(var i=0;i<10;i++){var p=document.createElement("span");p.className="pc";p.textContent=T.p[i%T.p.length];p.style.left=(Math.random()*100)+"%";p.style.fontSize=(12+Math.random()*10)+"px";p.style.animationDuration=(16+Math.random()*14)+"s";p.style.animationDelay=(-Math.random()*20)+"s";box.appendChild(p)}
-T.ch.forEach(function(c){if(!c[1])return;var e=document.createElement("span");e.className="ch "+c[4];e.textContent=c[0];e.style.fontSize=Math.round(c[1]*.78)+"px";if(c[2]==="l"){e.style.left=c[3];e.style.bottom="12px"}else if(c[2]==="r"){e.style.right=c[3];e.style.bottom="11px"}else{e.style.left=c[3];e.style.top="70px"}box.appendChild(e)});
-var sc=window.I18N&&window.I18N.season;if(sc){if(!sc[S])card=null;else T.card=sc[S]}
-if(card&&innerWidth>=1100){card.innerHTML="<b>"+T.card[0]+"</b><span>"+T.card[1]+"</span><nav>"+(sc?"<a href='weekend/'>"+sc.weekend+"</a>":"<a href='weekend/'>이번 주말</a><a href='region/'>지역별</a><a href='guide/'>가이드</a>")+"</nav>";card.hidden=false}
-})();</script>
-<script>/* 겨울 장식은 11~2월만, 크리스마스 소품은 11/20~12/25만 */(function(){var q=(location.search.match(/season=(\w+)/)||[])[1];if(q&&q!=="winter")return;var t=new Date(),m=t.getMonth()+1,d=t.getDate(),w=document.getElementById("mapwrap-d");if(q==="winter"){m=12;d=10}if([11,12,1,2].indexOf(m)>-1){w.classList.add("winter-on");document.getElementById("wcard").hidden=false}if(!((m===11&&d>=20)||(m===12&&d<=25)))w.classList.add("xmas-off")})();</script>
+<script defer src="../assets/doodle.js?v=0db323c7"></script>
 <script>/* 11/30 패널 7차: '장식 끄기' 단추를 없앴다(장식은 항상 보이고, 움직임 줄이기 기기에서는 멈춘 그림). 예전에 저장해 둔 끄기 값은 지운다 */try{localStorage.removeItem("fm-deco")}catch(e){}</script>
 <!-- 2026-11-29 동접자 수(실제 숫자만, live-counter\worker.js). LIVE_URL 이 비어 있으면 아무것도 안 보임 -->
 <style>/* 11/29 rest2: 데스크톱에서 왼쪽 아래 배지가 목록 글자를 가려(1440 눈 확인) 지도 칸 위쪽 가운데로 */@media (min-width:900px){#live-badge{left:auto!important;bottom:auto!important;top:62px;right:50%;transform:translateX(50%)}}@media (min-width:1280px){#live-badge{right:calc(50% - 35px)}}</style><div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84" aria-hidden="true">●</span> <span id="live-t"></span></div>
