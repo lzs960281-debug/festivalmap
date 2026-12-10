@@ -1062,7 +1062,7 @@ Promise.all([fetch(I18N.data||"data/festivals.json").then(r=>r.json()),fetch((I1
 }).catch(()=>{document.querySelector(".side").classList.add("ready");document.getElementById("loading").textContent=t("축제 정보를 불러오지 못했습니다.")});
 placeMap();
 </script>
-<script defer src="../assets/doodle.js?v=0db323c7"></script>
+<script defer src="../assets/doodle.js?v=0db323c7"></script><script defer src="../assets/fn.js?v=3062d7e3"></script>
 <script>/* 11/30 패널 7차: '장식 끄기' 단추를 없앴다(장식은 항상 보이고, 움직임 줄이기 기기에서는 멈춘 그림). 예전에 저장해 둔 끄기 값은 지운다 */try{localStorage.removeItem("fm-deco")}catch(e){}</script>
 <!-- 2026-11-29 동접자 수(실제 숫자만, live-counter\worker.js). LIVE_URL 이 비어 있으면 아무것도 안 보임 -->
 <style>/* 11/29 rest2: 데스크톱에서 왼쪽 아래 배지가 목록 글자를 가려(1440 눈 확인) 지도 칸 위쪽 가운데로 */@media (min-width:900px){#live-badge{left:auto!important;bottom:auto!important;top:62px;right:50%;transform:translateX(50%)}}@media (min-width:1280px){#live-badge{right:calc(50% - 35px)}}</style><div id="live-badge" style="display:none;position:fixed;left:12px;bottom:12px;z-index:1200;background:rgba(17,17,17,.82);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none"><span style="color:#3ddc84" aria-hidden="true">●</span> <span id="live-t"></span></div>
