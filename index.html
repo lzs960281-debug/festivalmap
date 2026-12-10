@@ -20,7 +20,7 @@
 :root[data-theme=dark]{--bg:#0d1117;--bg-sub:#161b22;--panel:#161b22;--chip:#21262d;--line:#30363d;--line-soft:#21262d;--line-control:#6e7681;--ink:#e6edf3;--sub:#b1bac4;--mute:#9ea7b3;--brand-soft:#2d1612;--brand-fg:#ff8e7a;--focus:#4493f8;--live:#3fb950;--live-bg:#12261a;--soon:#f0883e;--soon-bg:#2b1a0c;--tbd:#d29922;--tbd-bg:#2a2000;--shadow-hover:0 3px 12px rgba(1,4,9,.5);--shadow:0 8px 24px rgba(1,4,9,.6);color-scheme:dark}/*/TOKENS*/
 /* 지도 전용 값: 바다·땅 색, 축제 종류 색(자료의 type 값과 이름이 같아야 한다) */
 :root{--sea:#d9e8f2;--land:#fdfdfc;--land-line:#aab4bf;
- --빛:#f2a516;--얼음:#1f6fd1;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#8a5a2b;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#6b7280}
+ --빛:#f2a516;--얼음:#1f6fd1;--눈:#5aa9e6;--해맞이:#ef6b3a;--먹거리:#a85520;--크리스마스:#1f9d55;--전통:#9b51e0;--기타:#4f46e5}
 /* 11/29 최고 수준 W7: 종류 글자 대비 4.5 이상 — 밝은 색(빛·눈·해맞이·크리스마스)은 어두운 글자, 얼음은 조금 진한 파랑(#2f80ed→#1f6fd1, 흰 글자 4.9) */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#0e1a22;--land:#22262b;--land-line:#4a5059}}
 :root[data-theme=dark]{--sea:#0e1a22;--land:#22262b;--land-line:#4a5059}
@@ -127,7 +127,7 @@ h1{flex:1;min-width:0;font-size:18px;font-weight:700;margin:0;letter-spacing:-.0
 .pin.dim{opacity:.35}
 .pin.hl{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 3px var(--focus),0 4px 10px rgba(31,35,40,.4)}
 .ftip-wrap{padding:0;border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}.ftip-wrap::before{border-top-color:var(--panel)}
-.ftip{width:220px;white-space:normal;display:grid;gap:3px;padding:0 0 10px;font-size:12px}.ftip img,.ftip .noimg{width:220px;height:124px;object-fit:cover;border-radius:11px 11px 0 0;display:block;background:var(--bg-sub)}.ftip .noimg{display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}.ftip b{font-size:14px;font-weight:600;padding:6px 12px 0;line-height:1.35}.ftip span{padding:0 12px;color:var(--sub)}.ftip .badge{justify-self:start;margin-left:12px}.ftip small{padding:0 12px;color:var(--mute);font-size:10.5px}
+.ftip{width:220px;white-space:normal;display:grid;gap:3px;padding:0 0 10px;font-size:12px}.ftip img,.ftip .noimg{width:220px;height:124px;object-fit:cover;border-radius:11px 11px 0 0;display:block;background:var(--bg-sub)}.ftip .noimg{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;font-weight:700;font-size:13px}.ftip .noimg .sc-wm{position:absolute;right:-8px;bottom:-14px;width:78px;height:78px;color:rgba(255,255,255,.15);pointer-events:none}.ftip .noimg .sc-ico{position:relative;z-index:1;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.ftip .noimg .sc-ico svg{width:20px;height:20px}.ftip .noimg .sc-tag{position:relative;z-index:1;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.48);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11.5px;font-weight:700;line-height:1.3}.ftip b{font-size:14px;font-weight:600;padding:6px 12px 0;line-height:1.35}.ftip span{padding:0 12px;color:var(--sub)}.ftip .badge{justify-self:start;margin-left:12px}.ftip small{padding:0 12px;color:var(--mute);font-size:10.5px}
 /* 지도 위 카드: 이번 주말(오른쪽 위), 범례(오른쪽 아래), 시즌 카드(왼쪽 아래), 바다 이름 */
 .sealabel{color:#5f86a6;font-size:14px;font-weight:600;letter-spacing:.6em;white-space:nowrap;opacity:.7;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
 .sealabel small{display:block;font-size:10.5px;letter-spacing:.15em;font-weight:500;opacity:.8}
@@ -463,16 +463,15 @@ h2.sec{margin:0}
 .chip{min-width:44px;justify-content:center}
 }
 @media (max-width:480px){.gnav a{padding-left:10px;padding-right:10px;margin:0 -5px}}
-/* 12/6 총괄 ④ '곧 끝나요' 카드 한 단계 더(사실만): 종류 그림을 크게 깐 띠, 마감 하루 안은 빨간 알약, 아래에 종류 이름 */
-.srow .scard2 .sc-top{height:72px;overflow:hidden;background:var(--c);background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.18))}
-.srow .scard2 .sc-wm{position:absolute;right:-6px;bottom:-22px;font-size:76px;line-height:1;font-weight:900;color:rgba(255,255,255,.22);pointer-events:none}
-.srow .scard2 .sc-wm svg{width:78px;height:78px;opacity:.28}
-.srow .scard2 .sc-ico,.srow .scard2 .sc-dd{position:relative;z-index:1}
-.srow .scard2 .sc-ico{width:42px;height:42px;background:rgba(255,255,255,.94);box-shadow:0 2px 6px rgba(0,0,0,.18);color:var(--c)!important;filter:saturate(1.2) brightness(.85)}
-.srow .scard2.sc-hot .sc-dd{background:#c62828;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.25)}
-.srow .scard2 .sc-b{flex:1;grid-template-rows:auto auto auto 1fr}
-.srow .scard2 .sc-ty{align-self:end;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sub);padding-top:6px;border-top:1px dashed var(--line);margin-top:2px}
-.srow .scard2 .sc-ty i{width:8px;height:8px;border-radius:50%;flex:none}
+/* 2026-12-11 UX 업그레이드: '곧 끝나요'·이미지 없는 카드 고급 테마 그라데이션+SVG 심볼+지역/테마 배지 + PC 좌우 화살표/휠/드래그 레일 */
+.sc-grad[data-type="빛"]{background:#0f172a;background-image:radial-gradient(circle at 86% 18%,rgba(251,191,36,.36),transparent 54%),linear-gradient(135deg,#0f172a 0%,#1e3a6e 56%,#314e89 100%)}
+.sc-grad[data-type="얼음"]{background:#0c2d57;background-image:radial-gradient(circle at 86% 16%,rgba(186,230,253,.32),transparent 54%),linear-gradient(135deg,#0c2d57 0%,#15569c 56%,#2b82c9 100%)}
+.sc-grad[data-type="눈"]{background:#173554;background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.32),transparent 52%),linear-gradient(135deg,#173554 0%,#2a5f94 56%,#488fc4 100%)}
+.sc-grad[data-type="해맞이"]{background:#3b1c4a;background-image:radial-gradient(circle at 86% 18%,rgba(253,224,71,.34),transparent 54%),linear-gradient(135deg,#3b1c4a 0%,#9a3412 52%,#ea580c 100%)}
+.sc-grad[data-type="먹거리"]{background:#5c2112;background-image:radial-gradient(circle at 86% 18%,rgba(253,186,116,.32),transparent 54%),linear-gradient(135deg,#5c2112 0%,#9a3d1f 55%,#c9602b 100%)}
+.sc-grad[data-type="크리스마스"]{background:#0d3b26;background-image:radial-gradient(circle at 86% 18%,rgba(250,204,21,.30),transparent 54%),linear-gradient(135deg,#0d3b26 0%,#14633e 56%,#1f8a52 100%)}
+.sc-grad[data-type="전통"]{background:#2e154a;background-image:radial-gradient(circle at 86% 18%,rgba(233,213,255,.30),transparent 54%),linear-gradient(135deg,#2e154a 0%,#5b2185 56%,#7e3bb5 100%)}
+.sc-grad[data-type="기타"],.sc-grad{background:#181a4a;background-image:radial-gradient(circle at 86% 18%,rgba(199,210,254,.32),transparent 54%),linear-gradient(135deg,#181a4a 0%,#3730a3 56%,#5b52d6 100%)}
 /* 12/5 대표님 "이쁘게·눈길 끌게"(회의 tmp/meeting-1205-fm-hook 1·2차): 겨울 밤 띠 카드·D-n/무료 배지·곧 끝나요 카드 */
 .hook{position:relative;overflow:hidden;margin:10px 0 0;padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,#13264a 0%,#1d3d70 58%,#2a5a92 100%);color:#fff;box-shadow:0 6px 18px rgba(19,38,74,.28);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
 .hook::after{content:"\2744";position:absolute;right:-8px;bottom:-22px;font-size:84px;line-height:1;color:rgba(255,255,255,.07);pointer-events:none}
@@ -482,20 +481,53 @@ h2.sec{margin:0}
 .hklink{grid-column:1/-1;justify-self:start;position:relative;z-index:1;margin-top:6px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:#ffd54a;color:#13264a;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .1s,background .12s}
 .hklink:hover{background:#ffe07a}.hklink:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.22)}.hklink:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .b-dd{background:#fdecea;color:#b3261e}.b-free{background:#e7f4ea;color:#1d6b33}
-.soonrow{margin:4px 0 6px}.soonrow .sec{color:#b3261e}.soonrow .srow{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.soonrow .srow::-webkit-scrollbar{display:none}
-.scard2{flex:none;width:196px;scroll-snap-align:start;text-align:left;border:0;border-radius:14px;background:var(--panel);padding:0;display:flex;flex-direction:column;cursor:pointer;font:inherit;color:inherit;box-shadow:0 2px 8px rgba(31,35,40,.13),0 0 0 1px var(--line);overflow:hidden;transition:transform .12s,box-shadow .12s}
-.scard2:hover,.scard2:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgba(31,35,40,.16),0 0 0 1px var(--line)}.scard2:active{transform:scale(.98)}
-.scard2 .sc-top{position:relative;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--c);background-image:radial-gradient(circle at 85% -20%,rgba(255,255,255,.35),transparent 55%)}
-.scard2 .sc-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}.scard2 .sc-ico svg{width:22px;height:22px}.scard2 .sc-ico{font-size:17px;font-weight:800}
-.scard2 .sc-dd{background:#fff;color:#b3261e;border-radius:10px;padding:4px 9px;font-size:18px;font-weight:800;line-height:1.1;box-shadow:0 1px 3px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
-.scard2 .sc-b{display:grid;gap:5px;padding:10px 12px 12px}.scard2 b{font-size:14.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.scard2 small{color:var(--sub);font-size:12.5px}.scard2 .badge{margin-left:0;justify-self:start}
+.soonrow{margin:4px 0 6px}
+.soonrow-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 8px 6px;border-bottom:1px solid var(--line-soft)}
+.soonrow-hd .sec{position:static;border:0;padding:0;margin:0;color:#b3261e;font-size:13.5px;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .soonrow-hd .sec{color:#ff8e7a}}
+:root[data-theme=dark] .soonrow-hd .sec{color:#ff8e7a}
+.srow-nav{display:inline-flex;align-items:center;gap:6px;flex:none}
+.srow-nav[hidden]{display:none}
+.srow-btn{width:32px;height:32px;border:1px solid var(--line-control);background:var(--panel);color:var(--ink);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;line-height:1;cursor:pointer;padding:0;transition:background .12s,border-color .12s,color .12s,opacity .12s}
+.srow-btn:hover:not(:disabled){background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.srow-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.srow-btn:disabled{opacity:.34;cursor:default}
+@media (max-width:860px),(pointer:coarse){.srow-btn{width:44px;height:44px;font-size:22px;border-radius:10px}}
+.srow-wrap{position:relative}
+.srow-wrap::before,.srow-wrap::after{content:"";position:absolute;top:0;bottom:10px;width:14px;pointer-events:none;z-index:2;opacity:0;transition:opacity .15s}
+.srow-wrap::before{left:0;background:linear-gradient(90deg,var(--panel) 0%,transparent)}
+.srow-wrap::after{right:0;background:linear-gradient(270deg,var(--panel) 0%,transparent)}
+.srow-wrap.ovf-l::before,.srow-wrap.ovf-r::after{opacity:1}
+.soonrow .srow{display:flex;align-items:stretch;gap:10px;overflow-x:auto;padding:8px 12px 12px;scroll-padding-left:12px;scroll-padding-right:12px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.soonrow .srow::-webkit-scrollbar{display:none}
+.soonrow .srow:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:10px}
+@media (hover:hover) and (pointer:fine){.soonrow .srow.can-scroll{cursor:grab}.soonrow .srow.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}}
+.scard2{flex:none;width:214px;scroll-snap-align:start;text-align:left;border:0;border-radius:14px;background:var(--panel);padding:0;display:flex;flex-direction:column;cursor:pointer;font:inherit;color:inherit;box-shadow:0 2px 8px rgba(31,35,40,.12),0 0 0 1px var(--line);overflow:hidden;transition:transform .12s,box-shadow .12s}
+@media (max-width:420px){.scard2{width:min(214px,74vw)}}
+.scard2:hover,.scard2:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,35,40,.16),0 0 0 1px var(--line-control)}.scard2:active{transform:scale(.98)}
+.scard2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.scard2 .sc-top{position:relative;height:88px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:10px 11px 9px;color:#fff}
+.scard2 .sc-wm{position:absolute;right:-8px;bottom:-14px;width:72px;height:72px;color:rgba(255,255,255,.14);pointer-events:none}
+.scard2 .sc-wm svg{width:100%;height:100%;display:block}
+.scard2 .sc-bar{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.scard2 .sc-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(0,0,0,.16);flex:none}
+.scard2 .sc-ico svg{width:19px;height:19px;display:block}
+.scard2 .sc-dd{background:#fff;color:#b3261e;border-radius:9px;padding:3px 9px;font-size:15px;font-weight:800;line-height:1.25;box-shadow:0 2px 6px rgba(0,0,0,.22);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scard2.sc-hot .sc-dd{background:#c62828;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.88),0 2px 6px rgba(0,0,0,.28)}
+.scard2 .sc-tag{position:relative;z-index:1;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.48);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.scard2 .sc-b{flex:1;display:flex;flex-direction:column;gap:5px;padding:10px 12px 11px}
+.scard2 b{font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard2 small{color:var(--sub);font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard2 .sc-ty{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sub);padding-top:7px;border-top:1px dashed var(--line-soft)}
+.scard2 .sc-ty i{width:8px;height:8px;border-radius:50%;flex:none}
+.scard2 .sc-ty .badge{margin-left:auto;font-size:11px;padding:0 7px;line-height:1.5}
 .rc-body span.rc-bd{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px;overflow:visible}.rc-body span.rc-bd .badge{display:inline-flex;margin-left:0;font-size:11.5px}
 .rcard{transition:transform .12s,box-shadow .12s}.rcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,35,40,.12)}.rcard:active{transform:scale(.99)}
 .item{transition:background .12s}.item:active{background:var(--bg-sub)}.item h3{font-weight:700}
 @media (max-width:760px){.hook{margin-top:6px;padding:10px 12px;gap:6px 10px}.hook::after{font-size:64px;bottom:-18px}.hk1{grid-column:1/-1}.hk1 b{font-size:15.5px}.hk1 .hkm{display:none}.hook~.lead{display:none}
  .hkw{grid-row:2;grid-column:2;display:flex;align-items:center;gap:5px;text-align:left}.hkw b{font-size:22px}.hkw>span{font-size:11px;line-height:1.2;max-width:5.5em}.hklink{grid-row:2;grid-column:1;justify-self:stretch;margin-top:0;min-height:36px;padding:5px 11px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  .hook~.srcline{display:none} /* 휴대폰: 출처 한 줄은 바닥 안내(같은 내용)로 — 지도 밀림 줄이기 */}
-@media (prefers-reduced-motion:reduce){.scard2,.rcard,.hklink{transition:none}.scard2:hover,.rcard:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.scard2,.rcard,.hklink,.srow-btn,.srow-wrap::before,.srow-wrap::after{transition:none}.scard2:hover,.rcard:hover{transform:none}}
 /* 2026-12-08 6인 임원회의 확정 개편: 상태 3탭 + 12개 더보기 + 2줄 컴팩트 카드 + 상세 직행 + 상단 신뢰·빠른 필터 + CLS 0 광고 자리 + 모바일 지도↔목록 플로팅 */
 .qbar{margin:8px 16px 2px;padding:8px 10px;border-radius:10px;background:var(--bg-sub);border:1px solid var(--line-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;font-size:12.5px;color:var(--sub)}
 .qbar-meta{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -543,14 +575,14 @@ h2.sec{margin:0}
  <aside class="side">
   <div class="top">
    <div class="brand"><h1 class="vh">전국 축제 지도</h1><span class="bsub">축제 찾기</span><select class="langsel" id="langsel" aria-label="언어 선택 (Language)"><option value="./" selected>한국어</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option></select></div>
-   <div class="hook" id="hook"><p class="hk1"><b>올겨울 축제, 끝나기 전에</b><span class="hkm">마감 임박부터 무료까지 한눈에</span></p><p class="hkw" id="hkW"><b><span id="hWk">7</span><small>곳</small></b><span>이번 주말에 끝나요</span></p><a class="hklink" href="theme/winter-picks/"><span aria-hidden="true">❄</span> 올겨울 한국 축제 10곳 →</a></div><p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p><p class="srcline" id="srcline">정보 출처: 한국관광공사·각 지자체·축제 공식 안내 · 마지막 갱신 2026-12-10</p>
+   <div class="hook" id="hook"><p class="hk1"><b>올겨울 축제, 끝나기 전에</b><span class="hkm">마감 임박부터 무료까지 한눈에</span></p><p class="hkw" id="hkW"><b><span id="hWk">7</span><small>곳</small></b><span>이번 주말에 끝나요</span></p><a class="hklink" href="theme/winter-picks/"><span aria-hidden="true">❄</span> 올겨울 한국 축제 10곳 →</a></div><p class="lead">이번 겨울, 어디서 무슨 축제가 열릴까요? 한국관광공사에 등록된 일정과 주최 측 공식 발표만 모았습니다.</p><p class="srcline" id="srcline">정보 출처: 한국관광공사·각 지자체·축제 공식 안내 · 마지막 갱신 2026-12-11</p>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="축제·지역 검색 (예: 강원, 해맞이)"></label>
   </div>
   <div class="chips" id="months"></div>
   <div class="chips" id="types"></div>
   <div class="rowx-wrap" id="rgns-wrap"><button type="button" class="rowx-btn prev" data-for="rgns" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="rgns" role="group"></div><button type="button" class="rowx-btn next" data-for="rgns" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
   <div class="rowx-wrap" id="gus-wrap" hidden><button type="button" class="rowx-btn prev" data-for="gus" data-dir="-1" hidden><span aria-hidden="true">&#8249;</span></button><div class="chips rowx" id="gus" role="group" hidden></div><button type="button" class="rowx-btn next" data-for="gus" data-dir="1" hidden><span aria-hidden="true">&#8250;</span></button></div>
-  <p class="summary" aria-live="polite"><span class="stat">지금 열리는 중 <b id="sLive">24</b>곳</span><span class="stat">2주 안 시작 <b id="sSoon">30</b>곳</span></p>
+  <p class="summary" aria-live="polite"><span class="stat">지금 열리는 중 <b id="sLive">32</b>곳</span><span class="stat">2주 안 시작 <b id="sSoon">22</b>곳</span></p>
   <div class="nearrow"><button type="button" class="chip" id="nearbtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="nearlab">내 주변 순</span></button><span class="nearmsg" id="nearmsg" role="status"></span></div>
   <div class="qbar" id="qbar" hidden></div>
   <div class="mapwrap" id="mapwrap-m"></div>
@@ -586,7 +618,7 @@ var I18N0=window.I18N||{};
 setTimeout(function(){var s=document.querySelector(".side");if(s)s.classList.add("ready")},4000); /* 제미나이 11/29: 본 스크립트가 못 돌아도(옛 브라우저·자료 실패) 4초 뒤 목록·바닥 안내는 보이게 */
 // 2026-11-28 리디자인으로 새로 생긴 문구(탭·장식 토글). 사전 파일을 건드리지 않게 여기에 4개 언어를 함께 둔다.
 var XT=({ko:{list:"축제 목록",home:"추천 축제",tabs:"목록 보기 방식",today:"오늘",week:"이번 주",lh:"축제 목록",near:"내 주변 순",near_wait:"위치 확인 중…",near_fail:"위치를 쓸 수 없어요. 지도에서 시·도를 눌러 찾아 주세요.",near_on:"가까운 순으로 보는 중 · 다시 누르면 꺼져요",yr:"{y}년",yr_note:"{y}년 날짜가 공식 발표된 축제만 보여요.",yr_more:" 날짜가 아직 발표되지 않은 축제 {n}개는 제외했어요.",rg_lab:"시·도",g_lab:"시·군·구",g_all:"전체",this_m:"이번 달",next_m:"다음 달",more_d:"날짜 더",more_aria:"연도·달 단추 더 보기",more_t:"더 보기",less_t:"접기",more_t_aria:"종류·날짜 확정 단추 더 보기",sc_prev:"이전 지역 보기",sc_next:"다음 지역 보기"},en:{list:"All festivals",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable. Tap a province on the map instead.",near_on:"Sorted by distance · tap again to turn off",yr:"{y}",yr_note:"Showing only festivals with officially announced {y} dates.",yr_more:" {n} festivals without announced dates yet are hidden.",yr_more1:" 1 festival without announced dates yet is hidden.",rg_lab:"Province",g_lab:"City/County",g_all:"All",this_m:"This month",next_m:"Next month",more_d:"More dates",more_aria:"Show year and month buttons",more_t:"More",less_t:"Less",more_t_aria:"Show more type and date-status buttons",sc_prev:"Scroll regions left",sc_next:"Scroll regions right"},zh:{list:"全部庆典",home:"推荐",tabs:"列表视图",today:"今天",week:"本周",lh:"庆典列表",near:"离我最近",near_wait:"正在定位…",near_fail:"无法获取位置。请在地图上点选地区。",near_on:"按距离排序中 · 再点一次关闭",yr:"{y}年",yr_note:"仅显示已正式公布{y}年日期的庆典。",yr_more:"另有{n}个庆典尚未公布日期，未显示。",rg_lab:"省市",g_lab:"市郡区",g_all:"全部",this_m:"本月",next_m:"下个月",more_d:"更多日期",more_aria:"显示年份和月份按钮",more_t:"更多",less_t:"收起",more_t_aria:"显示更多类型和日期状态按钮",sc_prev:"向左滚动地区",sc_next:"向右滚动地区"},ja:{list:"祭り一覧",home:"おすすめ",tabs:"リスト表示",today:"今日",week:"今週",lh:"祭り一覧",near:"近い順",near_wait:"位置を確認中…",near_fail:"位置情報を使えません。地図で地域を選んでください。",near_on:"近い順に表示中 · もう一度押すとオフ",yr:"{y}年",yr_note:"{y}年の日程が公式発表された祭りだけを表示しています。",yr_more:"日程が未発表の{n}件は表示していません。",rg_lab:"地域",g_lab:"市郡区",g_all:"すべて",this_m:"今月",next_m:"来月",more_d:"日付をもっと",more_aria:"年・月のボタンをもっと表示",more_t:"もっと見る",less_t:"閉じる",more_t_aria:"種類・日程確定のボタンをもっと表示",sc_prev:"前の地域を見る",sc_next:"次の地域を見る"}})[I18N0.lang||"ko"]||{list:"List",home:"Picks",tabs:"List view",today:"Today",week:"This week",lh:"Festival list",near:"Nearest first",near_wait:"Locating…",near_fail:"Location unavailable.",near_on:"Sorted by distance",sc_prev:"Scroll regions left",sc_next:"Scroll regions right"};
-var HK=({ko:{dd_chip:"D-7 마감",dd_aria:"7일 안에 끝나는 열리는 중 축제만",dd0:"오늘까지",dd:"D-{n}",free:"무료",row:"곧 끝나요"},en:{dd_chip:"Ends within 7 days",dd_aria:"Only festivals now on that end within 7 days",dd0:"Last day",dd:"{n} days left",free:"Free",row:"Ending soon"},zh:{dd_chip:"7天内结束",dd_aria:"只看7天内结束的进行中庆典",dd0:"今天结束",dd:"还剩{n}天",free:"免费",row:"即将结束"},ja:{dd_chip:"7日以内に終了",dd_aria:"開催中で7日以内に終わるお祭りだけ",dd0:"本日まで",dd:"あと{n}日",free:"無料",row:"まもなく終了"}})[I18N0.lang||"ko"]||{dd_chip:"Ends within 7 days",dd0:"Last day",free:"Free",row:"Ending soon"};
+var HK=({ko:{dd_chip:"D-7 마감",dd_aria:"7일 안에 끝나는 열리는 중 축제만",dd0:"오늘까지",dd:"D-{n}",free:"무료",row:"곧 끝나요",prev:"이전 마감 임박 축제",next:"다음 마감 임박 축제"},en:{dd_chip:"Ends within 7 days",dd_aria:"Only festivals now on that end within 7 days",dd0:"Last day",dd:"{n} days left",free:"Free",row:"Ending soon",prev:"Previous ending-soon festivals",next:"Next ending-soon festivals"},zh:{dd_chip:"7天内结束",dd_aria:"只看7天内结束的进行中庆典",dd0:"今天结束",dd:"还剩{n}天",free:"免费",row:"即将结束",prev:"上一个即将结束的庆典",next:"下一个即将结束的庆典"},ja:{dd_chip:"7日以内に終了",dd_aria:"開催中で7日以内に終わるお祭りだけ",dd0:"本日まで",dd:"あと{n}日",free:"無料",row:"まもなく終了",prev:"前のまもなく終了する祭り",next:"次のまもなく終了する祭り"}})[I18N0.lang||"ko"]||{dd_chip:"Ends within 7 days",dd0:"Last day",free:"Free",row:"Ending soon",prev:"Previous ending-soon festivals",next:"Next ending-soon festivals"};
 var UI2=({ko:{live:"열리는 중",soon:"열릴 예정",tbd:"미확정",end:"종료",more:"더보기 (+{n}개)",go:"상세 →",tbd_note:"주최 측 공식 일정 발표 전 예정 축제예요. 지난 개최 시기를 참고하시고, 방문 전 주최 측 공식 안내를 꼭 확인하세요.",q_sum:"전체 {all}곳 · 이번 주말 {wk}곳 · 확인 {d}",q_free:"무료만 {n}",q_wk:"이번 주말",to_map:"지도 보기",to_list:"목록 보기",top:"맨 위로",tabs_aria:"축제 상태별 목록"},en:{live:"On now",soon:"Upcoming",tbd:"Unconfirmed",end:"Ended",more:"Show more (+{n})",go:"Details →",tbd_note:"Official dates are not announced yet. Please check the organizer's official notice before visiting.",q_sum:"{all} total · {wk} this weekend · Verified {d}",q_free:"Free {n}",q_wk:"This weekend",to_map:"Map",to_list:"List",top:"Top",tabs_aria:"Festival status tabs"},zh:{live:"进行中",soon:"即将开始",tbd:"待确认",end:"已结束",more:"查看更多 (+{n})",go:"详情 →",tbd_note:"主办方尚未正式公布日程，出行前请务必核实官方公告。",q_sum:"共{all}个 · 本周末{wk}个 · 核实 {d}",q_free:"免费 {n}",q_wk:"本周末",to_map:"看地图",to_list:"看列表",top:"顶部",tabs_aria:"庆典状态切换"},ja:{live:"開催中",soon:"開催予定",tbd:"未確定",end:"終了",more:"もっと見る (+{n}件)",go:"詳細 →",tbd_note:"主催者の公式日程発表前の予定祭りです。訪問前に公式案内をご確認ください。",q_sum:"全{all}件・今週末{wk}件・確認 {d}",q_free:"無料 {n}",q_wk:"今週末",to_map:"地図",to_list:"一覧",top:"先頭へ",tabs_aria:"祭りステータス切替"}})[I18N0.lang||"ko"]||{live:"On now",soon:"Upcoming",tbd:"Unconfirmed",end:"Ended",more:"Show more (+{n})",go:"Details →",tbd_note:"Official dates pending.",q_sum:"{all} total · {wk} weekend",q_free:"Free {n}",q_wk:"Weekend",to_map:"Map",to_list:"List",top:"Top",tabs_aria:"Status tabs"};
 (function(){var l=document.getElementById("nearlab");if(l)l.textContent=XT.near})();
 </script>
@@ -601,16 +633,42 @@ const REGFULL={경기:"경기도",강원:"강원도",충북:"충청북도",충�
 function regName(nm){return LANG==="ko"?(isMobile()?nm:(REGFULL[nm]||nm)):tReg(nm)} /* 휴대폰은 짧은 이름(충남·경남)으로 이름표 겹침을 줄인다 */
 const t=s=>(I18N.s&&I18N.s[s])||s;
 const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
-const tType=x=>(I18N.types&&I18N.types[x])||x;
+const TYPE_DISP={ko:{기타:"공연·문화"},en:{기타:"Culture"},ja:{기타:"文化・公演"},zh:{기타:"文化演出"}};
+const tType=x=>(TYPE_DISP[LANG]&&TYPE_DISP[LANG][x])||(I18N.types&&I18N.types[x])||x;
 const tReg=x=>(I18N.regions&&I18N.regions[x])||x;
 const ico2=x=>(I18N.ico&&I18N.ico[x])||x.slice(0,2);
+const unesc=s=>String(s??"").replace(/&(amp|lt|gt|quot|#39);/g,(_,k)=>({amp:"&",lt:"<",gt:">",quot:'"',"#39":"'"}[k]));
 {const qi=document.getElementById("q");qi.setAttribute("aria-label",qi.placeholder)}
 document.getElementById("langsel").onchange=e=>{location.href=e.target.value};
 const TYPES=["빛","얼음","눈","해맞이","먹거리","크리스마스","전통","기타"];
-const SHORT=I18N.pin||{빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"TREE",전통:"전",기타:"축"};
-/* 11/29: 크리스마스 핀 글자 'X'(뜻이 안 보임) → 트리 그림. 범례·칩·미리보기도 같은 글자를 쓴다 */
+const SHORT=Object.assign({},I18N.pin||{빛:"빛",얼음:"얼음",눈:"눈",해맞이:"해",먹거리:"맛",크리스마스:"TREE",전통:"전",기타:"CULT"},{크리스마스:"TREE",기타:"CULT"});
+/* 11/29: 크리스마스 핀 글자 'X'(뜻이 안 보임) → 트리 그림, 12/11: 공연·문화(기타) 핀 → 반짝임 별 심볼 */
 const TREE='<svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path fill="currentColor" d="M6 0 1.5 5.5H4L.5 10H5v4h2v-4h4.5L8 5.5h2.5z"/></svg>';
-const gly=x=>{const s=SHORT[x]||SHORT["기타"]||"축";return s==="TREE"?TREE:s};
+const CULT='<svg viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M7 0.8 8.7 5.3 13.2 7 8.7 8.7 7 13.2 5.3 8.7 0.8 7 5.3 5.3z"/></svg>';
+const gly=x=>{const s=SHORT[x]||SHORT["기타"]||"CULT";return s==="TREE"?TREE:(s==="CULT"?CULT:s)};
+/* 2026-12-11 순수 DOM SVG 심볼 생성기(innerHTML 금지): 8대 축제 테마별 미니멀 라인아트 벡터 */
+const SVG_NS="http://www.w3.org/2000/svg";
+const TYPE_SVG_PATHS={
+ 빛:["M12 2.5L14 8.2L19.7 10.2L14 12.2L12 17.9L10 12.2L4.3 10.2L10 8.2Z","M18.5 15.5V19.5","M16.5 17.5H20.5","M5.5 4.2V6.8","M4.2 5.5H6.8"],
+ 얼음:["M12 2.5L19 9.5L12 21.5L5 9.5Z","M5 9.5H19","M12 2.5L9.2 9.5L12 21.5L14.8 9.5Z"],
+ 눈:["M12 3V21","M4.2 7.5L19.8 16.5","M19.8 7.5L4.2 16.5","M9.8 5.2L12 7.2L14.2 5.2","M9.8 18.8L12 16.8L14.2 18.8","M5.5 10.5L7.6 9.5L7 7.2","M18.5 13.5L16.4 14.5L17 16.8"],
+ 해맞이:["M3 16.5H21","M7 16.5A5 5 0 0 1 17 16.5","M12 4.5V7.5","M6.4 7.4L8.3 9.3","M17.6 7.4L15.7 9.3","M4.5 20C6.5 18.8 8.5 18.8 10.5 20C12.5 21.2 14.5 21.2 16.5 20C17.8 19.2 19 19.2 20 19.7"],
+ 먹거리:["M4 12.5H20A8 8 0 0 1 4 12.5Z","M8.5 20.5H15.5","M8.5 9.2C8.5 7.4 10 7.2 10 5.5","M12 9.2C12 7.4 13.5 7.2 13.5 5.5","M15.5 9.2C15.5 7.4 17 7.2 17 5.5"],
+ 크리스마스:["M12 3L7 9H9.8L5.8 14.5H9.2L6.8 18.5H17.2L14.8 14.5H18.2L14.2 9H17Z","M12 18.5V21.5"],
+ 전통:["M4 8.5Q12 4.5 20 8.5","M7.5 8.5H16.5V16.5A4.5 4.5 0 0 1 7.5 16.5Z","M12 8.5V16.5","M12 16.5V21","M9.5 19.5H14.5"],
+ 기타:["M12 3.2L13.7 8.1L18.6 9.8L13.7 11.5L12 16.4L10.3 11.5L5.4 9.8L10.3 8.1Z","M6 19.5C8.5 17.6 15.5 17.6 18 19.5","M18.5 4.2V7.2","M17 5.7H20"]
+};
+function makeTypeSvg(type,sz){
+ const svg=document.createElementNS(SVG_NS,"svg");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width",String(sz));svg.setAttribute("height",String(sz));
+ svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+ svg.setAttribute("stroke-width","1.85");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+ svg.setAttribute("aria-hidden","true");
+ (TYPE_SVG_PATHS[type]||TYPE_SVG_PATHS["기타"]).forEach(d=>{
+  const p=document.createElementNS(SVG_NS,"path");p.setAttribute("d",d);svg.appendChild(p);
+ });
+ return svg;
+}
 const INK={빛:"#1f2328",눈:"#1f2328",해맞이:"#1f2328",크리스마스:"#1f2328"},ink=x=>INK[x]||"#fff"; /* 11/29 W7 대비 4.5 */
 const glyB=x=>`<i class="gl" style="background:${css(x)||css("기타")};color:${ink(x)}" aria-hidden="true">${gly(x)}</i>`;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();
@@ -855,14 +913,129 @@ function inMonthType(f){
  return true}
 function visible(){return ALL.filter(f=>inMonthType(f)&&(!region||f.region===region)&&(!gu||f.city===gu))}
 function icon(f,on,dim){return L.divIcon({iconSize:[on?40:30,on?40:30],iconAnchor:[on?20:15,on?40:30],html:`<div class="pin${on?" on":""}${dim?" dim":""}${f.date_unconfirmed?" tbd":""}" style="background:${css(f.type)||css("기타")}"><i style="color:${ink(f.type)}">${gly(f.type)}</i></div>`})}
+let soonCleanup=null;
+function buildSoonRow(SE){
+ const wrap=document.createElement("section");wrap.className="soonrow";wrap.setAttribute("aria-label",HK.row);
+ const hd=document.createElement("div");hd.className="soonrow-hd";
+ const h2=document.createElement("h2");h2.className="sec";h2.textContent=`${HK.row} · ${SE.length}`;
+ const nav=document.createElement("div");nav.className="srow-nav";nav.hidden=true;
+ const mkBtn=(cls,sym,lab)=>{const b=document.createElement("button");b.type="button";b.className=`srow-btn ${cls}`;b.setAttribute("data-rail-nav",cls);b.setAttribute("aria-label",lab);const sp=document.createElement("span");sp.setAttribute("aria-hidden","true");sp.textContent=sym;b.appendChild(sp);return b};
+ const prevB=mkBtn("prev","\u2039",HK.prev||"Previous");
+ const nextB=mkBtn("next","\u203a",HK.next||"Next");
+ nav.appendChild(prevB);nav.appendChild(nextB);
+ hd.appendChild(h2);hd.appendChild(nav);wrap.appendChild(hd);
+ const rwrap=document.createElement("div");rwrap.className="srow-wrap";
+ const rail=document.createElement("div");rail.className="srow";rail.tabIndex=0;rail.setAttribute("role","region");rail.setAttribute("aria-label",HK.row);
+ SE.forEach(f=>{
+  const n=ddOf(f),ty=f.type||"기타",tc=css(ty)||css("기타");
+  const btn=document.createElement("button");btn.type="button";btn.className="scard2"+(n<=1?" sc-hot":"");btn.dataset.id=f.id;btn.style.setProperty("--c",tc);
+  const top=document.createElement("span");top.className="sc-top sc-grad";top.dataset.type=ty;
+  const wm=document.createElement("span");wm.className="sc-wm";wm.setAttribute("aria-hidden","true");wm.appendChild(makeTypeSvg(ty,72));
+  const bar=document.createElement("span");bar.className="sc-bar";
+  const ico=document.createElement("span");ico.className="sc-ico";ico.setAttribute("aria-hidden","true");ico.appendChild(makeTypeSvg(ty,19));
+  const dd=document.createElement("span");dd.className="sc-dd";dd.textContent=n===0?HK.dd0:(HK.dd||"D-{n}").replace("{n}",n);
+  bar.appendChild(ico);bar.appendChild(dd);
+  const tag=document.createElement("span");tag.className="sc-tag";
+  const locStr=[unesc(tReg(f.region)),unesc(f.city)].filter(Boolean).join(" ");
+  tag.textContent=`${locStr} · ${tType(ty)}`;
+  top.appendChild(wm);top.appendChild(bar);top.appendChild(tag);
+  const body=document.createElement("span");body.className="sc-b";
+  const title=document.createElement("b");title.textContent=unesc(f.name);
+  const meta=document.createElement("small");meta.textContent=`${span(f)} · ${locStr}`;
+  const foot=document.createElement("span");foot.className="sc-ty";
+  const dot=document.createElement("i");dot.style.background=tc;dot.setAttribute("aria-hidden","true");
+  foot.appendChild(dot);foot.appendChild(document.createTextNode(tType(ty)));
+  if(f.free){const fb=document.createElement("span");fb.className="badge b-free";fb.textContent=HK.free;foot.appendChild(fb)}
+  body.appendChild(title);body.appendChild(meta);body.appendChild(foot);
+  btn.appendChild(top);btn.appendChild(body);
+  btn.addEventListener("click",()=>pick(f.id,true));
+  bindHl(btn);
+  rail.appendChild(btn);
+ });
+ rwrap.appendChild(rail);wrap.appendChild(rwrap);
+ const syncBtns=()=>{
+  const ov=rail.scrollWidth>rail.clientWidth+2;
+  nav.hidden=!ov;rail.classList.toggle("can-scroll",ov);
+  const atL=rail.scrollLeft<=2,atR=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+  prevB.disabled=!ov||atL;nextB.disabled=!ov||atR;
+  rwrap.classList.toggle("ovf-l",ov&&!atL);rwrap.classList.toggle("ovf-r",ov&&!atR);
+ };
+ const stepPx=()=>{const c=rail.querySelector(".scard2");return c?(c.offsetWidth+10):224};
+ const rm=()=>matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const scrollByDir=dir=>{rail.scrollBy({left:dir*stepPx(),behavior:rm()?"auto":"smooth"})};
+ prevB.addEventListener("click",()=>scrollByDir(-1));
+ nextB.addEventListener("click",()=>scrollByDir(1));
+ rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();scrollByDir(1)}else if(e.key==="ArrowLeft"){e.preventDefault();scrollByDir(-1)}});
+ rail.addEventListener("wheel",e=>{
+  if(e.ctrlKey||rail.scrollWidth<=rail.clientWidth+2)return;
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  const dy=e.deltaY,atL=rail.scrollLeft<=1,atR=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1;
+  if((dy>0&&!atR)||(dy<0&&!atL)){e.preventDefault();rail.scrollLeft+=dy*1.15;syncBtns()}
+ },{passive:false});
+ let dragActive=false,dragMoved=false,dragX=0,dragStartSL=0,dragSuppressUntil=0;
+ const onMove=e=>{
+  if(!dragActive)return;
+  const dx=e.clientX-dragX;
+  if(!dragMoved&&Math.abs(dx)>6){dragMoved=true;rail.classList.add("dragging")}
+  if(dragMoved){e.preventDefault();rail.scrollLeft=dragStartSL-dx;syncBtns()}
+ };
+ const onUp=()=>{
+  if(!dragActive)return;
+  dragActive=false;rail.classList.remove("dragging");
+  window.removeEventListener("pointermove",onMove);window.removeEventListener("pointerup",onUp);window.removeEventListener("pointercancel",onUp);
+  if(dragMoved){dragSuppressUntil=Date.now()+260;dragMoved=false}
+ };
+ rail.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="mouse"||e.button!==0||rail.scrollWidth<=rail.clientWidth+2)return;
+  dragActive=true;dragMoved=false;dragX=e.clientX;dragStartSL=rail.scrollLeft;
+  window.addEventListener("pointermove",onMove,{passive:false});window.addEventListener("pointerup",onUp);window.addEventListener("pointercancel",onUp);
+ });
+ rail.addEventListener("click",e=>{if(Date.now()<dragSuppressUntil){e.preventDefault();e.stopPropagation()}},true);
+ rail.addEventListener("scroll",syncBtns,{passive:true});
+ const onResize=()=>syncBtns();
+ window.addEventListener("resize",onResize);
+ soonCleanup=()=>{window.removeEventListener("resize",onResize);window.removeEventListener("pointermove",onMove);window.removeEventListener("pointerup",onUp);window.removeEventListener("pointercancel",onUp)};
+ requestAnimationFrame(syncBtns);setTimeout(syncBtns,120);
+ return {wrap,rail,syncBtns};
+}
+function buildTipEl(f){
+ const s=status(f),ty=f.type||"기타",tc=css(ty)||css("기타");
+ const wxc=wxChip(f.region+"|"+f.city)||wxChip(f.region);
+ const locStr=[unesc(tReg(f.region)),unesc(f.city)].filter(Boolean).join(" ");
+ const box=document.createElement("div");box.className="ftip";
+ if(f.img){
+  const im=document.createElement("img");im.src=f.img;im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";box.appendChild(im);
+ }else{
+  const ph=document.createElement("div");ph.className="noimg sc-grad";ph.dataset.type=ty;
+  const wm=document.createElement("span");wm.className="sc-wm";wm.setAttribute("aria-hidden","true");wm.appendChild(makeTypeSvg(ty,78));
+  const ico=document.createElement("span");ico.className="sc-ico";ico.setAttribute("aria-hidden","true");ico.appendChild(makeTypeSvg(ty,20));
+  const tag=document.createElement("span");tag.className="sc-tag";tag.textContent=`${locStr} · ${tType(ty)}`;
+  ph.appendChild(wm);ph.appendChild(ico);ph.appendChild(tag);box.appendChild(ph);
+ }
+ const b=document.createElement("b");b.textContent=unesc(f.name);box.appendChild(b);
+ const ft=document.createElement("span");ft.className="ftype";
+ const dot=document.createElement("i");dot.className="gl";dot.style.background=tc;dot.style.color=ink(ty);dot.setAttribute("aria-hidden","true");
+ if(SHORT[ty]==="TREE"||SHORT[ty]==="CULT")dot.appendChild(makeTypeSvg(ty,12));else dot.textContent=SHORT[ty]||"";
+ ft.appendChild(dot);ft.appendChild(document.createTextNode(tType(ty)));
+ if(wxc){const wxTxt=wxc.replace(/<[^>]+>/g,"").trim();if(wxTxt){ft.appendChild(document.createTextNode(" · "));const ws=document.createElement("span");ws.className="wx";ws.style.padding="0";ws.textContent=wxTxt;ft.appendChild(ws)}}
+ box.appendChild(ft);
+ const sp1=document.createElement("span");sp1.textContent=`${span(f)} · ${locStr}`;box.appendChild(sp1);
+ if(f.last_held){const lh=document.createElement("span");lh.textContent=unesc(f.last_held);box.appendChild(lh)}
+ const bd=document.createElement("span");bd.className=`badge b-${s[0]}`;bd.textContent=s[1];box.appendChild(bd);
+ if(f.img){const sm=document.createElement("small");sm.textContent=f.img_ai?WXL_AI:t("사진: 한국관광공사");box.appendChild(sm)}
+ return box;
+}
 function draw(){
+ if(soonCleanup){soonCleanup();soonCleanup=null}
+ const L2=document.getElementById("list");
+ const prevRail=L2&&L2.querySelector(".srow");
+ const prevSoonSL=prevRail?prevRail.scrollLeft:0;
  const V=visible(),ids=new Set(V.map(f=>f.id));visIds=ids;
  ALL.forEach(f=>{const mk=markers[f.id];const show=ids.has(f.id);mk.setIcon(icon(f,f.id===sel,!show&&!!sel));mk.setOpacity(show?1:0);mk.setZIndexOffset(f.id===sel?1000:0)});
  drawGeo();syncPins();cluster();
  document.getElementById("sLive").textContent=V.filter(f=>status(f)[0]==="live").length;
  document.getElementById("sSoon").textContent=V.filter(f=>{const s=status(f);return s[0]==="soon"&&(D(f.start)-today)/864e5<=14}).length;
  const groups=[["live",t("지금 열리는 중")],["soon",t("곧 열려요")],["tbd",t("일정 미확정 · 공식 발표 전")],["end",t("이미 끝났어요")]];
- const L2=document.getElementById("list");
  let yn="";if(/^y\d{4}$/.test(month)){const m0=month;month="all";const nU=ALL.filter(f=>f.date_unconfirmed&&inMonthType(f)&&(!region||f.region===region)&&(!gu||f.city===gu)).length;month=m0; /* 미확정 수는 다른 조건(종류·무료·검색·지역)은 그대로 둔 채 센다 */
   yn=`<p class="yrnote">${(XT.yr_note||"").replace(/\{y\}/g,month.slice(1))}${nU?((nU===1&&XT.yr_more1)||XT.yr_more||"").replace("{n}",nU):""}</p>`}
  const head=yn+(region?`<div class="rhead">${tf("<b>{r}</b> 축제",{r:tReg(region)+(gu?" "+gu:"")})}<button type="button" class="clear" id="clearR">${t("전체 지역 보기")}</button></div>`:`<div class="rhead hint">${t("지도에서 지역을 누르면 그 지역 축제만 보여요")}</div>`);
@@ -870,7 +1043,6 @@ function draw(){
  if(!V.length){L2.innerHTML=head+`<div class="empty">${region?tf("{r}에는 ",{r:tReg(region)}):""}${q?t("검색어에 맞는 축제가 없어요.<br>오타·띄어쓰기를 확인하거나 시·도 이름으로 찾아보세요. 이 지도는 이번 겨울 축제를 모아서, 이미 끝난 축제나 다른 계절 축제는 없을 수 있어요.")+`<br><button type=\"button\" class=\"clear\" id=\"clearQ\">${t("검색어 지우기")}</button>`:t("조건에 맞는 확정 일정 축제가 아직 없어요.<br>일정이 공식 발표되면 추가됩니다.")}</div>`;const cq=document.getElementById("clearQ");cq&&(cq.onclick=()=>{const qi=document.getElementById("q");qi.value="";q="";draw();qi.focus()});const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));return}
  const plain=month==="all"&&!types.size&&conf==="all"&&!free&&!ddOnly&&!q&&!region&&!savedOnly&&!sharedOnly&&!me;
  const SE=plain?ALL.filter(f=>ddOf(f)!=null).sort((a,b)=>a.end.localeCompare(b.end)||a.start.localeCompare(b.start)).slice(0,8):[];
- const soon=SE.length?`<div class="soonrow"><h2 class="sec">${HK.row} · ${SE.length}</h2><div class="srow">`+SE.map(f=>{const n=ddOf(f);return `<button type="button" class="scard2${n<=1?" sc-hot":""}" data-id="${f.id}" style="--c:${css(f.type)||css("기타")}"><span class="sc-top"><span class="sc-wm" aria-hidden="true">${gly(f.type)}</span><span class="sc-ico" style="color:${ink(f.type)}" aria-hidden="true">${gly(f.type)}</span><span class="sc-dd">${n===0?HK.dd0:(HK.dd||"D-{n}").replace("{n}",n)}</span></span><span class="sc-b"><b>${f.name}</b><small>${span(f)} · ${tReg(f.region)} ${f.city}</small>${frB(f)}<span class="sc-ty"><i style="background:${css(f.type)||css("기타")}"></i>${tType(f.type)}</span></span></button>`}).join("")+`</div></div>`:"";
  const bySt={live:[],soon:[],tbd:[],end:[]};
  V.forEach(f=>{const k=status(f)[0];(bySt[k]||bySt.end).push(f)});
  Object.keys(bySt).forEach(k=>bySt[k].sort((a,b)=>me?kmOf(a)-kmOf(b):a.start.localeCompare(b.start)));
@@ -883,11 +1055,17 @@ function draw(){
  const shown=curG.slice(0,listLim),rem=Math.max(0,curG.length-shown.length);
  const cards=shown.map(f=>{const s=status(f);return `<div class="item${f.id===sel?" on":""}${f.date_unconfirmed?" tbd":""}" data-id="${f.id}"><div class="ico dot" style="background:${css(f.type)}" aria-hidden="true"></div><div class="item-main" role="button" tabindex="0"><h3>${f.name}<span class="badge b-${s[0]}">${s[1]}</span>${ddB(f)}${frB(f)}</h3><div class="meta"><span class="tname">${tType(f.type)}</span> · ${tReg(f.region)} ${f.city} · ${span(f)}${me?` · <span class="km">${(d=>d<1?"<1km":d<10?d.toFixed(1)+"km":Math.round(d)+"km")(kmOf(f))}</span>`:""}</div></div><a class="item-go" href="festival/${f.id}/">${UI2.go}</a></div>`}).join("");
  const moreHtml=rem>0?`<div class="morewrap"><button type="button" class="morebtn" id="moreList">${UI2.more.replace("{n}",rem)}</button></div>`:"";
- L2.innerHTML=head+soon+stabs+tbdBanner+cards+moreHtml;
+ L2.innerHTML=head+stabs+tbdBanner+cards+moreHtml;
+ if(SE.length){
+  const sr=buildSoonRow(SE);
+  const anchor=L2.querySelector(".stabs");
+  if(anchor)L2.insertBefore(sr.wrap,anchor);else L2.appendChild(sr.wrap);
+  sr.rail.scrollLeft=prevSoonSL>0?prevSoonSL:0;
+  sr.syncBtns();
+ }
  const c=document.getElementById("clearR");c&&(c.onclick=()=>pickRegion(region));
  L2.querySelectorAll(".stab").forEach(b=>b.onclick=()=>{if(b.disabled)return;stTab=b.dataset.st;listLim=12;draw()});
  const mb=document.getElementById("moreList");if(mb)mb.onclick=()=>{listLim+=12;draw()};
- L2.querySelectorAll(".scard2").forEach(el=>{el.onclick=()=>pick(el.dataset.id,true);bindHl(el)});
  L2.querySelectorAll(".item").forEach(el=>{el.onclick=ev=>{if(ev.target.closest("a.item-go"))return;pick(el.dataset.id,true)};const im=el.querySelector(".item-main");if(im){im.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.id,true)}}}bindHl(el)});
 }
 function drawQbar(){
@@ -1051,7 +1229,7 @@ Promise.all([fetch(I18N.data||"data/festivals.json").then(r=>r.json()),fetch((I1
  await yieldT();
  ALL.forEach(f=>{markers[f.id]=L.marker([f.lat,f.lng],{icon:icon(f,false,false),title:f.name}).addTo(pinLayer).on("click",()=>pick(f.id,false));
   /* 마우스를 올리면 사진·이름·날짜 미리보기(마우스가 있는 기기만). 사진은 한국관광공사 공공누리 자료 또는 지정된 AI 예시 이미지 */
-  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>{const s=status(f);const wxc=wxChip(f.region+"|"+f.city)||wxChip(f.region);return `<div class="ftip">${f.img?`<img src="${f.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div class="noimg" style="background:${css(f.type)};color:${ink(f.type)}">${tType(f.type)}</div>`}<b>${f.name}</b><span class="ftype">${glyB(f.type)}${tType(f.type)}${wxc?" · "+wxc:""}</span><span>${span(f)} · ${tReg(f.region)} ${f.city}</span>${f.last_held?`<span>${f.last_held}</span>`:""}<span class="badge b-${s[0]}">${s[1]}</span>${f.img?`<small>${f.img_ai?WXL_AI:t("사진: 한국관광공사")}</small>`:""}</div>`},{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1});
+  if(matchMedia("(hover:hover)").matches)markers[f.id].bindTooltip(()=>buildTipEl(f),{direction:"top",offset:[0,-28],className:"ftip-wrap",opacity:1});
   /* 11/29 터치 기기: 핀을 길게 누르면 종류 전체 이름 + 축제 이름을 잠깐 보여 준다 */
   else markers[f.id].on("contextmenu",ev=>{ev.originalEvent&&ev.originalEvent.preventDefault&&ev.originalEvent.preventDefault();if(lpTip)map.closeTooltip(lpTip);
    lpTip=L.tooltip({direction:"top",offset:[0,-30],className:"lptip"}).setLatLng([f.lat,f.lng]).setContent(`<span class="ftype" style="display:inline-flex;align-items:center;gap:6px">${glyB(f.type)}<b>${tType(f.type)}</b></span> · ${f.name}`);
