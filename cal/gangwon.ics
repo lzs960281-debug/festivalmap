@@ -84,4 +84,17 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1882134/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:taebaek-snow@festivalmap.kr
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270210
+SUMMARY:태백산 눈축제
+LOCATION:강원 태백시 강원 태백시 태백산국립공원 당골광
+ 장 일원
+URL:https://festivalmap.kr/festival/taebaek-snow/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/taebaek-snow/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

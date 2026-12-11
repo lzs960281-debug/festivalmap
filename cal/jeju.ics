@@ -31,4 +31,16 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-30/\n가기
  전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:jeju-fire@festivalmap.kr
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270314
+SUMMARY:제주들불축제
+LOCATION:제주 제주시 제주 제주시 애월읍 새별오름 일원
+URL:https://festivalmap.kr/festival/jeju-fire/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/jeju-fire/\n가
+ 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

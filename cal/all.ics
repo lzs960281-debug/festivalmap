@@ -840,6 +840,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-28/\n가기
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:taebaek-snow@festivalmap.kr
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270210
+SUMMARY:태백산 눈축제
+LOCATION:강원 태백시 강원 태백시 태백산국립공원 당골광
+ 장 일원
+URL:https://festivalmap.kr/festival/taebaek-snow/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/taebaek-snow/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm-10@festivalmap.kr
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270226
@@ -850,6 +863,18 @@ LOCATION:충남 논산시 논산시민가족공원·딸기향농촌테마
 URL:https://festivalmap.kr/festival/sm-10/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-10/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jeju-fire@festivalmap.kr
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270314
+SUMMARY:제주들불축제
+LOCATION:제주 제주시 제주 제주시 애월읍 새별오름 일원
+URL:https://festivalmap.kr/festival/jeju-fire/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/jeju-fire/\n가
+ 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
