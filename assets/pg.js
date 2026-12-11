@@ -14,12 +14,18 @@ var box=null,i=0,hl=null,btn=document.createElement("button");btn.type="button";
 var h1=M.querySelector("h1");if(h1)h1.insertAdjacentElement("afterend",btn);else M.insertBefore(btn,M.firstChild);
 function unhl(){if(hl){hl.classList.remove("fmg-hl");hl=null}}
 function close(off){unhl();ss(K);if(off)ss(OFF);btn.classList.remove("on");if(box){var f=box.contains(document.activeElement);box.remove();box=null;if(f)btn.focus()}}
-function draw(focus,point){var c=cards[i],last=i===cards.length-1;unhl();
- box.innerHTML='<button type="button" class="fmg-x"></button><h2 id="fmg-h"></h2><p></p><div class="fmg-n"><span class="fmg-d">'+(i+1)+' / '+cards.length+'</span><span class="fmg-b"><button type="button" class="fmg-off"></button>'+(last?'':'<button type="button" class="fmg-s"></button>')+'<button type="button" class="pri fmg-g"></button></span></div>';
- box.querySelector(".fmg-x").textContent="×";box.querySelector(".fmg-x").setAttribute("aria-label",U.close);box.querySelector("h2").textContent=c[0];box.querySelector("p").textContent=c[1];
- box.querySelector(".fmg-off").textContent=U.off;var s=box.querySelector(".fmg-s");if(s){s.textContent=U.skip;s.onclick=function(){close()}}var g=box.querySelector(".fmg-g");g.textContent=last?U.done:U.next;
- if(last&&C.howto){var a=document.createElement("a");a.href=C.howto;a.target="_blank";a.rel="noopener";a.className="fmg-more";a.textContent=U.more;var p=box.querySelector("p");p.appendChild(document.createTextNode(" "));p.appendChild(a)}
- box.querySelector(".fmg-x").onclick=function(){close()};box.querySelector(".fmg-off").onclick=function(){close(true)};g.onclick=function(){if(last)close();else{i++;draw(true,true)}};
+function draw(focus,point){var c=cards[i],last=i===cards.length-1;unhl();box.textContent="";
+ var x=document.createElement("button");x.type="button";x.className="fmg-x";x.textContent="×";x.setAttribute("aria-label",U.close);x.onclick=function(){close()};
+ var h2=document.createElement("h2");h2.id="fmg-h";h2.textContent=c[0];
+ var p=document.createElement("p");p.textContent=c[1];
+ if(last&&C.howto){var a=document.createElement("a");a.href=C.howto;a.target="_blank";a.rel="noopener";a.className="fmg-more";a.textContent=U.more;p.appendChild(document.createTextNode(" "));p.appendChild(a)}
+ var nav=document.createElement("div");nav.className="fmg-n";
+ var d=document.createElement("span");d.className="fmg-d";d.textContent=(i+1)+" / "+cards.length;
+ var btns=document.createElement("span");btns.className="fmg-b";
+ var off=document.createElement("button");off.type="button";off.className="fmg-off";off.textContent=U.off;off.onclick=function(){close(true)};btns.appendChild(off);
+ if(!last){var s=document.createElement("button");s.type="button";s.className="fmg-s";s.textContent=U.skip;s.onclick=function(){close()};btns.appendChild(s)}
+ var g=document.createElement("button");g.type="button";g.className="pri fmg-g";g.textContent=last?U.done:U.next;g.onclick=function(){if(last)close();else{i++;draw(true,true)}};btns.appendChild(g);
+ nav.appendChild(d);nav.appendChild(btns);box.appendChild(x);box.appendChild(h2);box.appendChild(p);box.appendChild(nav);
  var t=document.querySelector(c[2]);if(t){hl=t;t.classList.add("fmg-hl");if(point){try{t.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"})}catch(e){}}}
  if(focus)g.focus()}
 function show(focus,point){if(box)return;i=0;box=document.createElement("div");box.className="fmg";box.setAttribute("role","dialog");box.setAttribute("aria-labelledby","fmg-h");document.body.appendChild(box);draw(focus,point)}
