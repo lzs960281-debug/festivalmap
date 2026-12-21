@@ -20,7 +20,7 @@ jobs:
   patrol:
     name: FestivalMap 4-Lang, Data & Weather Patrol
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     permissions:
       contents: read
     steps:
@@ -145,6 +145,43 @@ jobs:
                   lines.append(f"| [{label}]({url}) | {status} | {ms}ms | {badge} |")
               with open(summary_path, "a", encoding="utf-8") as sf:
                   sf.write("\n".join(lines) + "\n")
+
+          # 배포 직후 전환 중 일시 오류로 끝나지 않게, 실패한 쪽 주소만 45초 뒤 한 번 더 확인한다
+          if failures:
+              print(f"\n[RECHECK] {len(failures)}건 실패 → 45초 뒤 해당 주소만 재확인")
+              time.sleep(45)
+              failures = []
+              for i, (label, url, status, ms, ok, note) in enumerate(rows):
+                  if ok:
+                      continue
+                  s2, b2, e2 = fetch_text(url)
+                  if url.endswith("festivals.json"):
+                      try:
+                          fs = json.loads(b2).get("festivals") or [] if s2 == 200 else []
+                          c2 = sum(1 for f in fs if not f.get("date_unconfirmed"))
+                          ok2 = len(fs) >= 100 and c2 >= 70
+                          n2 = f"전체 {len(fs)} · 확정 {c2}"
+                      except Exception as e:
+                          ok2, n2 = False, f"JSON 오류({type(e).__name__})"
+                  elif "open-meteo" in url:
+                      try:
+                          t2 = (json.loads(b2).get("current") or {}).get("temperature_2m") if s2 == 200 else None
+                      except Exception:
+                          t2 = None
+                      ok2, n2 = t2 is not None, f"서울 현재 {t2}°C"
+                  else:
+                      needle = next(n for (l, u, n) in HTML_TARGETS if u == url)
+                      ok2 = s2 == 200 and needle in b2
+                      n2 = "OK" if ok2 else (e2 or f"HTTP {s2} (시그니처 미검출)")
+                  n2 = f"{n2} · 재확인 (1차 {note})"
+                  rows[i] = (label, url, s2, ms, ok2, n2)
+                  print(f"[{'OK' if ok2 else 'FAIL'}] 재확인 {label} | HTTP {s2} | {n2}")
+                  if not ok2:
+                      failures.append(f"{label} ({url}): {n2}")
+              ok_cnt = sum(1 for r in rows if r[4])
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as sf:
+                      sf.write(f"\n- 재확인 뒤: **{ok_cnt}/{len(rows)} 정상** · 실패 **{len(failures)}건**\n")
 
           if failures:
               print("\n[ALERT] 순찰 실패 항목:")
