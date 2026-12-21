@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:sm3-05@festivalmap.kr
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270104
 SUMMARY:광주송정역 12월 가장 예쁜 역
@@ -17,6 +17,19 @@ LOCATION:광주 광산구 광주송정역 광장
 URL:https://festivalmap.kr/festival/sm3-05/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm3-05/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kto-4271041@festivalmap.kr
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261228
+SUMMARY:ACC 윈터 페스타
+LOCATION:광주 동구 전남광주통합특별시 동구 문화전당로 3
+ 8 (광산동)
+URL:https://festivalmap.kr/festival/kto-4271041/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-4271041/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

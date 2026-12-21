@@ -13,8 +13,6 @@
 ## 주요 목록 쪽
 - [지도(첫 화면)](https://festivalmap.kr/)
 - [이번 주말 축제](https://festivalmap.kr/weekend/)
-- [2026년 12월 축제](https://festivalmap.kr/month/2026-12/)
-- [2027년 1월 축제](https://festivalmap.kr/month/2027-01/)
 - [지역별 축제](https://festivalmap.kr/region/)
 - [주제별 축제](https://festivalmap.kr/theme/)
 - [축제 가이드](https://festivalmap.kr/guide/)
