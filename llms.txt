@@ -8,17 +8,68 @@
 - 날짜가 공식 발표되지 않은 축제는 '미확정'으로 표시하고 검색 색인에서 뺀다.
 
 ## 갱신
-- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다.
+- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다. 이 목록의 기준일: 2026-12-22
 
-## 주요 목록 쪽
+## 주요 쪽
 - [지도(첫 화면)](https://festivalmap.kr/)
-- [이번 주말 축제](https://festivalmap.kr/weekend/)
-- [지역별 축제](https://festivalmap.kr/region/)
-- [주제별 축제](https://festivalmap.kr/theme/)
 - [축제 가이드](https://festivalmap.kr/guide/)
+- [이용 방법](https://festivalmap.kr/how-to/)
 - [사이트 소개](https://festivalmap.kr/about/)
 - [편집 원칙·정정 정책](https://festivalmap.kr/editorial/)
 - [English](https://festivalmap.kr/en/) · [日本語](https://festivalmap.kr/ja/) · [中文](https://festivalmap.kr/zh/)
+
+## 축제 (35곳 · 시작일 순 · 이름: 기간 · 지역)
+- [석촌호수 루미나리에](https://festivalmap.kr/festival/sm3-32/): 2026년 10월 30일(금) ~ 2027년 2월 28일(일) · 서울 송파구
+- [운정호수공원 불꽃축제](https://festivalmap.kr/festival/kto-2789700/): 2026년 10월 31일(토) ~ 12월 31일(목) · 경기 파주시
+- [2026 롯데타운 크리스마스 마켓](https://festivalmap.kr/festival/nv-09/): 2026년 11월 19일(목) ~ 2027년 1월 3일(일) · 서울 송파구
+- [에버랜드 크리스마스 위시](https://festivalmap.kr/festival/sm3-34/): 2026년 11월 21일(토) ~ 12월 31일(목) · 경기 용인시
+- [롯데월드 어드벤처 겨울 축제(쿠키런 스위트 윈터)](https://festivalmap.kr/festival/sm3-33/): 2026년 11월 21일(토) ~ 2027년 3월 1일(월) · 서울 송파구
+- [연수구 크리스마스트리 문화 축제](https://festivalmap.kr/festival/sm3-02/): 2026년 11월 25일(수) ~ 2027년 1월 15일(금) · 인천 연수구
+- [크리스마스 빌리지 부산 2026](https://festivalmap.kr/festival/kto-3437916/): 2026년 11월 26일(목) ~ 12월 25일(금) · 부산 해운대구
+- [울산 크리스마스 마켓](https://festivalmap.kr/festival/kto-3578130/): 2026년 11월 27일(금) ~ 12월 26일(토) · 울산 남구
+- [해운대 빛축제](https://festivalmap.kr/festival/haeundae-light/): 2026년 11월 28일(토) ~ 2027년 1월 10일(일) · 부산 해운대구
+- [한국민속촌 '설레는 신비마을, 정령들의 초대'](https://festivalmap.kr/festival/nv-15/): 2026년 11월 28일(토) ~ 2027년 1월 24일(일) · 경기 용인시
+- [광복로 겨울빛 트리축제](https://festivalmap.kr/festival/kto-3576410/): 2026년 12월 4일(금) ~ 2027년 1월 31일(일) · 부산 중구
+- [양평빙송어축제](https://festivalmap.kr/festival/kto-1762432/): 2026년 12월 5일(토) ~ 2027년 3월 7일(일) · 경기 양평군
+- [청계천의 빛](https://festivalmap.kr/festival/kto-2785797/): 2026년 12월 11일(금) ~ 12월 31일(목) · 서울 중구
+- [광화문 마켓](https://festivalmap.kr/festival/kto-3035607/): 2026년 12월 11일(금) ~ 2027년 1월 10일(일) · 서울 종로구
+- [서울라이트 광화문](https://festivalmap.kr/festival/sm2-28/): 2026년 12월 11일(금) ~ 2027년 1월 10일(일) · 서울 종로구
+- [서울빛초롱축제](https://festivalmap.kr/festival/kto-1095732/): 2026년 12월 11일(금) ~ 2027년 1월 31일(일) · 서울 중구
+- [서울라이트 DDP 겨울](https://festivalmap.kr/festival/sm2-29/): 2026년 12월 17일(목) ~ 12월 31일(목) · 서울 중구
+- [횡성 트윙클 크리스마스가든 축제](https://festivalmap.kr/festival/kto-4181749/): 2026년 12월 18일(금) ~ 12월 27일(일) · 강원 횡성군
+- [함평 겨울빛축제](https://festivalmap.kr/festival/kto-3432658/): 2026년 12월 18일(금) ~ 12월 31일(목) · 전남 함평군
+- [서울광장 스케이트장](https://festivalmap.kr/festival/sm-28/): 2026년 12월 18일(금) ~ 2027년 2월 9일(화) · 서울 중구
+- [국립중앙박물관 마리 앙투아네트 스타일 특별전](https://festivalmap.kr/festival/sm3-39/): 2026년 12월 18일(금) ~ 2027년 3월 31일(수) · 서울 용산구
+- [한강페스티벌](https://festivalmap.kr/festival/kto-2828431/): 2026년 12월 19일(토) ~ 12월 27일(일) · 서울 영등포구
+- [봉화 분천 산타마을](https://festivalmap.kr/festival/sm-20/): 2026년 12월 19일(토) ~ 2027년 2월 14일(일) · 경북 봉화군
+- [대천겨울바다사랑축제](https://festivalmap.kr/festival/kto-3067459/): 2026년 12월 24일(목) ~ 12월 27일(일) · 충남 보령시
+- [로맨틱 한강 크리스마스 마켓](https://festivalmap.kr/festival/sm2-31/): 2026년 12월 24일(목) ~ 12월 27일(일) · 서울 광진구
+- [울산 성남동 눈꽃축제](https://festivalmap.kr/festival/kto-2933428/): 2026년 12월 24일(목) ~ 12월 27일(일) · 울산 중구
+- [수성빛예술제](https://festivalmap.kr/festival/kto-2641128/): 2026년 12월 24일(목) ~ 2027년 1월 3일(일) · 대구 수성구
+- [포천백운계곡 동장군축제](https://festivalmap.kr/festival/kto-2802702/): 2026년 12월 24일(목) ~ 2027년 2월 9일(화) · 경기 포천시
+- [간절곶 해맞이](https://festivalmap.kr/festival/kto-141375/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 울산 울주군
+- [왜목마을 해넘이·해돋이 소원제](https://festivalmap.kr/festival/nv-19/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 충남 당진시
+- [정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제](https://festivalmap.kr/festival/kto-674023/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 강원 강릉시
+- [2027 새해 해맞이 행사(안동)](https://festivalmap.kr/festival/nv-17/): 2027년 1월 1일(금) · 경북 안동시
+- [얼음나라화천 산천어축제](https://festivalmap.kr/festival/kto-507599/): 2027년 1월 9일(토) ~ 1월 31일(일) · 강원 화천군
+- [철원 한탄강 얼음트레킹 축제](https://festivalmap.kr/festival/kto-1882134/): 2027년 1월 16일(토) ~ 2월 14일(일) · 강원 철원군
+- [겨울공주 군밤축제](https://festivalmap.kr/festival/kto-2531702/): 2027년 1월 20일(수) ~ 1월 24일(일) · 충남 공주시
+
+## 방문 가이드 (14편)
+- [평창송어축제 2027 요금·종합권 차액·텐트낚시 예약](https://festivalmap.kr/guide/pyeongchang-trout-festival-2027-guide/)
+- [칠갑산 얼음분수축제 2027 입장료·예매 할인·운영시간](https://festivalmap.kr/guide/chilgapsan-ice-fountain-festival-2027-guide/)
+- [2027 간절곶 해맞이 셔틀·임시주차장·귀가버스 시간](https://festivalmap.kr/guide/ganjeolgot-sunrise-2027-shuttle-parking-guide/)
+- [서울 겨울 빛축제 3곳 비교: 광화문·DDP·청계천 2026-27](https://festivalmap.kr/guide/seoul-winter-light-festivals-2026-27-comparison/)
+- [서울광장 스케이트장·한강 눈썰매장 2026-27 요금·회차·예약](https://festivalmap.kr/guide/seoul-plaza-skating-hangang-sledding-2026-27-guide/)
+- [봉화 분천 산타마을 2026-27 이용료·남은 공연·휴무일](https://festivalmap.kr/guide/bonghwa-buncheon-santa-village-2026-27-guide/)
+- [화천 산천어축제 2027 예매일·체험료·밤낚시 시간](https://festivalmap.kr/guide/hwacheon-sancheoneo-ice-festival-2027-guide/)
+- [부산 겨울 빛축제 3곳 비교: 해운대·광복로·온천천 2026-27](https://festivalmap.kr/guide/busan-winter-light-festivals-2026-27-comparison/)
+- [축제 일정, 공식 정보로 확인하는 순서](https://festivalmap.kr/guide/check-official-schedule/)
+- [겨울 축제 가는 날, 한파에 대비하는 법](https://festivalmap.kr/guide/winter-festival-cold-weather/)
+- [얼음낚시 축제 안전 수칙: 얼음 위에 오르기 전에](https://festivalmap.kr/guide/ice-fishing-festival-safety/)
+- [해넘이·해맞이 행사, 인파와 새벽 추위에 대비하기](https://festivalmap.kr/guide/sunrise-event-safety/)
+- [축제장 갈 때 대중교통과 주차, 미리 정해 둘 것들](https://festivalmap.kr/guide/festival-transport-parking/)
+- [아이와 겨울 축제 갈 때 체크리스트](https://festivalmap.kr/guide/winter-festival-with-kids/)
 
 ## 전체 주소
 - 사이트맵: https://festivalmap.kr/sitemap.xml
