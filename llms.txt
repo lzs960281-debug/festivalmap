@@ -8,7 +8,7 @@
 - 날짜가 공식 발표되지 않은 축제는 '미확정'으로 표시하고 검색 색인에서 뺀다.
 
 ## 갱신
-- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다. 이 목록의 기준일: 2026-12-25
+- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다. 이 목록의 기준일: 2026-12-26
 
 ## 주요 쪽
 - [지도(첫 화면)](https://festivalmap.kr/)
@@ -18,14 +18,13 @@
 - [편집 원칙·정정 정책](https://festivalmap.kr/editorial/)
 - [English](https://festivalmap.kr/en/) · [日本語](https://festivalmap.kr/ja/) · [中文](https://festivalmap.kr/zh/)
 
-## 축제 (35곳 · 시작일 순 · 이름: 기간 · 지역)
+## 축제 (34곳 · 시작일 순 · 이름: 기간 · 지역)
 - [석촌호수 루미나리에](https://festivalmap.kr/festival/sm3-32/): 2026년 10월 30일(금) ~ 2027년 2월 28일(일) · 서울 송파구
 - [운정호수공원 불꽃축제](https://festivalmap.kr/festival/kto-2789700/): 2026년 10월 31일(토) ~ 12월 31일(목) · 경기 파주시
 - [2026 롯데타운 크리스마스 마켓](https://festivalmap.kr/festival/nv-09/): 2026년 11월 19일(목) ~ 2027년 1월 3일(일) · 서울 송파구
 - [에버랜드 크리스마스 위시](https://festivalmap.kr/festival/sm3-34/): 2026년 11월 21일(토) ~ 12월 31일(목) · 경기 용인시
 - [롯데월드 어드벤처 겨울 축제(쿠키런 스위트 윈터)](https://festivalmap.kr/festival/sm3-33/): 2026년 11월 21일(토) ~ 2027년 3월 1일(월) · 서울 송파구
 - [연수구 크리스마스트리 문화 축제](https://festivalmap.kr/festival/sm3-02/): 2026년 11월 25일(수) ~ 2027년 1월 15일(금) · 인천 연수구
-- [크리스마스 빌리지 부산 2026](https://festivalmap.kr/festival/kto-3437916/): 2026년 11월 26일(목) ~ 12월 25일(금) · 부산 해운대구
 - [울산 크리스마스 마켓](https://festivalmap.kr/festival/kto-3578130/): 2026년 11월 27일(금) ~ 12월 26일(토) · 울산 남구
 - [해운대 빛축제](https://festivalmap.kr/festival/haeundae-light/): 2026년 11월 28일(토) ~ 2027년 1월 10일(일) · 부산 해운대구
 - [한국민속촌 '설레는 신비마을, 정령들의 초대'](https://festivalmap.kr/festival/nv-15/): 2026년 11월 28일(토) ~ 2027년 1월 24일(일) · 경기 용인시
