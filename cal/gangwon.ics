@@ -46,6 +46,19 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-674023/\n가
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kto-1769697@festivalmap.kr
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270125
+SUMMARY:홍천강 꽁꽁축제
+LOCATION:강원 홍천군 강원특별자치도 홍천군 홍천읍 갈마
+ 곡리
+URL:https://festivalmap.kr/festival/kto-1769697/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1769697/\n
+ 가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-507599@festivalmap.kr
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -64,8 +77,8 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270215
 SUMMARY:철원 한탄강 얼음트레킹 축제
-LOCATION:강원 철원군 강원특별자치도 철원군 동송읍 장흥
- 리 725
+LOCATION:강원 철원군 강원특별자치도 철원군 동송읍 고석
+ 정 꽃밭
 URL:https://festivalmap.kr/festival/kto-1882134/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-1882134/\n
  가기 전에 주최 측 공지로 일정을 꼭 확인하세요.
