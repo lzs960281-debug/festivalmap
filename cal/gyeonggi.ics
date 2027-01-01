@@ -44,6 +44,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2802702/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm2-45@festivalmap.kr
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270206
+SUMMARY:의왕 왕송호수 겨울축제
+LOCATION:경기 의왕시 왕송호수공원 공영주차장
+URL:https://festivalmap.kr/festival/sm2-45/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-45/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:kto-3352452@festivalmap.kr
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270109

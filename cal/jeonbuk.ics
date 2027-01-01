@@ -7,4 +7,16 @@ X-WR-CALNAME:전국 축제 지도 · 전북
 X-WR-TIMEZONE:Asia/Seoul
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:sm-13@festivalmap.kr
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20270210
+SUMMARY:무주 초리꽁꽁놀이축제
+LOCATION:전북 무주군 무주군 적상면 초리길 5
+URL:https://festivalmap.kr/festival/sm-13/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-13/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

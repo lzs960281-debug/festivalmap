@@ -339,6 +339,18 @@ DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-2802702/\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sm-13@festivalmap.kr
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20270210
+SUMMARY:무주 초리꽁꽁놀이축제
+LOCATION:전북 무주군 무주군 적상면 초리길 5
+URL:https://festivalmap.kr/festival/sm-13/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm-13/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sm-27@festivalmap.kr
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20261231
@@ -487,6 +499,18 @@ LOCATION:경남 거제시 경상남도 거제시 신부로4길 40 (장승
 URL:https://festivalmap.kr/festival/kto-909135/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-909135/\n가
  기 전에 주최 측 공지로 일정을 꼭 확인하세요.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sm2-45@festivalmap.kr
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270206
+SUMMARY:의왕 왕송호수 겨울축제
+LOCATION:경기 의왕시 왕송호수공원 공영주차장
+URL:https://festivalmap.kr/festival/sm2-45/
+DESCRIPTION:축제 안내: https://festivalmap.kr/festival/sm2-45/\n가기 
+ 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
