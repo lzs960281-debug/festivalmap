@@ -187,6 +187,10 @@ jobs:
               print("\n[ALERT] 순찰 실패 항목:")
               for f in failures:
                   print(" -", f)
+              # 로그인 없이도 보이는 실행 주석: 항목 이름과 응답 코드만 적는다
+              for label, _u, code, _ms, good, _n in rows:
+                  if not good:
+                      print(f"::error title=순찰 실패::{label} · " + (f"HTTP {code}" if code else "연결 실패") + (" · 내용 확인 실패" if code == 200 else ""))
               sys.exit(1)
 
           print(f"\nFESTIVALMAP_PATROL=OK ({ok_cnt}/{len(rows)}, {now_kst})")
