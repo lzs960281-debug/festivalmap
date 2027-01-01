@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:nv-06@festivalmap.kr
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20270126
 SUMMARY:거창 크리스마스트리문화축제
@@ -17,19 +17,6 @@ LOCATION:경남 거창군 거창읍 일원(군청 앞 중앙로터리)
 URL:https://festivalmap.kr/festival/nv-06/
 DESCRIPTION:축제 안내: https://festivalmap.kr/festival/nv-06/\n가기 
  전에 주최 측 공지로 일정을 꼭 확인하세요.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:kto-909135@festivalmap.kr
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:장승포 신년해맞이 행사
-LOCATION:경남 거제시 경상남도 거제시 신부로4길 40 (장승
- 포동)
-URL:https://festivalmap.kr/festival/kto-909135/
-DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-909135/\n가
- 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

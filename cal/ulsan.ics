@@ -7,16 +7,4 @@ X-WR-CALNAME:전국 축제 지도 · 울산
 X-WR-TIMEZONE:Asia/Seoul
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
-BEGIN:VEVENT
-UID:kto-141375@festivalmap.kr
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270102
-SUMMARY:간절곶 해맞이
-LOCATION:울산 울주군 울산광역시 울주군 서생면 대송리
-URL:https://festivalmap.kr/festival/kto-141375/
-DESCRIPTION:축제 안내: https://festivalmap.kr/festival/kto-141375/\n가
- 기 전에 주최 측 공지로 일정을 꼭 확인하세요.
-TRANSP:TRANSPARENT
-END:VEVENT
 END:VCALENDAR

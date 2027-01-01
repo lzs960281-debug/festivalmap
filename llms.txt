@@ -8,7 +8,7 @@
 - 날짜가 공식 발표되지 않은 축제는 '미확정'으로 표시하고 검색 색인에서 뺀다.
 
 ## 갱신
-- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다. 이 목록의 기준일: 2027-01-01
+- 매일 아침 날짜를 점검하고 다시 만든다. 쪽마다 마지막 확인일이 있다. 이 목록의 기준일: 2027-01-02
 
 ## 주요 쪽
 - [지도(첫 화면)](https://festivalmap.kr/)
@@ -18,7 +18,7 @@
 - [편집 원칙·정정 정책](https://festivalmap.kr/editorial/)
 - [English](https://festivalmap.kr/en/) · [日本語](https://festivalmap.kr/ja/) · [中文](https://festivalmap.kr/zh/)
 
-## 축제 (25곳 · 시작일 순 · 이름: 기간 · 지역)
+## 축제 (21곳 · 시작일 순 · 이름: 기간 · 지역)
 - [석촌호수 루미나리에](https://festivalmap.kr/festival/sm3-32/): 2026년 10월 30일(금) ~ 2027년 2월 28일(일) · 서울 송파구
 - [2026 롯데타운 크리스마스 마켓](https://festivalmap.kr/festival/nv-09/): 2026년 11월 19일(목) ~ 2027년 1월 3일(일) · 서울 송파구
 - [롯데월드 어드벤처 겨울 축제(쿠키런 스위트 윈터)](https://festivalmap.kr/festival/sm3-33/): 2026년 11월 21일(토) ~ 2027년 3월 1일(월) · 서울 송파구
@@ -35,10 +35,6 @@
 - [봉화 분천 산타마을](https://festivalmap.kr/festival/sm-20/): 2026년 12월 19일(토) ~ 2027년 2월 14일(일) · 경북 봉화군
 - [수성빛예술제](https://festivalmap.kr/festival/kto-2641128/): 2026년 12월 24일(목) ~ 2027년 1월 3일(일) · 대구 수성구
 - [포천백운계곡 동장군축제](https://festivalmap.kr/festival/kto-2802702/): 2026년 12월 24일(목) ~ 2027년 2월 9일(화) · 경기 포천시
-- [간절곶 해맞이](https://festivalmap.kr/festival/kto-141375/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 울산 울주군
-- [왜목마을 해넘이·해돋이 소원제](https://festivalmap.kr/festival/nv-19/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 충남 당진시
-- [정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제](https://festivalmap.kr/festival/kto-674023/): 2026년 12월 31일(목) ~ 2027년 1월 1일(금) · 강원 강릉시
-- [2027 새해 해맞이 행사(안동)](https://festivalmap.kr/festival/nv-17/): 2027년 1월 1일(금) · 경북 안동시
 - [영양 꽁꽁 겨울축제](https://festivalmap.kr/festival/sm-19/): 2027년 1월 8일(금) ~ 1월 24일(일) · 경북 영양군
 - [홍천강 꽁꽁축제](https://festivalmap.kr/festival/kto-1769697/): 2027년 1월 8일(금) ~ 1월 24일(일) · 강원 홍천군
 - [얼음나라화천 산천어축제](https://festivalmap.kr/festival/kto-507599/): 2027년 1월 9일(토) ~ 1월 31일(일) · 강원 화천군
